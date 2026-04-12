@@ -1,0 +1,119 @@
+Repository:
+`https://github.com/softwarecomparereview/directoryservices`
+
+Branch:
+`main`
+
+Deployment target:
+GitHub Pages via **GitHub Actions**
+
+Critical deployment rule:
+The final deployed Pages artifact must contain `index.html` at the top level of the uploaded artifact. Do not deploy a nested folder that contains the site. GitHub Pages will 404 if the entry file is not at the artifact root.
+
+Tasks:
+
+1. Work only on the existing repository and only on `main`.
+2. Build the site as a static deployable website for `thaimassageforu.com`.
+3. Keep all output GitHub Pages compatible.
+4. Ensure the final build output directory contains:
+
+   * `index.html`
+   * all page HTML files
+   * assets folder(s)
+   * images folder
+   * sitemap.xml
+   * robots.txt
+   * ads.txt
+5. Create or update a GitHub Actions workflow in:
+   `.github/workflows/pages.yml`
+
+The workflow must:
+
+* trigger on pushes to `main`
+* check out the repo
+* install dependencies
+* build the site
+* upload the final static output directory with `actions/upload-pages-artifact`
+* deploy with `actions/deploy-pages`
+
+Important:
+
+* Upload the built site directory itself, not a parent folder
+* `index.html` must be directly inside the uploaded Pages artifact root
+* Do not rely on Replit-specific plugins at deploy time
+* Do not deploy source files that still need a runtime server
+
+Use this workflow shape:
+
+```yaml
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify build output
+        run: |
+          ls -la
+          ls -la dist || true
+          test -f dist/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+```
+
+If the current build does not output to `dist`, adjust the workflow to upload the actual final static folder, but keep the rule that `index.html` must be at that folder root.
+
+Also do these checks in the repo:
+
+* confirm homepage output file is exactly `index.html`
+* confirm no broken relative links
+* confirm all images are local
+* confirm canonical tags use `https://thaimassageforu.com/`
+* confirm sitemap.xml includes the live pages
+* confirm robots.txt exists
+* confirm ads.txt exists
+
+After implementation, commit directly to `main`.

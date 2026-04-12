@@ -1,0 +1,58 @@
+[
+  {
+    "id": "relaxation-massage",
+    "name": "Relaxation Massage",
+    "slug": "relaxation-massage",
+    "description": "Full-body relaxation massage using gentle to medium pressure, typically with oil. Suited to stress relief, general unwinding, and those new to massage.",
+    "icon": "🌿",
+    "listing_count": 165
+  },
+  {
+    "id": "deep-tissue",
+    "name": "Deep Tissue",
+    "slug": "deep-tissue",
+    "description": "Firm, targeted work on deeper muscle layers. Best suited to chronic tension, knots, and those who prefer strong pressure. Often recommended for desk workers and active individuals.",
+    "icon": "💪",
+    "listing_count": 2
+  },
+  {
+    "id": "remedial-massage",
+    "name": "Remedial Massage",
+    "slug": "remedial-massage",
+    "description": "A clinically oriented treatment addressing specific muscular conditions, pain, and postural issues. Often eligible for private health fund rebates in Australia.",
+    "icon": "🩺",
+    "listing_count": 4
+  },
+  {
+    "id": "couples-massage",
+    "name": "Couples Massage",
+    "slug": "couples-massage",
+    "description": "Simultaneous treatments in a shared room for two people. A popular choice for anniversaries, birthdays, or simply a shared wellness experience.",
+    "icon": "💑",
+    "listing_count": 1
+  },
+  {
+    "id": "foot-massage",
+    "name": "Foot Massage",
+    "slug": "foot-massage",
+    "description": "Focused treatment on the feet and lower legs. Reflexology-influenced or direct pressure-based — useful for those who stand long hours or travel frequently.",
+    "icon": "🦶",
+    "listing_count": 2
+  },
+  {
+    "id": "pregnancy-massage",
+    "name": "Pregnancy Massage",
+    "slug": "pregnancy-massage",
+    "description": "Adapted massage for expectant mothers, using positioning and pressure specifically suited to pregnancy. Should only be performed by practitioners trained in prenatal massage.",
+    "icon": "🤰",
+    "listing_count": 1
+  },
+  {
+    "id": "luxury-spa",
+    "name": "Luxury Spa",
+    "slug": "luxury-spa",
+    "description": "Premium spa experiences combining multiple treatments — facials, body scrubs, aromatherapy, float therapy — in elevated settings. Best for special occasions or a more comprehensive wellness day.",
+    "icon": "✨",
+    "listing_count": 3
+  }
+]

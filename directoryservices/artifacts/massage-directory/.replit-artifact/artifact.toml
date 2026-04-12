@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Massage Services For You"
+version = "1.0.0"
+id = "artifacts/massage-directory"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18944
+
+[services.development]
+run = "pnpm --filter @workspace/massage-directory run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/massage-directory", "run", "build" ]
+publicDir = "artifacts/massage-directory/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18944"
+BASE_PATH = "/"

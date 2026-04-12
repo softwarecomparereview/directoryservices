@@ -1,0 +1,594 @@
+You are working on the existing static website for thaimassageforu.com.
+
+Your job is to transform it into a premium, content-led, local directory site for massage, beauty, and therapy services in Melbourne and Sydney.
+
+This is NOT a thin directory.
+This is NOT a spammy suburb-page build.
+This is NOT a generic template site.
+
+It must look like a real, polished digital asset that:
+- can get AdSense approved
+- can support affiliate monetization
+- can sell featured listings
+- can later be sold to a buyer as a credible content + directory business
+
+================================
+PRIMARY GOAL
+================================
+
+Build a premium static website that combines:
+
+1. city guides
+2. suburb guides
+3. curated directory listings
+4. commercial pages
+5. original editorial articles
+6. monetization-ready support pages
+
+The final result must feel:
+- modern
+- elegant
+- calm
+- high-trust
+- buyer-friendly
+- advertiser-friendly
+- mobile-first
+- SEO-safe
+
+================================
+BRAND / POSITIONING
+================================
+
+Visible brand:
+Massage Services For You
+
+Domain:
+thaimassageforu.com
+
+Positioning:
+A trusted guide to massage, beauty, and therapy services in Melbourne and Sydney.
+
+Important wording rules:
+- Prefer “massage services”, “massage, beauty and therapy”, “wellness services”
+- Do NOT overuse “Thai massage” in visible headings/body copy
+- Do NOT use template language
+- Do NOT say things like:
+  * “this page is built for search intent”
+  * “avoid thin content”
+  * “designed for SEO”
+  * “compare options easily”
+  * “clear descriptions for people deciding what to book”
+  * any wording that sounds like website-builder filler
+- Every page must sound authored, specific, and composed
+- The copy should feel like someone has actually looked at these suburbs and written with judgement
+
+Tone:
+- professional
+- calm
+- understated
+- polished
+- commercially intelligent
+- no cheesy spa clichés
+- no hypey marketing nonsense
+
+================================
+DESIGN DIRECTION
+================================
+
+The current site must be redesigned to feel premium and modern.
+
+Visual requirements:
+- remove the brown-heavy look
+- use a sophisticated palette:
+  * white / off-white / soft neutral backgrounds
+  * elegant cool accents like muted blue, teal, soft coral, or lavender
+- generous whitespace
+- refined typography
+- strong spacing rhythm
+- premium cards
+- soft shadows
+- rounded corners
+- clean layout hierarchy
+
+Hero requirements:
+- homepage hero should be image-led
+- no large text over the hero image
+- hero image should be a beautiful, calming, high-quality local image
+- after hero image, place polished intro copy below
+
+Images:
+- do NOT hotlink images
+- download free, high-resolution, commercially usable images
+- store them locally inside /images
+- all main visuals must be local files
+- use the best available free images for:
+  * homepage hero
+  * about page
+  * service cards
+  * city hub pages
+  * suburb cards
+  * article hero images
+  * CTA blocks
+- include a simple elegant local logo file in /images/logo.png
+- avoid ugly placeholders
+- remove weak or mismatched images
+- no SVG dependency unless absolutely necessary
+
+Technical design requirements:
+- static HTML/CSS/JS only
+- GitHub Pages compatible
+- relative internal links
+- all navigation working
+- fast load
+- compressed images
+- alt text on every image
+
+================================
+SITE ARCHITECTURE
+================================
+
+Build a focused, high-quality site.
+
+Do NOT create a bloated site.
+Prioritize strong pages over volume.
+
+Create these core pages:
+
+1. index.html
+2. melbourne.html
+3. sydney.html
+4. services.html
+5. directory.html
+6. featured-listings.html
+7. advertise.html
+8. submit-a-listing.html
+9. about.html
+10. contact.html
+11. faq.html
+12. affiliate.html
+13. privacy-policy.html
+
+Suburb pages for Melbourne:
+14. melbourne-cbd.html
+15. south-yarra.html
+16. richmond.html
+17. st-kilda.html
+
+Suburb pages for Sydney:
+18. sydney-cbd.html
+19. surry-hills.html
+20. bondi-junction.html
+21. parramatta.html
+
+Editorial article pages:
+22. best-massage-melbourne.html
+23. best-massage-sydney.html
+24. south-yarra-vs-richmond.html
+25. bondi-junction-vs-surry-hills.html
+26. first-massage-appointment-guide.html
+27. deep-tissue-vs-relaxation.html
+28. how-often-should-you-book-a-massage.html
+29. how-to-choose-a-professional-provider.html
+30. massage-wellness-gift-guide.html
+31. best-booking-tools-for-massage-businesses.html
+
+That is the main final site structure.
+
+================================
+CITY / SUBURB STRATEGY
+================================
+
+Cities:
+- Melbourne
+- Sydney
+
+Melbourne suburbs:
+- Melbourne CBD
+- South Yarra
+- Richmond
+- St Kilda
+
+Sydney suburbs:
+- Sydney CBD
+- Surry Hills
+- Bondi Junction
+- Parramatta
+
+Each city page must feel like a real city guide.
+Each suburb page must feel distinct.
+Do NOT clone tone across suburbs.
+
+Examples of tonal direction:
+- Melbourne CBD: convenience, city pace, office workers, hotel guests, clarity
+- South Yarra: polished, refined, style-conscious, convenience + premium feel
+- Richmond: practical, busy, tension-release, active/work-heavy audience
+- St Kilda: character, locals + visitors, atmosphere, approachable but still professional
+
+- Sydney CBD: fast-moving, practical, central convenience
+- Surry Hills: variety, style, urban wellness mix
+- Bondi Junction: accessibility, premium convenience, east-side wellness traffic
+- Parramatta: practical western-Sydney anchor, broad utility
+
+Write each suburb page with its own personality while staying within one brand voice.
+
+================================
+DIRECTORY / LISTING SYSTEM
+================================
+
+Create a static data-driven listing system.
+
+Files to create:
+- /data/listings.json
+- /data/suburbs.json
+- /data/categories.json
+
+Listing schema:
+- id
+- business_name
+- city
+- suburb
+- category
+- short_description
+- price_band
+- address
+- phone
+- website
+- booking_url
+- featured
+- premium
+- badges
+- services
+- opening_hours
+- review_summary
+- image
+- affiliate_partner_optional
+- lead_tracking_optional
+
+Create at least 24 seed listings:
+- 12 Melbourne
+- 12 Sydney
+Distributed across the chosen suburbs and categories.
+
+These can be placeholder/demo listings, but must be presented cleanly and clearly as curated listings.
+Do NOT make fake review counts or deceptive claims.
+If needed, use neutral placeholder-style listing data that looks structurally realistic without pretending to be verified fact.
+
+Directory page requirements:
+- filter by city
+- filter by suburb
+- filter by category
+- filter by price band
+- filter by featured only
+- work with JS, but still render useful content without JS
+
+Listing card design:
+- image
+- business name
+- suburb
+- category
+- price band
+- 3 highlights
+- CTA buttons:
+  * Visit website
+  * Book now
+  * Call now
+
+Featured listings page:
+- polished sponsorship-ready layout
+- visible “Featured” styling
+- space for premium sponsor blocks
+- “Advertise with us” CTA
+
+================================
+SERVICES / CATEGORY MODEL
+================================
+
+Core categories:
+- Relaxation massage
+- Deep tissue
+- Remedial massage
+- Couples massage
+- Foot massage
+- Pregnancy massage
+- Luxury spa / premium wellness
+
+Services page must:
+- read like a real service guide
+- explain how people actually choose between treatment styles
+- avoid fluff
+- include meaningful copy depth
+- link into city pages, suburb pages, and directory pages
+
+================================
+CONTENT WRITING RULES
+================================
+
+This is critical.
+
+Every page must:
+- feel professionally written
+- feel composed and observed
+- avoid obvious SEO filler
+- avoid doorway-page style text
+- avoid repetitive structure that screams template
+- avoid robotic rhythm
+- avoid “for search intent”, “for readers”, “for rankings” language
+- avoid generic spa clichés
+
+The writing must feel like:
+- someone actually visited or carefully understood the market
+- someone is describing atmosphere, decision factors, and local differences with judgement
+- a real editorial/local-guide voice
+
+Page content must be substantial.
+No thin pages.
+No paragraph swapping.
+No spun suburb pages.
+
+Each city page should include:
+- what makes the city market different
+- how readers should compare providers
+- differences between suburbs
+- how to think about convenience vs atmosphere vs value
+- commercial guide elements without sounding salesy
+
+Each suburb page should include:
+- a real local-feeling intro
+- treatment style / atmosphere expectations
+- who the suburb tends to suit
+- what kind of service mix feels natural there
+- how it differs from other nearby areas
+- natural links back to city, services, directory, contact
+
+================================
+10 ARTICLE REQUIREMENTS
+================================
+
+Write all 10 editorial articles as original long-form pages.
+
+Length:
+- 1,200 to 1,800 words each
+
+Each article must include:
+- strong intro
+- well-written subheadings
+- practical guidance
+- internal links
+- restrained CTA
+- unique meta title
+- unique meta description
+- canonical
+- Article schema
+- local hero image from /images
+
+Create these exact article pages:
+
+1. best-massage-melbourne.html
+Title:
+Best Massage in Melbourne: How to Compare Quality, Atmosphere, and Value
+
+2. best-massage-sydney.html
+Title:
+Best Massage in Sydney: What Locals and Visitors Usually Prioritise
+
+3. south-yarra-vs-richmond.html
+Title:
+South Yarra vs Richmond for Massage Services: Which Area Suits What Kind of Booking
+
+4. bondi-junction-vs-surry-hills.html
+Title:
+Bondi Junction vs Surry Hills for Massage and Beauty Treatments
+
+5. first-massage-appointment-guide.html
+Title:
+What to Expect From a First Massage Appointment
+
+6. deep-tissue-vs-relaxation.html
+Title:
+Deep Tissue vs Relaxation Massage: Which One Suits Your Week
+
+7. how-often-should-you-book-a-massage.html
+Title:
+How Often Should You Book a Massage Service
+
+8. how-to-choose-a-professional-provider.html
+Title:
+How to Choose a Professional Massage, Beauty, or Therapy Provider
+
+9. massage-wellness-gift-guide.html
+Title:
+Gift Guide: Best Massage and Wellness Gift Ideas in Melbourne and Sydney
+
+10. best-booking-tools-for-massage-businesses.html
+Title:
+Best Booking Tools for Massage and Beauty Businesses in Australia
+
+Article-specific guidance:
+- Melbourne and Sydney articles must reference the chosen suburbs naturally
+- comparison articles must feel genuinely comparative, not formulaic
+- educational articles must be genuinely useful enough for AdSense review
+- gift guide and booking tools article should be affiliate-friendly without sounding pushy
+
+================================
+MONETIZATION REQUIREMENTS
+================================
+
+The site must support four revenue channels:
+
+1. Featured listings
+2. Lead generation / tracked click-outs
+3. Affiliate links
+4. AdSense
+
+Implement support for these channels:
+
+Featured listings:
+- premium card style
+- “featured” treatment in listing cards
+- featured sections on city pages
+- featured-listings.html page
+- advertise.html page with benefits of premium placement
+
+Lead generation:
+- listing buttons for visit / book / call
+- structure ready for future tracked click-outs
+
+Affiliate support:
+- affiliate.html disclosure page
+- “partner recommendations” sections on relevant editorial pages
+- clear disclosure-ready design
+- no deceptive link placement
+
+AdSense readiness:
+- complete support pages
+- visible navigation
+- visible footer links
+- original content
+- enough content on every page
+- ads.txt included
+- no intrusive popups
+- layout should remain usable even with ads inserted later
+
+Buyer appeal:
+- site must look like a saleable digital asset
+- polished footer
+- polished About page
+- polished Advertise page
+- strong information architecture
+- no junk content
+
+================================
+TRUST / POLICY PAGES
+================================
+
+Must include and fully link:
+- about.html
+- contact.html
+- faq.html
+- affiliate.html
+- privacy-policy.html
+
+Also create:
+- advertise.html
+- submit-a-listing.html
+
+These pages must feel real, not placeholder.
+
+================================
+SEO REQUIREMENTS
+================================
+
+Implement proper SEO across the site:
+
+- unique title tag on every page
+- unique meta description on every page
+- canonical tags
+- robots.txt
+- sitemap.xml
+- ads.txt
+- favicon/logo
+- heading hierarchy
+- alt text on all images
+- clean internal linking
+- no broken links
+- relative links only
+- static deploy safe
+
+Structured data:
+- LocalBusiness / Organization on core pages
+- BreadcrumbList on suburb and article pages
+- FAQPage schema on faq.html
+- Article schema on all 10 article pages
+- ItemList where appropriate on directory / featured listings
+
+Create:
+- robots.txt
+- sitemap.xml including all pages
+- ads.txt placeholder
+- CNAME if already present should be preserved
+- keep GitHub Pages compatibility
+
+================================
+FOOTER / NAV / UX
+================================
+
+Header:
+- logo
+- main nav:
+  Home
+  Melbourne
+  Sydney
+  Services
+  Directory
+  Featured
+  About
+  Contact
+
+Footer:
+- About
+- Contact
+- FAQ
+- Privacy Policy
+- Affiliate Disclosure
+- Advertise
+- Submit a Listing
+- city links
+- suburb links
+- copyright
+
+UX requirements:
+- excellent mobile layout
+- clear CTA buttons
+- premium card styling
+- readable article layout
+- no clutter
+- no broken breadcrumb trails
+
+================================
+IMPORTANT CONTENT CONSTRAINTS
+================================
+
+Do NOT:
+- use lorem ipsum
+- use filler text
+- use obvious AI-sounding patterns
+- repeat the same structure mechanically across suburb pages
+- write anything that sounds like a design brief inside the website copy
+- write “this page helps with SEO” or similar
+- write in an immature or generic way
+- overstate facts you cannot verify
+
+Do:
+- write polished, commercially useful content
+- keep the tone restrained and professional
+- make every core page feel finished
+- make the site feel like a real brand, not a project demo
+
+================================
+OUTPUT REQUIREMENTS
+================================
+
+Make all required file edits and additions.
+
+Preserve:
+- local image folder structure where possible
+- local deployment compatibility
+- static hosting compatibility
+
+Create/update:
+- all HTML pages listed above
+- CSS
+- JS if needed
+- JSON data files
+- robots.txt
+- sitemap.xml
+- ads.txt
+- any missing local images
+- local logo
+
+At the end:
+- ensure all internal links work
+- ensure there are no orphan pages
+- ensure the site is ready to zip and upload directly to GitHub Pages
+
+Do the full implementation now.

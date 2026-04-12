@@ -25,21 +25,21 @@
     "name": "Couples Massage",
     "slug": "couples-massage",
     "description": "Simultaneous treatments in a shared room for two people. A popular choice for anniversaries, birthdays, or simply a shared wellness experience.",
-    "listing_count": 2
+    "listing_count": 1
   },
   {
     "id": "foot-massage",
     "name": "Foot Massage",
     "slug": "foot-massage",
     "description": "Focused treatment on the feet and lower legs. Reflexology-influenced or direct pressure-based — useful for those who stand long hours or travel frequently.",
-    "listing_count": 1
+    "listing_count": 2
   },
   {
     "id": "pregnancy-massage",
     "name": "Pregnancy Massage",
     "slug": "pregnancy-massage",
     "description": "Adapted massage for expectant mothers, using positioning and pressure specifically suited to pregnancy. Should only be performed by practitioners trained in prenatal massage.",
-    "listing_count": 1
+    "listing_count": 2
   },
   {
     "id": "luxury-spa",

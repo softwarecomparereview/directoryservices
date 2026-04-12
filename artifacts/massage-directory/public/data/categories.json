@@ -5,7 +5,7 @@
     "slug": "relaxation-massage",
     "description": "Full-body relaxation massage using gentle to medium pressure, typically with oil. Suited to stress relief, general unwinding, and those new to massage.",
     "icon": "🌿",
-    "listing_count": 35
+    "listing_count": 12
   },
   {
     "id": "deep-tissue",
@@ -21,7 +21,7 @@
     "slug": "remedial-massage",
     "description": "A clinically oriented treatment addressing specific muscular conditions, pain, and postural issues. Often eligible for private health fund rebates in Australia.",
     "icon": "🩺",
-    "listing_count": 5
+    "listing_count": 3
   },
   {
     "id": "couples-massage",
@@ -45,7 +45,7 @@
     "slug": "pregnancy-massage",
     "description": "Adapted massage for expectant mothers, using positioning and pressure specifically suited to pregnancy. Should only be performed by practitioners trained in prenatal massage.",
     "icon": "🤰",
-    "listing_count": 2
+    "listing_count": 1
   },
   {
     "id": "luxury-spa",

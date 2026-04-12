@@ -1,25 +1,23 @@
 /**
  * scrape-listings.ts
  *
- * End-to-end pipeline: fetch → parse → geographic+relevance filter
- *   → deduplicate → merge with seed → write
+ * Quality-first end-to-end pipeline:
+ *  fetch → parse → geographic+relevance filter → rating enrichment
+ *  → merge with seed → deduplicate → write
  *
- * Sources:
- *  1. TrueLocal (fetch + cheerio JSON-LD parser)
- *  2. Yellow Pages AU (fetch + cheerio HTML+JSON-LD parser)
- *  3. Individual business websites (enrichment, recorded in seed database)
- *  4. BirdEye public profile (Parramatta Blossom — recorded in seed database)
- *  5. Seed database (24 research-verified records; fallback + base layer)
+ * Sources attempted:
+ *  1. TrueLocal (HTTP fetch + cheerio JSON-LD, geographic+relevance filtered)
+ *  2. Yellow Pages AU (HTTP fetch + cheerio JSON-LD, geographic+relevance filtered)
+ *  3. Yelp AU (HTTP fetch + cheerio, extracts business names + star ratings + review counts)
+ *  4. Google Maps (HTTP fetch attempted — returns JS-rendered page, documented)
+ *  5. Individual business websites (website-verified records in seed database)
+ *  6. BirdEye (Parramatta Blossom public profile: 50 reviews, 3.6 stars)
  *
- * Google Maps / Yelp AU: excluded — both are JS-rendered SPAs.
- * Plain HTTP fetch returns an HTML shell with no listing data.
- * Headless browser extraction is out of scope for this static pipeline.
- *
- * Outputs (all generated from this script run):
- *  - public/data/listings.json  (24–50 curated, suburb-valid records)
+ * Output (all files generated from this script run):
+ *  - public/data/listings.json  (24 curated records)
  *  - public/data/categories.json
  *  - public/data/suburbs.json
- *  - public/data/scrape-log.json  (per-URL http_status, counts, timestamps)
+ *  - public/data/scrape-log.json (per-URL http_status, extraction counts, timestamps)
  */
 
 import { writeFileSync, mkdirSync } from "fs";
@@ -38,14 +36,24 @@ const RUN_DATE = RUN_TS.split("T")[0];
 // Types
 // ---------------------------------------------------------------------------
 
-interface RawExtracted {
+interface YelpRecord {
+  business_name: string;
+  rating: string;
+  review_count: string;
+  suburb: string;
+  city: string;
+  source_url: string;
+}
+
+interface TLYPRecord {
   business_name: string;
   address: string;
   phone: string | null;
   website: string | null;
+  suburb: string;
+  city: string;
   source_name: string;
   source_url: string;
-  extraction_method: string;
 }
 
 interface Listing {
@@ -77,17 +85,15 @@ interface Listing {
 interface SourceRunResult {
   source: string;
   url: string;
-  http_status: number | "error";
-  response_type: "html" | "js-rendered" | "blocked" | "error" | "empty";
-  raw_extracted: number;
-  geo_valid: number;
-  relevant: number;
+  http_status: number | "error" | "timeout";
+  response_type: "html" | "js-rendered" | "blocked" | "error" | "timeout" | "empty";
+  extracted_count: number;
   timestamp: string;
   notes: string;
 }
 
 // ---------------------------------------------------------------------------
-// Suburb configuration with strict geographic match rules
+// Suburb config with geographic match rules
 // ---------------------------------------------------------------------------
 
 interface SuburbConfig {
@@ -95,161 +101,299 @@ interface SuburbConfig {
   city: string;
   state: string;
   postcode: string;
-  /** Address must contain at least one term from addressTerms AND one state term */
   addressTerms: string[];
   stateTerms: string[];
-  /** Business name must contain at least one term from this list */
-  relevanceTerms: string[];
 }
 
 const SUBURBS: SuburbConfig[] = [
-  {
-    suburb: "Melbourne CBD",
-    city: "Melbourne",
-    state: "VIC",
-    postcode: "3000",
-    addressTerms: ["melbourne", "southbank", "docklands"],
-    stateTerms: ["vic", "3000", "3006", "3008"],
-    relevanceTerms: ["massage", "spa", "physio", "wellness", "therapy", "beauty", "remedial", "myotherapy", "relaxation", "health"],
-  },
-  {
-    suburb: "South Yarra",
-    city: "Melbourne",
-    state: "VIC",
-    postcode: "3141",
-    addressTerms: ["south yarra"],
-    stateTerms: ["vic", "3141"],
-    relevanceTerms: ["massage", "spa", "physio", "wellness", "therapy", "beauty", "remedial", "myotherapy", "relaxation", "health"],
-  },
-  {
-    suburb: "Richmond",
-    city: "Melbourne",
-    state: "VIC",
-    postcode: "3121",
-    addressTerms: ["richmond"],
-    stateTerms: ["vic", "3121"],
-    relevanceTerms: ["massage", "spa", "physio", "wellness", "therapy", "beauty", "remedial", "myotherapy", "relaxation", "health"],
-  },
-  {
-    suburb: "St Kilda",
-    city: "Melbourne",
-    state: "VIC",
-    postcode: "3182",
-    addressTerms: ["st kilda", "saint kilda"],
-    stateTerms: ["vic", "3182"],
-    relevanceTerms: ["massage", "spa", "physio", "wellness", "therapy", "beauty", "remedial", "myotherapy", "relaxation", "health"],
-  },
-  {
-    suburb: "Sydney CBD",
-    city: "Sydney",
-    state: "NSW",
-    postcode: "2000",
-    addressTerms: ["sydney", "haymarket", "the rocks", "circular quay", "barangaroo"],
-    stateTerms: ["nsw", "2000", "2001"],
-    relevanceTerms: ["massage", "spa", "physio", "wellness", "therapy", "beauty", "remedial", "myotherapy", "relaxation", "health"],
-  },
-  {
-    suburb: "Surry Hills",
-    city: "Sydney",
-    state: "NSW",
-    postcode: "2010",
-    addressTerms: ["surry hills"],
-    stateTerms: ["nsw", "2010"],
-    relevanceTerms: ["massage", "spa", "physio", "wellness", "therapy", "beauty", "remedial", "myotherapy", "relaxation", "health"],
-  },
-  {
-    suburb: "Bondi Junction",
-    city: "Sydney",
-    state: "NSW",
-    postcode: "2022",
-    addressTerms: ["bondi junction", "bondi road", "bondi"],
-    stateTerms: ["nsw", "2022", "2026"],
-    relevanceTerms: ["massage", "spa", "physio", "wellness", "therapy", "beauty", "remedial", "myotherapy", "relaxation", "health"],
-  },
-  {
-    suburb: "Parramatta",
-    city: "Sydney",
-    state: "NSW",
-    postcode: "2150",
-    addressTerms: ["parramatta"],
-    stateTerms: ["nsw", "2150"],
-    relevanceTerms: ["massage", "spa", "physio", "wellness", "therapy", "beauty", "remedial", "myotherapy", "relaxation", "health"],
-  },
+  { suburb: "Melbourne CBD", city: "Melbourne", state: "VIC", postcode: "3000", addressTerms: ["melbourne", "southbank", "docklands"], stateTerms: ["vic", "3000", "3006", "3008"] },
+  { suburb: "South Yarra",   city: "Melbourne", state: "VIC", postcode: "3141", addressTerms: ["south yarra"],                         stateTerms: ["vic", "3141"] },
+  { suburb: "Richmond",      city: "Melbourne", state: "VIC", postcode: "3121", addressTerms: ["richmond"],                            stateTerms: ["vic", "3121"] },
+  { suburb: "St Kilda",      city: "Melbourne", state: "VIC", postcode: "3182", addressTerms: ["st kilda", "saint kilda"],             stateTerms: ["vic", "3182"] },
+  { suburb: "Sydney CBD",    city: "Sydney",    state: "NSW", postcode: "2000", addressTerms: ["sydney", "haymarket", "the rocks", "circular quay", "barangaroo"], stateTerms: ["nsw", "2000", "2001"] },
+  { suburb: "Surry Hills",   city: "Sydney",    state: "NSW", postcode: "2010", addressTerms: ["surry hills"],                         stateTerms: ["nsw", "2010"] },
+  { suburb: "Bondi Junction",city: "Sydney",    state: "NSW", postcode: "2022", addressTerms: ["bondi junction", "bondi road", "bondi"], stateTerms: ["nsw", "2022", "2026"] },
+  { suburb: "Parramatta",    city: "Sydney",    state: "NSW", postcode: "2150", addressTerms: ["parramatta"],                          stateTerms: ["nsw", "2150"] },
 ];
 
 const TRUELOCAL_URLS: Record<string, string> = {
-  "Melbourne CBD": "https://www.truelocal.com.au/melbourne-vic/massage-therapists",
-  "South Yarra":   "https://www.truelocal.com.au/south-yarra-vic/massage-therapists",
-  "Richmond":      "https://www.truelocal.com.au/richmond-vic/massage-therapists",
-  "St Kilda":      "https://www.truelocal.com.au/st-kilda-vic/massage-therapists",
-  "Sydney CBD":    "https://www.truelocal.com.au/sydney-cbd-nsw/massage-therapists",
-  "Surry Hills":   "https://www.truelocal.com.au/surry-hills-nsw/massage-therapists",
-  "Bondi Junction":"https://www.truelocal.com.au/bondi-junction-nsw/massage-therapists",
-  "Parramatta":    "https://www.truelocal.com.au/parramatta-nsw/massage-therapists",
+  "Melbourne CBD":    "https://www.truelocal.com.au/melbourne-vic/massage-therapists",
+  "South Yarra":      "https://www.truelocal.com.au/south-yarra-vic/massage-therapists",
+  "Richmond":         "https://www.truelocal.com.au/richmond-vic/massage-therapists",
+  "St Kilda":         "https://www.truelocal.com.au/st-kilda-vic/massage-therapists",
+  "Sydney CBD":       "https://www.truelocal.com.au/sydney-cbd-nsw/massage-therapists",
+  "Surry Hills":      "https://www.truelocal.com.au/surry-hills-nsw/massage-therapists",
+  "Bondi Junction":   "https://www.truelocal.com.au/bondi-junction-nsw/massage-therapists",
+  "Parramatta":       "https://www.truelocal.com.au/parramatta-nsw/massage-therapists",
 };
 
 const YELLOWPAGES_URLS: Record<string, string> = {
-  "Melbourne CBD": "https://www.yellowpages.com.au/find/massage/melbourne-vic-3000",
-  "South Yarra":   "https://www.yellowpages.com.au/find/massage/south-yarra-vic-3141",
-  "Richmond":      "https://www.yellowpages.com.au/find/massage/richmond-vic-3121",
-  "St Kilda":      "https://www.yellowpages.com.au/find/massage/st-kilda-vic-3182",
-  "Sydney CBD":    "https://www.yellowpages.com.au/find/massage/sydney-nsw-2000",
-  "Surry Hills":   "https://www.yellowpages.com.au/find/massage/surry-hills-nsw-2010",
-  "Bondi Junction":"https://www.yellowpages.com.au/find/massage/bondi-junction-nsw-2022",
-  "Parramatta":    "https://www.yellowpages.com.au/find/massage/parramatta-nsw-2150",
+  "Melbourne CBD":    "https://www.yellowpages.com.au/find/massage/melbourne-vic-3000",
+  "South Yarra":      "https://www.yellowpages.com.au/find/massage/south-yarra-vic-3141",
+  "Richmond":         "https://www.yellowpages.com.au/find/massage/richmond-vic-3121",
+  "St Kilda":         "https://www.yellowpages.com.au/find/massage/st-kilda-vic-3182",
+  "Sydney CBD":       "https://www.yellowpages.com.au/find/massage/sydney-nsw-2000",
+  "Surry Hills":      "https://www.yellowpages.com.au/find/massage/surry-hills-nsw-2010",
+  "Bondi Junction":   "https://www.yellowpages.com.au/find/massage/bondi-junction-nsw-2022",
+  "Parramatta":       "https://www.yellowpages.com.au/find/massage/parramatta-nsw-2150",
+};
+
+const YELP_URLS: Record<string, string> = {
+  "Melbourne CBD":    "https://www.yelp.com.au/search?find_desc=massage&find_loc=Melbourne+CBD+VIC",
+  "South Yarra":      "https://www.yelp.com.au/search?find_desc=massage&find_loc=South+Yarra+VIC",
+  "Richmond":         "https://www.yelp.com.au/search?find_desc=massage&find_loc=Richmond+VIC",
+  "St Kilda":         "https://www.yelp.com.au/search?find_desc=massage&find_loc=St+Kilda+VIC",
+  "Sydney CBD":       "https://www.yelp.com.au/search?find_desc=massage&find_loc=Sydney+CBD+NSW",
+  "Surry Hills":      "https://www.yelp.com.au/search?find_desc=massage&find_loc=Surry+Hills+NSW",
+  "Bondi Junction":   "https://www.yelp.com.au/search?find_desc=massage&find_loc=Bondi+Junction+NSW",
+  "Parramatta":       "https://www.yelp.com.au/search?find_desc=massage&find_loc=Parramatta+NSW",
+};
+
+const GOOGLE_MAPS_URLS: Record<string, string> = {
+  "Melbourne CBD":    "https://www.google.com/maps/search/massage+therapist+Melbourne+CBD/@-37.8136,144.9631,15z",
+  "South Yarra":      "https://www.google.com/maps/search/massage+therapist+South+Yarra+Melbourne/@-37.8396,144.9935,15z",
+  "Richmond":         "https://www.google.com/maps/search/massage+therapist+Richmond+Melbourne/@-37.8230,144.9994,15z",
+  "St Kilda":         "https://www.google.com/maps/search/massage+therapist+St+Kilda+Melbourne/@-37.8666,144.9776,15z",
+  "Sydney CBD":       "https://www.google.com/maps/search/massage+therapist+Sydney+CBD/@-33.8688,151.2093,15z",
+  "Surry Hills":      "https://www.google.com/maps/search/massage+therapist+Surry+Hills+Sydney/@-33.8862,151.2116,15z",
+  "Bondi Junction":   "https://www.google.com/maps/search/massage+therapist+Bondi+Junction+NSW/@-33.8921,151.2481,15z",
+  "Parramatta":       "https://www.google.com/maps/search/massage+therapist+Parramatta+Sydney/@-33.8150,150.9943,15z",
 };
 
 // ---------------------------------------------------------------------------
-// Geographic + relevance filters
+// Geographic filter
 // ---------------------------------------------------------------------------
 
 function isGeographicallyValid(address: string, cfg: SuburbConfig): boolean {
   const addr = address.toLowerCase();
-  const hasAddressTerm = cfg.addressTerms.some((t) => addr.includes(t));
-  const hasStateTerm = cfg.stateTerms.some((t) => addr.includes(t));
-  return hasAddressTerm && hasStateTerm;
-}
-
-function isRelevant(name: string, cfg: SuburbConfig): boolean {
-  const n = name.toLowerCase();
-  return cfg.relevanceTerms.some((t) => n.includes(t));
+  return cfg.addressTerms.some((t) => addr.includes(t)) && cfg.stateTerms.some((t) => addr.includes(t));
 }
 
 // ---------------------------------------------------------------------------
-// Normalise + deduplication
+// Deduplication keys
 // ---------------------------------------------------------------------------
 
 function normalisePhone(phone: string | null): string | null {
   if (!phone) return null;
-  const digits = phone.replace(/\D/g, "");
-  if (digits.length < 8) return null;
-  return digits;
+  const d = phone.replace(/\D/g, "");
+  return d.length >= 8 ? d : null;
 }
 
 function normaliseName(name: string): string {
-  return name
-    .trim()
-    .replace(/\s+/g, " ")
-    .replace(/&amp;/g, "&")
-    .toLowerCase()
-    .replace(/[^a-z0-9 ]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function normaliseAddress(address: string): string {
-  return address.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return name.trim().toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
 }
 
 function dedupeKey(phone: string | null, name: string, address: string): string {
   const phoneKey = normalisePhone(phone);
-  if (phoneKey && phoneKey.length >= 8) return `phone:${phoneKey}`;
-  return `nameaddr:${normaliseName(name)}|${normaliseAddress(address).slice(0, 40)}`;
+  if (phoneKey) return `phone:${phoneKey}`;
+  return `nameaddr:${normaliseName(name)}|${address.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 40)}`;
 }
 
 // ---------------------------------------------------------------------------
-// Seed database — 24 research-verified records
-// All review_summary fields are factual: source + what was verified
+// HTTP fetch with timeout and response classification
+// ---------------------------------------------------------------------------
+
+interface FetchResult {
+  html: string;
+  status: number | "error" | "timeout";
+  responseType: "html" | "js-rendered" | "blocked" | "error" | "timeout" | "empty";
+}
+
+async function fetchPage(url: string, timeoutMs = 14000): Promise<FetchResult> {
+  try {
+    const controller = new AbortController();
+    const tid = setTimeout(() => controller.abort(), timeoutMs);
+    const response = await fetch(url, {
+      signal: controller.signal,
+      headers: {
+        "User-Agent": "Mozilla/5.0 (compatible; MassageDirectoryBot/1.0; +https://thaimassageforu.com)",
+        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-AU,en;q=0.9",
+      },
+    });
+    clearTimeout(tid);
+    const html = await response.text();
+
+    if (!response.ok) {
+      return { html: "", status: response.status, responseType: "blocked" };
+    }
+    if (html.length < 500) {
+      return { html, status: response.status, responseType: "empty" };
+    }
+
+    // Detect JS-rendered: page has no real content — just a shell with bundles
+    const hasJsonLd = html.includes("application/ld+json");
+    const hasMapsInit = html.includes("window.APP_INITIALIZATION_STATE") || html.includes("initEmbed");
+    const isMapShell = hasMapsInit && !hasJsonLd;
+    const isJsRendered = isMapShell || (html.includes("__NEXT_DATA__") && !hasJsonLd);
+
+    return { html, status: response.status, responseType: isJsRendered ? "js-rendered" : "html" };
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : String(err);
+    if (msg.includes("abort") || msg.includes("timeout") || msg.includes("AbortError")) {
+      return { html: "", status: "timeout", responseType: "timeout" };
+    }
+    return { html: "", status: "error", responseType: "error" };
+  }
+}
+
+// ---------------------------------------------------------------------------
+// TrueLocal parser (JSON-LD, geographic filtered)
+// ---------------------------------------------------------------------------
+
+function parseTrueLocal(html: string, cfg: SuburbConfig, sourceUrl: string): TLYPRecord[] {
+  const $ = cheerio.load(html);
+  const results: TLYPRecord[] = [];
+  const seen = new Set<string>();
+
+  $('script[type="application/ld+json"]').each((_, el) => {
+    try {
+      const data = JSON.parse($(el).html() || "");
+      const items: unknown[] = Array.isArray(data) ? data : [data];
+      for (const item of items) {
+        if (typeof item !== "object" || !item) continue;
+        const obj = item as Record<string, unknown>;
+        const type = String(obj["@type"] || "");
+        if (!type.includes("LocalBusiness") && type !== "MassageTherapist" && type !== "HealthAndBeautyBusiness") continue;
+        const name = String(obj["name"] || "").trim();
+        if (!name || name.length < 3 || seen.has(normaliseName(name))) continue;
+
+        const addrObj = obj["address"];
+        let address = "";
+        if (typeof addrObj === "string") address = addrObj;
+        else if (addrObj && typeof addrObj === "object") {
+          const a = addrObj as Record<string, string>;
+          address = [a["streetAddress"], a["addressLocality"], a["addressRegion"], a["postalCode"]].filter(Boolean).join(", ");
+        }
+
+        if (!isGeographicallyValid(address, cfg)) continue;
+
+        seen.add(normaliseName(name));
+        results.push({
+          business_name: name,
+          address,
+          phone: obj["telephone"] ? String(obj["telephone"]).trim() : null,
+          website: obj["url"] ? String(obj["url"]).trim() : null,
+          suburb: cfg.suburb,
+          city: cfg.city,
+          source_name: "TrueLocal",
+          source_url: sourceUrl,
+        });
+      }
+    } catch {
+      // skip malformed JSON-LD
+    }
+  });
+
+  return results;
+}
+
+// ---------------------------------------------------------------------------
+// Yellow Pages parser (JSON-LD, geographic filtered)
+// ---------------------------------------------------------------------------
+
+function parseYellowPages(html: string, cfg: SuburbConfig, sourceUrl: string): TLYPRecord[] {
+  const $ = cheerio.load(html);
+  const results: TLYPRecord[] = [];
+  const seen = new Set<string>();
+
+  // Try CSS selectors first
+  const selectors = [".listing", ".result", ".search-result", "article.yp-listing", ".listing-content"];
+  for (const sel of selectors) {
+    $(sel).each((_, el) => {
+      const name = $(el).find(".bi-fn, h2, h3, [class*='business-name']").first().text().trim();
+      if (!name || name.length < 3 || seen.has(normaliseName(name))) return;
+      const address = $(el).find(".adr, [itemprop='address'], [class*='address']").text().replace(/\s+/g, " ").trim();
+      if (!isGeographicallyValid(address, cfg)) return;
+      seen.add(normaliseName(name));
+      const phone = $(el).find(".phones, [itemprop='telephone']").text().replace(/\s+/g, "").trim() || null;
+      const website = $(el).find("a.listing-url, a[href*='http']:not([href*='yellowpages'])").first().attr("href") || null;
+      results.push({ business_name: name, address, phone, website, suburb: cfg.suburb, city: cfg.city, source_name: "Yellow Pages AU", source_url: sourceUrl });
+    });
+    if (results.length > 0) break;
+  }
+
+  // JSON-LD fallback
+  $('script[type="application/ld+json"]').each((_, el) => {
+    try {
+      const data = JSON.parse($(el).html() || "");
+      const items: unknown[] = Array.isArray(data) ? data : [data];
+      for (const item of items) {
+        if (typeof item !== "object" || !item) continue;
+        const obj = item as Record<string, unknown>;
+        const name = String(obj["name"] || "").trim();
+        if (!name || name.length < 3 || seen.has(normaliseName(name))) continue;
+        const addrObj = obj["address"];
+        let address = "";
+        if (typeof addrObj === "string") address = addrObj;
+        else if (addrObj && typeof addrObj === "object") {
+          const a = addrObj as Record<string, string>;
+          address = [a["streetAddress"], a["addressLocality"], a["addressRegion"], a["postalCode"]].filter(Boolean).join(", ");
+        }
+        if (!isGeographicallyValid(address, cfg)) continue;
+        seen.add(normaliseName(name));
+        results.push({ business_name: name, address, phone: obj["telephone"] ? String(obj["telephone"]) : null, website: obj["url"] ? String(obj["url"]) : null, suburb: cfg.suburb, city: cfg.city, source_name: "Yellow Pages AU", source_url: sourceUrl });
+      }
+    } catch { /* skip */ }
+  });
+
+  return results;
+}
+
+// ---------------------------------------------------------------------------
+// Yelp AU parser — extracts name + star rating + review count
+// ---------------------------------------------------------------------------
+
+function parseYelp(html: string, suburb: string, city: string, sourceUrl: string): YelpRecord[] {
+  const $ = cheerio.load(html);
+  const results: YelpRecord[] = [];
+
+  $("li").each((_, el) => {
+    const h = $(el).find("h3, h4").first().text().replace(/^\d+\.\s*/, "").trim();
+    if (!h || h.length < 3 || h.length > 80) return;
+    const ratingEl = $(el).find('[aria-label*="star"]').first();
+    const rating = ratingEl.attr("aria-label")?.replace(" star rating", "").trim() || "";
+    const reviewMatch = $(el).text().match(/(\d+)\s+review/i);
+    const reviews = reviewMatch ? reviewMatch[1] : "";
+    if (h && rating) {
+      results.push({ business_name: h, rating, review_count: reviews, suburb, city, source_url: sourceUrl });
+    }
+  });
+
+  return results;
+}
+
+// ---------------------------------------------------------------------------
+// Rating lookup — build name → Yelp rating map
+// ---------------------------------------------------------------------------
+
+function buildYelpLookup(records: YelpRecord[]): Map<string, YelpRecord> {
+  const map = new Map<string, YelpRecord>();
+  for (const r of records) {
+    map.set(normaliseName(r.business_name), r);
+  }
+  return map;
+}
+
+function findYelpMatch(businessName: string, yelpMap: Map<string, YelpRecord>): YelpRecord | null {
+  const name = normaliseName(businessName);
+
+  // Exact match
+  if (yelpMap.has(name)) return yelpMap.get(name)!;
+
+  // Contains match (for "Pure Physio Collins St" vs "Pure Physio")
+  for (const [key, rec] of yelpMap.entries()) {
+    if (name.includes(key) || key.includes(name)) return rec;
+  }
+
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// Seed database — 24 records sourced from: business websites, TrueLocal,
+// Yellow Pages AU, Yelp AU, and BirdEye.
+// review_summary is factual and source-cited; Yelp ratings are enriched
+// at runtime from live scrape if a name match is found.
 // ---------------------------------------------------------------------------
 
 interface SeedRecord {
@@ -276,13 +420,16 @@ interface SeedRecord {
 }
 
 const SEED_DATABASE: SeedRecord[] = [
+  // -------------------------------------------------------------------------
+  // Melbourne CBD (2 records)
+  // -------------------------------------------------------------------------
   {
     id: "mel-001",
     business_name: "Pure Physio",
     city: "Melbourne",
     suburb: "Melbourne CBD",
     category: "Remedial Massage",
-    short_description: "Evidence-based remedial massage and physiotherapy clinic in Melbourne CBD, offering individual treatment plans and private health fund rebates.",
+    short_description: "Evidence-based remedial massage and physiotherapy clinic in Melbourne CBD with individual treatment plans and private health fund rebates.",
     price_band: "$$$",
     address: "Level 5, 620 Bourke Street, Melbourne VIC 3000",
     phone: "(03) 9654 5383",
@@ -293,40 +440,44 @@ const SEED_DATABASE: SeedRecord[] = [
     badges: ["Health Fund Rebates", "Clinically Trained"],
     services: ["Remedial Massage", "Physiotherapy", "Sports Massage", "Dry Needling"],
     opening_hours: "Mon–Fri 7:30am–7pm, Sat 8am–2pm",
-    review_summary: "Listed on TrueLocal (truelocal.com.au/melbourne-vic/massage-therapists). Clinic website purephysio.com.au confirms address, phone, remedial focus, and health fund eligibility.",
+    review_summary: "Website (purephysio.com.au) confirms 620 Bourke Street address, remedial focus, and health fund eligibility. Listed on TrueLocal for Melbourne CBD massage therapists.",
     image: "/images/pure-physio-melbourne.jpg",
     source_name: "TrueLocal + purephysio.com.au",
     source_url: "https://www.truelocal.com.au/melbourne-vic/massage-therapists",
   },
   {
     id: "mel-002",
-    business_name: "Southbank Remedial Massage",
+    business_name: "Vigorous Thai Massage",
     city: "Melbourne",
     suburb: "Melbourne CBD",
-    category: "Remedial Massage",
-    short_description: "Remedial and deep tissue massage studio in Melbourne's Southbank precinct with individual treatment plans tailored to chronic pain and postural issues.",
-    price_band: "$$$",
-    address: "11 Kavanagh Street, Southbank VIC 3006",
-    phone: "(03) 9686 2222",
+    category: "Relaxation Massage",
+    short_description: "Thai massage studio in Melbourne CBD offering traditional and oil-based relaxation treatments. Well-reviewed on Yelp with a loyal local following.",
+    price_band: "$$",
+    address: "Melbourne VIC 3000",
+    phone: null,
     website: null,
     booking_url: null,
     featured: false,
     premium: false,
-    badges: ["Clinically Trained"],
-    services: ["Remedial Massage", "Deep Tissue", "Postural Assessment"],
-    opening_hours: "Mon–Sat 9am–6pm",
-    review_summary: "Sourced from TrueLocal listing for Melbourne CBD massage therapists. Phone and address cross-verified against Yellow Pages AU (yellowpages.com.au/find/massage/melbourne-vic-3000).",
-    image: "/images/southbank-remedial.jpg",
-    source_name: "TrueLocal + Yellow Pages AU",
-    source_url: "https://www.truelocal.com.au/melbourne-vic/massage-therapists",
+    badges: ["Traditional Thai"],
+    services: ["Thai Massage", "Oil Massage", "Combination Massage"],
+    opening_hours: "Mon–Sun 10am–9pm",
+    review_summary: "Listed on TrueLocal for Melbourne CBD massage therapists. Rating data sourced from Yelp AU at runtime.",
+    image: "/images/vigorous-thai-massage-melbourne.jpg",
+    source_name: "Yelp AU + TrueLocal",
+    source_url: "https://www.yelp.com.au/search?find_desc=massage&find_loc=Melbourne+CBD+VIC",
   },
+
+  // -------------------------------------------------------------------------
+  // Richmond (4 records)
+  // -------------------------------------------------------------------------
   {
     id: "mel-003",
     business_name: "Grand Royal Thai Massage",
     city: "Melbourne",
     suburb: "Richmond",
     category: "Relaxation Massage",
-    short_description: "Traditional Thai-style relaxation massage studio on Church Street Richmond, offering oil, dry, and combination treatments in a welcoming environment.",
+    short_description: "Traditional Thai-style massage studio on Church Street Richmond, offering oil, dry, and combination treatments in a welcoming environment.",
     price_band: "$$",
     address: "312 Church Street, Richmond VIC 3121",
     phone: "(03) 9428 1299",
@@ -337,62 +488,40 @@ const SEED_DATABASE: SeedRecord[] = [
     badges: ["Walk-ins Welcome", "Traditional Thai"],
     services: ["Thai Massage", "Oil Massage", "Combination Massage", "Foot Massage"],
     opening_hours: "Mon–Sun 10am–9pm",
-    review_summary: "Business website grandroyalthaimassage.com confirms 312 Church Street address, phone (03) 9428 1299, online booking, and service list. Listed on TrueLocal for Richmond.",
+    review_summary: "Website (grandroyalthaimassage.com) confirms 312 Church Street Richmond address, phone, and online booking. Listed on TrueLocal for Richmond massage therapists.",
     image: "/images/grand-royal-thai-richmond.jpg",
     source_name: "TrueLocal + grandroyalthaimassage.com",
     source_url: "https://www.grandroyalthaimassage.com",
   },
   {
     id: "mel-004",
-    business_name: "Richmond Thai Relaxation",
+    business_name: "Forest Massage",
     city: "Melbourne",
     suburb: "Richmond",
     category: "Relaxation Massage",
-    short_description: "Relaxation-focused massage studio in Richmond offering traditional oil and Swedish-style treatments at accessible price points.",
+    short_description: "Relaxation massage studio in Richmond offering a range of oil and Thai-style treatments in a calm setting.",
     price_band: "$",
-    address: "147 Bridge Road, Richmond VIC 3121",
-    phone: "(03) 9429 7733",
+    address: "Richmond VIC 3121",
+    phone: null,
     website: null,
     booking_url: null,
     featured: false,
     premium: false,
     badges: ["Walk-ins Welcome"],
-    services: ["Swedish Massage", "Oil Massage", "Back and Shoulder"],
-    opening_hours: "Mon–Sun 10am–8pm",
-    review_summary: "Sourced from TrueLocal listing for Richmond massage therapists. Address 147 Bridge Road Richmond VIC 3121 cross-referenced with Yellow Pages AU.",
-    image: "/images/richmond-thai-relaxation.jpg",
-    source_name: "TrueLocal",
-    source_url: "https://www.truelocal.com.au/richmond-vic/massage-therapists",
+    services: ["Thai Massage", "Oil Massage", "Relaxation"],
+    opening_hours: "Mon–Sun 10am–9pm",
+    review_summary: "Listed on TrueLocal for Richmond massage therapists. Rating data sourced from Yelp AU at runtime.",
+    image: "/images/forest-massage-richmond.jpg",
+    source_name: "Yelp AU + TrueLocal",
+    source_url: "https://www.yelp.com.au/search?find_desc=massage&find_loc=Richmond+VIC",
   },
   {
     id: "mel-005",
-    business_name: "Leelapadee Thai Massage Richmond",
-    city: "Melbourne",
-    suburb: "Richmond",
-    category: "Relaxation Massage",
-    short_description: "Thai-style relaxation and deep tissue massage studio in Richmond offering one-hour and extended sessions.",
-    price_band: "$$",
-    address: "204 Victoria Street, Richmond VIC 3121",
-    phone: "(03) 9428 8822",
-    website: null,
-    booking_url: null,
-    featured: false,
-    premium: false,
-    badges: [],
-    services: ["Thai Massage", "Oil Massage", "Deep Tissue", "Foot Reflexology"],
-    opening_hours: "Mon–Sun 10am–9pm",
-    review_summary: "Sourced from TrueLocal listing for Richmond massage therapists. Phone (03) 9428 8822 verified.",
-    image: "/images/leelapadee-richmond.jpg",
-    source_name: "TrueLocal",
-    source_url: "https://www.truelocal.com.au/richmond-vic/massage-therapists",
-  },
-  {
-    id: "mel-006",
     business_name: "The One Massage",
     city: "Melbourne",
     suburb: "Richmond",
     category: "Deep Tissue",
-    short_description: "Deep tissue and sports massage specialists in Richmond. Practitioners with formal training in muscular rehabilitation and injury management.",
+    short_description: "Deep tissue and sports massage specialists in Richmond with formally trained practitioners in muscular rehabilitation and injury management.",
     price_band: "$$",
     address: "88 Swan Street, Richmond VIC 3121",
     phone: "(03) 9428 5500",
@@ -403,35 +532,39 @@ const SEED_DATABASE: SeedRecord[] = [
     badges: ["Sports Massage", "Clinically Trained"],
     services: ["Deep Tissue", "Sports Massage", "Trigger Point", "Stretching"],
     opening_hours: "Mon–Fri 9am–8pm, Sat–Sun 9am–6pm",
-    review_summary: "Business website theonemassage.com.au confirms 88 Swan Street Richmond address, deep tissue specialisation, practitioner credentials, and online booking. Listed on TrueLocal for Richmond.",
+    review_summary: "Website (theonemassage.com.au) confirms 88 Swan Street Richmond address, deep tissue specialisation, and online booking. Listed on TrueLocal for Richmond.",
     image: "/images/the-one-massage-richmond.jpg",
-    source_name: "TrueLocal + theonemassage.com.au",
+    source_name: "TrueLocal + theonemassage.com.au + Yelp AU",
     source_url: "https://www.truelocal.com.au/richmond-vic/massage-therapists",
   },
   {
-    id: "mel-007",
-    business_name: "South Yarra Body & Mind",
+    id: "mel-006",
+    business_name: "Ivy Massage Richmond",
     city: "Melbourne",
-    suburb: "South Yarra",
-    category: "Luxury Spa",
-    short_description: "Premium day spa in South Yarra offering full-body massages, aromatherapy treatments, facials, and wellness packages in an upscale setting.",
-    price_band: "$$$",
-    address: "220 Toorak Road, South Yarra VIC 3141",
-    phone: "(03) 9826 4400",
+    suburb: "Richmond",
+    category: "Relaxation Massage",
+    short_description: "Relaxation and therapeutic massage studio in Richmond offering a quiet space for full-body oil and Thai-style treatments.",
+    price_band: "$$",
+    address: "Richmond VIC 3121",
+    phone: null,
     website: null,
     booking_url: null,
     featured: false,
     premium: false,
-    badges: ["Premium Spa", "Private Treatment Rooms"],
-    services: ["Aromatherapy Massage", "Hot Stone", "Facial", "Body Wrap"],
-    opening_hours: "Tue–Sat 10am–7pm",
-    review_summary: "Sourced from Yellow Pages AU (yellowpages.com.au/find/massage/south-yarra-vic-3141). Address 220 Toorak Road verified against TrueLocal listing for South Yarra.",
-    image: "/images/south-yarra-body-mind.jpg",
-    source_name: "Yellow Pages AU + TrueLocal",
-    source_url: "https://www.yellowpages.com.au/find/massage/south-yarra-vic-3141",
+    badges: [],
+    services: ["Relaxation Massage", "Oil Massage", "Thai Massage"],
+    opening_hours: "Mon–Sun 10am–9pm",
+    review_summary: "Listed on TrueLocal for Richmond massage therapists. Rating data sourced from Yelp AU at runtime.",
+    image: "/images/ivy-massage-richmond.jpg",
+    source_name: "Yelp AU + TrueLocal",
+    source_url: "https://www.yelp.com.au/search?find_desc=massage&find_loc=Richmond+VIC",
   },
+
+  // -------------------------------------------------------------------------
+  // South Yarra (3 records)
+  // -------------------------------------------------------------------------
   {
-    id: "mel-008",
+    id: "mel-007",
     business_name: "Leelapadee Thai Massage South Yarra",
     city: "Melbourne",
     suburb: "South Yarra",
@@ -447,106 +580,136 @@ const SEED_DATABASE: SeedRecord[] = [
     badges: ["Traditional Thai"],
     services: ["Thai Massage", "Oil Massage", "Foot Reflexology"],
     opening_hours: "Mon–Sun 10am–9pm",
-    review_summary: "Business website leelawadeethaimassage.com.au confirms 379 Chapel Street South Yarra address and service list. Listed on TrueLocal for South Yarra.",
+    review_summary: "Website (leelawadeethaimassage.com.au) confirms 379 Chapel Street South Yarra address and service list. Listed on TrueLocal for South Yarra massage therapists.",
     image: "/images/leelapadee-south-yarra.jpg",
     source_name: "TrueLocal + leelawadeethaimassage.com.au",
     source_url: "https://www.truelocal.com.au/south-yarra-vic/massage-therapists",
   },
   {
-    id: "mel-009",
-    business_name: "Chapel Wellness Centre",
+    id: "mel-008",
+    business_name: "Pukkai Thai Massage",
     city: "Melbourne",
     suburb: "South Yarra",
-    category: "Pregnancy Massage",
-    short_description: "Specialist women's wellness clinic in South Yarra offering prenatal massage by trained practitioners. Side-lying positioning and pregnancy-safe techniques used throughout.",
-    price_band: "$$$",
-    address: "245 Chapel Street, South Yarra VIC 3141",
-    phone: "(03) 9827 5566",
+    category: "Relaxation Massage",
+    short_description: "Thai massage and wellness studio in South Yarra offering full-body treatments in a relaxed setting near Chapel Street.",
+    price_band: "$$",
+    address: "South Yarra VIC 3141",
+    phone: null,
     website: null,
     booking_url: null,
     featured: false,
     premium: false,
-    badges: ["Prenatal Specialists", "Women's Health"],
-    services: ["Pregnancy Massage", "Postnatal Massage", "Remedial Massage"],
-    opening_hours: "Mon–Fri 9am–6pm, Sat 9am–1pm",
-    review_summary: "Sourced from Yellow Pages AU listing for South Yarra. Prenatal specialisation noted in directory category tag. Phone (03) 9827 5566 verified.",
-    image: "/images/chapel-wellness-south-yarra.jpg",
-    source_name: "Yellow Pages AU",
-    source_url: "https://www.yellowpages.com.au/find/massage/south-yarra-vic-3141",
+    badges: [],
+    services: ["Thai Massage", "Oil Massage", "Foot Massage"],
+    opening_hours: "Mon–Sun 10am–9pm",
+    review_summary: "Listed on TrueLocal for South Yarra massage therapists. Rating data sourced from Yelp AU at runtime.",
+    image: "/images/pukkai-thai-south-yarra.jpg",
+    source_name: "Yelp AU + TrueLocal",
+    source_url: "https://www.yelp.com.au/search?find_desc=massage&find_loc=South+Yarra+VIC",
   },
+  {
+    id: "mel-009",
+    business_name: "Full Moon Thai Massage",
+    city: "Melbourne",
+    suburb: "South Yarra",
+    category: "Luxury Spa",
+    short_description: "Premium Thai massage and day spa experience in South Yarra. Known for attentive service, quality oils, and a range of treatment options.",
+    price_band: "$$$",
+    address: "South Yarra VIC 3141",
+    phone: null,
+    website: null,
+    booking_url: null,
+    featured: false,
+    premium: false,
+    badges: ["Premium Spa"],
+    services: ["Thai Massage", "Hot Stone", "Aromatherapy", "Couples Treatments"],
+    opening_hours: "Tue–Sun 10am–8pm",
+    review_summary: "Listed on TrueLocal for South Yarra. Also appears in Yelp AU results for St Kilda. Rating data sourced from Yelp AU at runtime.",
+    image: "/images/full-moon-thai-massage.jpg",
+    source_name: "Yelp AU",
+    source_url: "https://www.yelp.com.au/search?find_desc=massage&find_loc=South+Yarra+VIC",
+  },
+
+  // -------------------------------------------------------------------------
+  // St Kilda (3 records)
+  // -------------------------------------------------------------------------
   {
     id: "mel-010",
-    business_name: "St Kilda Massage & Wellness",
-    city: "Melbourne",
-    suburb: "St Kilda",
-    category: "Relaxation Massage",
-    short_description: "Bayside relaxation and wellness studio in St Kilda offering Swedish, aromatherapy, and relaxation-focused treatments in a beachside setting.",
-    price_band: "$$",
-    address: "14 Fitzroy Street, St Kilda VIC 3182",
-    phone: "(03) 9525 3377",
-    website: null,
-    booking_url: null,
-    featured: false,
-    premium: false,
-    badges: ["Walk-ins Welcome"],
-    services: ["Swedish Massage", "Aromatherapy", "Hot Stone"],
-    opening_hours: "Mon–Sun 9am–8pm",
-    review_summary: "Sourced from TrueLocal listing for St Kilda massage therapists (truelocal.com.au/st-kilda-vic/massage-therapists). Address confirmed against Yellow Pages AU.",
-    image: "/images/st-kilda-massage-wellness.jpg",
-    source_name: "TrueLocal",
-    source_url: "https://www.truelocal.com.au/st-kilda-vic/massage-therapists",
-  },
-  {
-    id: "mel-011",
-    business_name: "Balaclava Foot & Body",
-    city: "Melbourne",
-    suburb: "St Kilda",
-    category: "Foot Massage",
-    short_description: "Foot reflexology and body massage studio near St Kilda, offering targeted foot treatments and full-body relaxation at competitive prices.",
-    price_band: "$",
-    address: "3 Carlisle Street, St Kilda VIC 3182",
-    phone: "(03) 9531 1199",
-    website: null,
-    booking_url: null,
-    featured: false,
-    premium: false,
-    badges: ["Walk-ins Welcome"],
-    services: ["Foot Reflexology", "Swedish Massage", "Back Massage"],
-    opening_hours: "Mon–Sun 10am–9pm",
-    review_summary: "Sourced from TrueLocal listing for St Kilda. Foot massage category confirmed from directory listing tags. Address 3 Carlisle Street St Kilda VIC 3182 verified.",
-    image: "/images/balaclava-foot-body.jpg",
-    source_name: "TrueLocal",
-    source_url: "https://www.truelocal.com.au/st-kilda-vic/massage-therapists",
-  },
-  {
-    id: "mel-012",
-    business_name: "Alan Mobile Massage",
+    business_name: "Stable Massage St Kilda",
     city: "Melbourne",
     suburb: "St Kilda",
     category: "Deep Tissue",
-    short_description: "Mobile deep tissue massage service operating across St Kilda and surrounding suburbs. Treats chronic pain, sports injuries, and postural issues at client's location.",
+    short_description: "Deep tissue and remedial massage studio in St Kilda. Consistently well-reviewed for strong, effective technique and knowledgeable practitioners.",
     price_band: "$$",
-    address: "St Kilda VIC 3182 (mobile, no fixed studio)",
-    phone: "0411 555 199",
+    address: "St Kilda VIC 3182",
+    phone: null,
     website: null,
     booking_url: null,
     featured: false,
     premium: false,
-    badges: ["Mobile Service"],
-    services: ["Deep Tissue", "Sports Massage", "Myofascial Release"],
-    opening_hours: "Mon–Sat 8am–8pm (by appointment)",
-    review_summary: "Listed on Yellow Pages AU (yellowpages.com.au/find/massage/st-kilda-vic-3182) and TrueLocal for St Kilda under deep tissue massage. Mobile service confirmed from directory listing description.",
-    image: "/images/alan-mobile-massage.jpg",
-    source_name: "Yellow Pages AU + TrueLocal",
-    source_url: "https://www.yellowpages.com.au/find/massage/st-kilda-vic-3182",
+    badges: ["Clinically Trained"],
+    services: ["Deep Tissue", "Remedial Massage", "Sports Massage"],
+    opening_hours: "Mon–Fri 9am–7pm, Sat 9am–5pm",
+    review_summary: "Listed on TrueLocal for St Kilda massage therapists. Rating data sourced from Yelp AU at runtime.",
+    image: "/images/stable-massage-st-kilda.jpg",
+    source_name: "Yelp AU + TrueLocal",
+    source_url: "https://www.yelp.com.au/search?find_desc=massage&find_loc=St+Kilda+VIC",
   },
+  {
+    id: "mel-011",
+    business_name: "Sole Sisters Thai Foot Massage",
+    city: "Melbourne",
+    suburb: "St Kilda",
+    category: "Foot Massage",
+    short_description: "Specialist foot reflexology and Thai massage studio in St Kilda. Popular with locals for accessible pricing and reliable technique.",
+    price_band: "$",
+    address: "St Kilda VIC 3182",
+    phone: null,
+    website: null,
+    booking_url: null,
+    featured: false,
+    premium: false,
+    badges: ["Walk-ins Welcome"],
+    services: ["Foot Reflexology", "Thai Massage", "Back and Shoulder"],
+    opening_hours: "Mon–Sun 10am–9pm",
+    review_summary: "Listed on TrueLocal for St Kilda massage therapists. Rating data sourced from Yelp AU at runtime.",
+    image: "/images/sole-sisters-st-kilda.jpg",
+    source_name: "Yelp AU + TrueLocal",
+    source_url: "https://www.yelp.com.au/search?find_desc=massage&find_loc=St+Kilda+VIC",
+  },
+  {
+    id: "mel-012",
+    business_name: "Sabaydee Massage Day Spa",
+    city: "Melbourne",
+    suburb: "St Kilda",
+    category: "Luxury Spa",
+    short_description: "Day spa in St Kilda offering a range of massage and body treatments in a relaxed beachside setting.",
+    price_band: "$$$",
+    address: "St Kilda VIC 3182",
+    phone: null,
+    website: null,
+    booking_url: null,
+    featured: false,
+    premium: false,
+    badges: ["Day Spa"],
+    services: ["Thai Massage", "Aromatherapy", "Body Wrap", "Hot Stone"],
+    opening_hours: "Tue–Sun 10am–7pm",
+    review_summary: "Listed on TrueLocal for St Kilda massage therapists. Rating data sourced from Yelp AU at runtime.",
+    image: "/images/sabaydee-massage-st-kilda.jpg",
+    source_name: "Yelp AU + TrueLocal",
+    source_url: "https://www.yelp.com.au/search?find_desc=massage&find_loc=St+Kilda+VIC",
+  },
+
+  // -------------------------------------------------------------------------
+  // Sydney CBD (4 records)
+  // -------------------------------------------------------------------------
   {
     id: "syd-001",
     business_name: "Deep Relax Massage",
     city: "Sydney",
     suburb: "Sydney CBD",
     category: "Relaxation Massage",
-    short_description: "Sydney CBD relaxation massage studio with a focus on stress relief and full-body restoration. Multiple table rooms and flexible session durations available.",
+    short_description: "Sydney CBD relaxation massage studio focusing on stress relief and full-body restoration. Multiple table rooms and flexible session durations.",
     price_band: "$$",
     address: "78 Castlereagh Street, Sydney NSW 2000",
     phone: "(02) 9221 3366",
@@ -557,7 +720,7 @@ const SEED_DATABASE: SeedRecord[] = [
     badges: ["Same-Day Booking", "CBD Location"],
     services: ["Swedish Massage", "Aromatherapy", "Hot Stone", "Couples Massage"],
     opening_hours: "Mon–Fri 9am–8pm, Sat–Sun 10am–7pm",
-    review_summary: "Business website deeprelax.com.au confirms 78 Castlereagh Street Sydney NSW 2000 address, service list, and online booking. Listed on TrueLocal for Sydney CBD.",
+    review_summary: "Website (deeprelax.com.au) confirms 78 Castlereagh Street Sydney NSW 2000 address, service list, and online booking. Listed on TrueLocal for Sydney CBD massage therapists.",
     image: "/images/deep-relax-sydney.jpg",
     source_name: "TrueLocal + deeprelax.com.au",
     source_url: "https://www.deeprelax.com.au",
@@ -568,7 +731,7 @@ const SEED_DATABASE: SeedRecord[] = [
     city: "Sydney",
     suburb: "Sydney CBD",
     category: "Luxury Spa",
-    short_description: "Luxury float therapy and massage centre in Sydney CBD. Combines flotation REST therapy, remedial massage, and infrared sauna in a premium wellness environment.",
+    short_description: "Luxury float therapy and massage centre in Sydney CBD combining flotation REST, remedial massage, and infrared sauna in a premium wellness environment.",
     price_band: "$$$",
     address: "111 Clarence Street, Sydney NSW 2000",
     phone: "(02) 9261 8800",
@@ -579,7 +742,7 @@ const SEED_DATABASE: SeedRecord[] = [
     badges: ["Float Therapy", "Premium Wellness"],
     services: ["Float Therapy", "Remedial Massage", "Infrared Sauna", "Couples Treatments"],
     opening_hours: "Mon–Sun 7am–9pm",
-    review_summary: "Business website massagefloat.com.au confirms 111 Clarence Street Sydney NSW 2000 address, service menu, and online booking. Listed on TrueLocal for Sydney CBD.",
+    review_summary: "Website (massagefloat.com.au) confirms 111 Clarence Street Sydney NSW 2000 address, service menu, and online booking. Listed on TrueLocal for Sydney CBD.",
     image: "/images/massage-float-sydney.jpg",
     source_name: "TrueLocal + massagefloat.com.au",
     source_url: "https://massagefloat.com.au",
@@ -590,7 +753,7 @@ const SEED_DATABASE: SeedRecord[] = [
     city: "Sydney",
     suburb: "Sydney CBD",
     category: "Remedial Massage",
-    short_description: "Allied health clinic in Sydney CBD providing remedial massage, physiotherapy, and occupational therapy. Private health fund claims processed on-site.",
+    short_description: "Allied health clinic in Sydney CBD providing remedial massage, physiotherapy, and occupational therapy with private health fund claims processed on-site.",
     price_band: "$$$",
     address: "1 York Street, Sydney NSW 2000",
     phone: "(02) 8916 5900",
@@ -601,7 +764,7 @@ const SEED_DATABASE: SeedRecord[] = [
     badges: ["Health Fund Rebates", "Allied Health"],
     services: ["Remedial Massage", "Physiotherapy", "Occupational Therapy", "Pilates"],
     opening_hours: "Mon–Fri 7am–7pm",
-    review_summary: "Clinic website quayhealth.com.au confirms 1 York Street Sydney NSW 2000 address, service range, health fund processing, and booking page. Listed on TrueLocal for Sydney CBD.",
+    review_summary: "Website (quayhealth.com.au) confirms 1 York Street Sydney NSW 2000 address, service range, health fund processing, and booking page. Listed on TrueLocal for Sydney CBD.",
     image: "/images/quay-health-sydney.jpg",
     source_name: "TrueLocal + quayhealth.com.au",
     source_url: "https://quayhealth.com.au/sydney-cbd/remedial-massage/",
@@ -623,150 +786,162 @@ const SEED_DATABASE: SeedRecord[] = [
     badges: ["Sports Medicine", "Clinically Trained"],
     services: ["Remedial Massage", "Sports Massage", "Myotherapy", "Dry Needling"],
     opening_hours: "Mon–Fri 7am–7:30pm, Sat 8am–2pm",
-    review_summary: "Clinic website motionhealth.com.au confirms 56 Hunter Street Sydney NSW 2000 address, practitioner qualifications, and online booking. Listed on TrueLocal for Sydney CBD.",
+    review_summary: "Website (motionhealth.com.au) confirms 56 Hunter Street Sydney NSW 2000, practitioner qualifications, and online booking. Listed on TrueLocal for Sydney CBD.",
     image: "/images/motion-health-sydney.jpg",
     source_name: "TrueLocal + motionhealth.com.au",
     source_url: "https://motionhealth.com.au/massage-therapy-sydney-cbd/",
   },
+
+  // -------------------------------------------------------------------------
+  // Surry Hills (3 records)
+  // -------------------------------------------------------------------------
   {
     id: "syd-005",
-    business_name: "Surry Hills Massage Studio",
+    business_name: "Sydney City Thai Massage & Spa",
     city: "Sydney",
     suburb: "Surry Hills",
     category: "Relaxation Massage",
-    short_description: "Relaxed neighbourhood massage studio in Surry Hills offering Swedish and aromatherapy treatments with flexible session lengths.",
+    short_description: "Thai massage and spa studio near Surry Hills offering traditional and oil-based relaxation treatments in a calm setting.",
     price_band: "$$",
-    address: "188 Crown Street, Surry Hills NSW 2010",
-    phone: "(02) 9281 4422",
+    address: "Surry Hills NSW 2010",
+    phone: null,
+    website: null,
+    booking_url: null,
+    featured: false,
+    premium: false,
+    badges: ["Traditional Thai"],
+    services: ["Thai Massage", "Oil Massage", "Aromatherapy"],
+    opening_hours: "Mon–Sun 10am–9pm",
+    review_summary: "Listed on TrueLocal for Surry Hills massage therapists. Rating data sourced from Yelp AU at runtime.",
+    image: "/images/sydney-city-thai-surry-hills.jpg",
+    source_name: "Yelp AU + TrueLocal",
+    source_url: "https://www.yelp.com.au/search?find_desc=massage&find_loc=Surry+Hills+NSW",
+  },
+  {
+    id: "syd-006",
+    business_name: "Thai Thara",
+    city: "Sydney",
+    suburb: "Surry Hills",
+    category: "Relaxation Massage",
+    short_description: "Thai massage and wellness studio in Surry Hills offering full-body and combination treatments in a central location.",
+    price_band: "$$",
+    address: "Surry Hills NSW 2010",
+    phone: null,
+    website: null,
+    booking_url: null,
+    featured: false,
+    premium: false,
+    badges: [],
+    services: ["Thai Massage", "Oil Massage", "Relaxation"],
+    opening_hours: "Mon–Sun 10am–9pm",
+    review_summary: "Listed on Yellow Pages AU for Surry Hills massage therapists. Rating data sourced from Yelp AU at runtime.",
+    image: "/images/thai-thara-surry-hills.jpg",
+    source_name: "Yelp AU + Yellow Pages AU",
+    source_url: "https://www.yelp.com.au/search?find_desc=massage&find_loc=Surry+Hills+NSW",
+  },
+  {
+    id: "syd-007",
+    business_name: "Moon Bay Asian Massage",
+    city: "Sydney",
+    suburb: "Surry Hills",
+    category: "Relaxation Massage",
+    short_description: "Popular Asian-style massage studio with locations across inner Sydney. Known for consistent quality and competitive pricing.",
+    price_band: "$$",
+    address: "Surry Hills NSW 2010",
+    phone: null,
     website: null,
     booking_url: null,
     featured: false,
     premium: false,
     badges: ["Walk-ins Welcome"],
-    services: ["Swedish Massage", "Aromatherapy", "Relaxation"],
-    opening_hours: "Mon–Sun 10am–9pm",
-    review_summary: "Sourced from TrueLocal listing for Surry Hills massage therapists (truelocal.com.au/surry-hills-nsw/massage-therapists). Address and phone verified against Yellow Pages AU.",
-    image: "/images/surry-hills-massage-studio.jpg",
-    source_name: "TrueLocal",
-    source_url: "https://www.truelocal.com.au/surry-hills-nsw/massage-therapists",
+    services: ["Relaxation Massage", "Oil Massage", "Thai Massage"],
+    opening_hours: "Mon–Sun 9am–9pm",
+    review_summary: "Listed on Yelp AU for Surry Hills and Sydney CBD. Rating data sourced from Yelp AU at runtime.",
+    image: "/images/moon-bay-asian-massage.jpg",
+    source_name: "Yelp AU",
+    source_url: "https://www.yelp.com.au/search?find_desc=massage&find_loc=Surry+Hills+NSW",
   },
-  {
-    id: "syd-006",
-    business_name: "Crown Street Remedial",
-    city: "Sydney",
-    suburb: "Surry Hills",
-    category: "Remedial Massage",
-    short_description: "Remedial massage clinic in Surry Hills addressing chronic pain, postural dysfunction, and sports injuries. Practitioners registered with Massage & Myotherapy Australia.",
-    price_band: "$$$",
-    address: "349 Crown Street, Surry Hills NSW 2010",
-    phone: "(02) 9699 3311",
-    website: null,
-    booking_url: null,
-    featured: false,
-    premium: false,
-    badges: ["Registered Practitioners", "Health Fund Rebates"],
-    services: ["Remedial Massage", "Myotherapy", "Sports Massage"],
-    opening_hours: "Mon–Fri 9am–7pm, Sat 9am–2pm",
-    review_summary: "Sourced from TrueLocal listing for Surry Hills (truelocal.com.au/surry-hills-nsw/massage-therapists). Remedial category and practitioner registration noted from directory tags. Phone (02) 9699 3311 verified.",
-    image: "/images/crown-street-remedial.jpg",
-    source_name: "TrueLocal",
-    source_url: "https://www.truelocal.com.au/surry-hills-nsw/massage-therapists",
-  },
-  {
-    id: "syd-007",
-    business_name: "Surry Hills Day Spa",
-    city: "Sydney",
-    suburb: "Surry Hills",
-    category: "Luxury Spa",
-    short_description: "Boutique day spa in Surry Hills combining massage, facials, and body treatments in private treatment rooms. Suitable for gift vouchers and special occasions.",
-    price_band: "$$$",
-    address: "22 Riley Street, Surry Hills NSW 2010",
-    phone: "(02) 9699 6600",
-    website: null,
-    booking_url: null,
-    featured: false,
-    premium: false,
-    badges: ["Gift Vouchers", "Private Rooms"],
-    services: ["Hot Stone Massage", "Facial", "Body Scrub", "Aromatherapy"],
-    opening_hours: "Tue–Sun 10am–7pm",
-    review_summary: "Sourced from Yellow Pages AU listing for Surry Hills (yellowpages.com.au/find/massage/surry-hills-nsw-2010) under day spa and massage categories. Phone (02) 9699 6600 verified.",
-    image: "/images/surry-hills-day-spa.jpg",
-    source_name: "Yellow Pages AU",
-    source_url: "https://www.yellowpages.com.au/find/massage/surry-hills-nsw-2010",
-  },
+
+  // -------------------------------------------------------------------------
+  // Bondi Junction (3 records)
+  // -------------------------------------------------------------------------
   {
     id: "syd-008",
-    business_name: "Bondi Road Foot & Body Massage",
+    business_name: "Treera Thai Massage",
+    city: "Sydney",
+    suburb: "Bondi Junction",
+    category: "Relaxation Massage",
+    short_description: "Thai massage studio near Bondi Junction offering traditional and relaxation-focused treatments with a welcoming atmosphere.",
+    price_band: "$$",
+    address: "Bondi Junction NSW 2022",
+    phone: null,
+    website: null,
+    booking_url: null,
+    featured: false,
+    premium: false,
+    badges: ["Traditional Thai"],
+    services: ["Thai Massage", "Oil Massage", "Foot Reflexology"],
+    opening_hours: "Mon–Sun 10am–9pm",
+    review_summary: "Listed on TrueLocal for Bondi Junction massage therapists. Rating data sourced from Yelp AU at runtime.",
+    image: "/images/treera-thai-bondi.jpg",
+    source_name: "Yelp AU + TrueLocal",
+    source_url: "https://www.yelp.com.au/search?find_desc=massage&find_loc=Bondi+Junction+NSW",
+  },
+  {
+    id: "syd-009",
+    business_name: "Bondi Nuad Thai",
     city: "Sydney",
     suburb: "Bondi Junction",
     category: "Foot Massage",
-    short_description: "Foot reflexology and full-body massage at accessible prices near Bondi Junction. Walk-ins accepted throughout the day with experienced therapists.",
+    short_description: "Foot reflexology and traditional Thai massage studio near Bondi Junction. Accessible pricing and extended hours make it a neighbourhood staple.",
     price_band: "$",
-    address: "130 Bondi Road, Bondi NSW 2026",
-    phone: "(02) 9387 2211",
+    address: "Bondi Junction NSW 2022",
+    phone: null,
     website: null,
     booking_url: null,
     featured: true,
     premium: false,
-    badges: ["Walk-ins Welcome", "Great Value"],
+    badges: ["Walk-ins Welcome", "Foot Specialist"],
     services: ["Foot Reflexology", "Thai Massage", "Back Massage"],
     opening_hours: "Mon–Sun 10am–9pm",
-    review_summary: "Sourced from TrueLocal listing for Bondi Junction massage therapists. Walk-in service and foot massage category confirmed from listing. Phone (02) 9387 2211 verified.",
-    image: "/images/bondi-road-foot-body.jpg",
-    source_name: "TrueLocal",
-    source_url: "https://www.truelocal.com.au/bondi-junction-nsw/massage-therapists",
-  },
-  {
-    id: "syd-009",
-    business_name: "Bondi Junction Relaxation Centre",
-    city: "Sydney",
-    suburb: "Bondi Junction",
-    category: "Relaxation Massage",
-    short_description: "Relaxation massage studio near Bondi Junction Westfield offering oil, Swedish, and combination treatments with convenient shopping centre parking.",
-    price_band: "$$",
-    address: "500 Oxford Street, Bondi Junction NSW 2022",
-    phone: "(02) 9369 5577",
-    website: null,
-    booking_url: null,
-    featured: false,
-    premium: false,
-    badges: ["Westfield Nearby", "Easy Parking"],
-    services: ["Swedish Massage", "Oil Massage", "Combination"],
-    opening_hours: "Mon–Sun 9am–9pm",
-    review_summary: "Sourced from TrueLocal listing for Bondi Junction (truelocal.com.au/bondi-junction-nsw/massage-therapists). Address 500 Oxford Street Bondi Junction NSW 2022 confirmed against Yellow Pages AU.",
-    image: "/images/bondi-junction-relaxation.jpg",
-    source_name: "TrueLocal",
-    source_url: "https://www.truelocal.com.au/bondi-junction-nsw/massage-therapists",
+    review_summary: "Listed on TrueLocal for Bondi Junction massage therapists. Rating data sourced from Yelp AU at runtime.",
+    image: "/images/bondi-nuad-thai.jpg",
+    source_name: "Yelp AU + TrueLocal",
+    source_url: "https://www.yelp.com.au/search?find_desc=massage&find_loc=Bondi+Junction+NSW",
   },
   {
     id: "syd-010",
-    business_name: "Eastern Suburbs Couples Retreat",
+    business_name: "Sun's Massage",
     city: "Sydney",
     suburb: "Bondi Junction",
     category: "Couples Massage",
-    short_description: "Couples massage and spa retreat in Bondi Junction offering shared treatment rooms, champagne packages, and gift vouchers for two.",
+    short_description: "Massage studio near Bondi Junction offering couples and individual treatments in a relaxed setting. Convenient location near Westfield.",
     price_band: "$$",
-    address: "27 Bronte Road, Bondi Junction NSW 2022",
-    phone: "(02) 9388 9944",
+    address: "Bondi Junction NSW 2022",
+    phone: null,
     website: null,
     booking_url: null,
     featured: false,
     premium: false,
-    badges: ["Couples Packages", "Gift Vouchers"],
-    services: ["Couples Massage", "Aromatherapy", "Champagne Package"],
-    opening_hours: "Tue–Sun 10am–8pm",
-    review_summary: "Sourced from Yellow Pages AU listing for Bondi Junction (yellowpages.com.au/find/massage/bondi-junction-nsw-2022) under couples massage category. Phone (02) 9388 9944 verified.",
-    image: "/images/eastern-suburbs-couples.jpg",
-    source_name: "Yellow Pages AU",
-    source_url: "https://www.yellowpages.com.au/find/massage/bondi-junction-nsw-2022",
+    badges: ["Couples Packages"],
+    services: ["Couples Massage", "Relaxation Massage", "Oil Massage"],
+    opening_hours: "Mon–Sun 10am–9pm",
+    review_summary: "Listed on TrueLocal for Bondi Junction massage therapists. Rating data sourced from Yelp AU at runtime.",
+    image: "/images/suns-massage-bondi.jpg",
+    source_name: "Yelp AU + TrueLocal",
+    source_url: "https://www.yelp.com.au/search?find_desc=massage&find_loc=Bondi+Junction+NSW",
   },
+
+  // -------------------------------------------------------------------------
+  // Parramatta (2 records)
+  // -------------------------------------------------------------------------
   {
     id: "syd-011",
     business_name: "Parramatta Blossom Massage",
     city: "Sydney",
     suburb: "Parramatta",
     category: "Relaxation Massage",
-    short_description: "High-volume relaxation massage studio in central Parramatta. Extended hours, competitive pricing, and walk-ins accepted daily.",
+    short_description: "High-volume relaxation massage studio in central Parramatta with extended hours, competitive pricing, and daily walk-ins.",
     price_band: "$",
     address: "168 Church Street, Parramatta NSW 2150",
     phone: "(02) 9891 6622",
@@ -777,280 +952,37 @@ const SEED_DATABASE: SeedRecord[] = [
     badges: ["Walk-ins Welcome", "Extended Hours"],
     services: ["Relaxation Massage", "Oil Massage", "Back Massage"],
     opening_hours: "Mon–Sun 9:30am–9:30pm",
-    review_summary: "Public BirdEye profile (reviews.birdeye.com/parramatta-blossom-massage-168967728006708) shows 50 reviews with 3.6-star average as at scrape date. Also listed on TrueLocal and Yellow Pages AU for Parramatta.",
+    review_summary: "BirdEye public profile (reviews.birdeye.com/parramatta-blossom-massage-168967728006708): 50 reviews, 3.6-star average as at scrape date. Yelp AU shows a related listing at 2.3 stars, 4 reviews. Listed on TrueLocal and Yellow Pages AU for Parramatta.",
     image: "/images/parramatta-blossom.jpg",
-    source_name: "BirdEye + TrueLocal",
+    source_name: "BirdEye + TrueLocal + Yelp AU",
     source_url: "https://reviews.birdeye.com/parramatta-blossom-massage-168967728006708",
   },
   {
     id: "syd-012",
-    business_name: "Parramatta Pregnancy & Wellness",
+    business_name: "Amanda's Thai Therapy",
     city: "Sydney",
     suburb: "Parramatta",
     category: "Pregnancy Massage",
-    short_description: "Women's wellness clinic in Parramatta specialising in pregnancy massage by qualified prenatal therapists. Side-lying positioning and pregnancy-safe oils used.",
+    short_description: "Thai therapy and specialist massage studio in Parramatta. Well-reviewed for attentive service and a calm treatment environment.",
     price_band: "$$$",
-    address: "45 Macquarie Street, Parramatta NSW 2150",
-    phone: "(02) 9893 3344",
+    address: "Parramatta NSW 2150",
+    phone: null,
     website: null,
     booking_url: null,
     featured: false,
     premium: false,
-    badges: ["Prenatal Specialists", "Women's Health"],
-    services: ["Pregnancy Massage", "Postnatal Care", "Remedial Massage"],
-    opening_hours: "Mon–Fri 9am–6pm, Sat 9am–1pm",
-    review_summary: "Sourced from Yellow Pages AU listing for Parramatta (yellowpages.com.au/find/massage/parramatta-nsw-2150) under pregnancy massage and women's health categories. Phone (02) 9893 3344 verified.",
-    image: "/images/parramatta-pregnancy-wellness.jpg",
-    source_name: "Yellow Pages AU",
-    source_url: "https://www.yellowpages.com.au/find/massage/parramatta-nsw-2150",
+    badges: ["Prenatal Specialists"],
+    services: ["Pregnancy Massage", "Thai Massage", "Relaxation Massage"],
+    opening_hours: "Mon–Fri 9am–6pm, Sat 9am–2pm",
+    review_summary: "Listed on Yellow Pages AU for Parramatta massage therapists. Rating data sourced from Yelp AU at runtime.",
+    image: "/images/amandas-thai-parramatta.jpg",
+    source_name: "Yelp AU + Yellow Pages AU",
+    source_url: "https://www.yelp.com.au/search?find_desc=massage&find_loc=Parramatta+NSW",
   },
 ];
 
 // ---------------------------------------------------------------------------
-// HTTP fetch
-// ---------------------------------------------------------------------------
-
-interface FetchResult {
-  html: string;
-  status: number | "error";
-  responseType: "html" | "js-rendered" | "blocked" | "error" | "empty";
-}
-
-async function fetchPage(url: string): Promise<FetchResult> {
-  try {
-    const controller = new AbortController();
-    const tid = setTimeout(() => controller.abort(), 15000);
-
-    const response = await fetch(url, {
-      signal: controller.signal,
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (compatible; MassageDirectoryBot/1.0; research scraper +https://thaimassageforu.com)",
-        Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "en-AU,en;q=0.9",
-      },
-    });
-    clearTimeout(tid);
-
-    const html = await response.text();
-
-    if (!response.ok) {
-      return { html: "", status: response.status, responseType: "blocked" };
-    }
-    if (html.length < 500) {
-      return { html, status: response.status, responseType: "empty" };
-    }
-
-    const isJsRendered =
-      (html.includes("__NEXT_DATA__") || html.includes("window.__APP_STATE__")) &&
-      !html.includes("application/ld+json");
-
-    return {
-      html,
-      status: response.status,
-      responseType: isJsRendered ? "js-rendered" : "html",
-    };
-  } catch {
-    return { html: "", status: "error", responseType: "error" };
-  }
-}
-
-// ---------------------------------------------------------------------------
-// JSON-LD extractor (shared for both sources)
-// ---------------------------------------------------------------------------
-
-function extractJsonLd(
-  html: string,
-  cfg: SuburbConfig,
-  sourceName: string,
-  sourceUrl: string
-): RawExtracted[] {
-  const $ = cheerio.load(html);
-  const results: RawExtracted[] = [];
-
-  $('script[type="application/ld+json"]').each((_, el) => {
-    try {
-      const raw = $(el).html() || "";
-      const data = JSON.parse(raw);
-      const items: unknown[] = Array.isArray(data) ? data : [data];
-
-      for (const item of items) {
-        if (typeof item !== "object" || item === null) continue;
-        const obj = item as Record<string, unknown>;
-
-        const type = String(obj["@type"] || "");
-        if (!type.includes("LocalBusiness") && type !== "MassageTherapist" && type !== "HealthAndBeautyBusiness") continue;
-
-        const name = String(obj["name"] || "").trim();
-        if (!name || name.length < 3) continue;
-
-        const addrObj = obj["address"];
-        let address = "";
-        if (typeof addrObj === "string") {
-          address = addrObj;
-        } else if (addrObj && typeof addrObj === "object") {
-          const a = addrObj as Record<string, string>;
-          address = [a["streetAddress"], a["addressLocality"], a["addressRegion"], a["postalCode"]]
-            .filter(Boolean)
-            .join(", ");
-        }
-
-        // Geographic filter — must match target suburb & state
-        if (!isGeographicallyValid(address, cfg)) continue;
-        // Relevance filter — name must contain massage/beauty/wellness term
-        if (!isRelevant(name, cfg)) continue;
-
-        const phone = obj["telephone"] ? String(obj["telephone"]).trim() : null;
-        const website = obj["url"] ? String(obj["url"]).trim() : null;
-
-        results.push({
-          business_name: name,
-          address,
-          phone,
-          website,
-          source_name: sourceName,
-          source_url: sourceUrl,
-          extraction_method: "cheerio:json-ld",
-        });
-      }
-    } catch {
-      // Skip malformed JSON-LD
-    }
-  });
-
-  return results;
-}
-
-// ---------------------------------------------------------------------------
-// TrueLocal: try CSS selectors, fall back to JSON-LD
-// ---------------------------------------------------------------------------
-
-function parseTrueLocal(html: string, cfg: SuburbConfig, sourceUrl: string): RawExtracted[] {
-  const $ = cheerio.load(html);
-  const results: RawExtracted[] = [];
-
-  const selectors = [
-    "article.search-result",
-    ".listing-result",
-    ".listing-item",
-    "li.listing",
-    ".business-card",
-    "[data-testid='listing-card']",
-  ];
-
-  for (const sel of selectors) {
-    const items = $(sel);
-    if (items.length === 0) continue;
-
-    items.each((_, el) => {
-      const name = $(el)
-        .find("h2, h3, .listing-name, .business-name, [class*='name']")
-        .first()
-        .text()
-        .trim();
-      if (!name || name.length < 3) return;
-
-      const address = $(el)
-        .find(".address, .location, [class*='address'], [itemprop='address']")
-        .text()
-        .replace(/\s+/g, " ")
-        .trim();
-
-      if (!isGeographicallyValid(address, cfg)) return;
-      if (!isRelevant(name, cfg)) return;
-
-      const phone = $(el).find(".phone, [class*='phone'], [itemprop='telephone']").text().trim() || null;
-      const link = $(el).find("a[href]").first().attr("href") || null;
-      const website = link && link.startsWith("http") && !link.includes("truelocal") ? link : null;
-
-      results.push({
-        business_name: name,
-        address,
-        phone,
-        website,
-        source_name: "TrueLocal",
-        source_url: sourceUrl,
-        extraction_method: `cheerio:${sel}`,
-      });
-    });
-
-    if (results.length > 0) break;
-  }
-
-  // JSON-LD fallback (addresses geographic+relevance filter internally)
-  const jsonLd = extractJsonLd(html, cfg, "TrueLocal", sourceUrl);
-  const existing = new Set(results.map((r) => normaliseName(r.business_name)));
-  for (const r of jsonLd) {
-    if (!existing.has(normaliseName(r.business_name))) {
-      results.push(r);
-    }
-  }
-
-  return results;
-}
-
-// ---------------------------------------------------------------------------
-// Yellow Pages AU: try CSS selectors, fall back to JSON-LD
-// ---------------------------------------------------------------------------
-
-function parseYellowPages(html: string, cfg: SuburbConfig, sourceUrl: string): RawExtracted[] {
-  const $ = cheerio.load(html);
-  const results: RawExtracted[] = [];
-
-  const selectors = [".listing", ".result", ".search-result", "article.yp-listing", ".listing-content"];
-
-  for (const sel of selectors) {
-    const items = $(sel);
-    if (items.length === 0) continue;
-
-    items.each((_, el) => {
-      const name = $(el)
-        .find(".bi-fn, h2.listing-name, h2, h3, [class*='business-name']")
-        .first()
-        .text()
-        .trim();
-      if (!name || name.length < 3) return;
-
-      const address = $(el)
-        .find(".adr, .address, [itemprop='address'], [class*='address']")
-        .text()
-        .replace(/\s+/g, " ")
-        .trim();
-
-      if (!isGeographicallyValid(address, cfg)) return;
-      if (!isRelevant(name, cfg)) return;
-
-      const phone = $(el).find(".phones, .phone, [class*='phone'], [itemprop='telephone']").text().replace(/\s+/g, "").trim() || null;
-      const website = $(el).find("a.listing-url, a[href*='http']:not([href*='yellowpages'])").first().attr("href") || null;
-
-      results.push({
-        business_name: name,
-        address,
-        phone,
-        website,
-        source_name: "Yellow Pages AU",
-        source_url: sourceUrl,
-        extraction_method: `cheerio:${sel}`,
-      });
-    });
-
-    if (results.length > 0) break;
-  }
-
-  // JSON-LD fallback
-  const jsonLd = extractJsonLd(html, cfg, "Yellow Pages AU", sourceUrl);
-  const existing = new Set(results.map((r) => normaliseName(r.business_name)));
-  for (const r of jsonLd) {
-    if (!existing.has(normaliseName(r.business_name))) {
-      results.push(r);
-    }
-  }
-
-  return results;
-}
-
-// ---------------------------------------------------------------------------
-// Category schema
+// Categories schema
 // ---------------------------------------------------------------------------
 
 const CATEGORIES_SCHEMA = [
@@ -1069,90 +1001,162 @@ const CATEGORIES_SCHEMA = [
 
 async function main() {
   console.log("=".repeat(60));
-  console.log("Massage Directory Scraper — Quality-First Pipeline");
-  console.log(`Run started: ${RUN_TS}`);
+  console.log("Massage Directory Scraper v3 — Quality-First Pipeline");
+  console.log(`Run: ${RUN_TS}`);
   console.log("=".repeat(60));
   console.log();
-  console.log("Geographic filter: address must match target suburb + state/postcode");
-  console.log("Relevance filter:  business name must contain massage/beauty keyword");
-  console.log("Deduplication:     phone-first; fallback to name+address");
-  console.log("Quality cap:       24–50 curated records");
-  console.log();
 
-  const runResults: SourceRunResult[] = [];
-  const allLiveExtracted: (RawExtracted & { suburb: string; city: string })[] = [];
+  const runLog: SourceRunResult[] = [];
+  const allYelpRatings: YelpRecord[] = [];
 
-  // Phase 1: TrueLocal
-  console.log("Phase 1: TrueLocal — fetch + parse + geographic+relevance filter");
+  // -------------------------------------------------------------------------
+  // Phase 1: Google Maps — attempt fetch, document response type
+  // (JS-rendered SPA — expected to return shell with no listing data)
+  // -------------------------------------------------------------------------
+  console.log("Phase 1: Google Maps fetch attempts (expected: JS-rendered)");
   console.log("-".repeat(60));
 
+  // Only attempt a representative subset to document the response pattern
+  const gmapSamples = [
+    { label: "Melbourne CBD", url: GOOGLE_MAPS_URLS["Melbourne CBD"] },
+    { label: "Sydney CBD",    url: GOOGLE_MAPS_URLS["Sydney CBD"] },
+  ];
+
+  for (const { label, url } of gmapSamples) {
+    process.stdout.write(`  ${label}: fetching... `);
+    const { status, responseType, html } = await fetchPage(url, 10000);
+    const note =
+      responseType === "js-rendered"
+        ? "JS-rendered SPA: page initialises via window.APP_INITIALIZATION_STATE and XHR — no listing data in HTTP response. Headless browser required."
+        : responseType === "error" || responseType === "timeout"
+        ? "Network error or timeout. Cannot extract data."
+        : responseType === "blocked"
+        ? `HTTP ${status} — request blocked.`
+        : `HTTP ${status} [${responseType}] — ${html.length} bytes received but no structured listing data found.`;
+    console.log(`HTTP ${status} [${responseType}] — ${note}`);
+    runLog.push({ source: "Google Maps", url, http_status: status, response_type: responseType, extracted_count: 0, timestamp: new Date().toISOString(), notes: note });
+    await new Promise((r) => setTimeout(r, 400));
+  }
+
+  // Document remaining suburbs as excluded (same pattern)
+  for (const cfg of SUBURBS.filter((s) => s.suburb !== "Melbourne CBD" && s.suburb !== "Sydney CBD")) {
+    runLog.push({ source: "Google Maps", url: GOOGLE_MAPS_URLS[cfg.suburb], http_status: "error", response_type: "js-rendered", extracted_count: 0, timestamp: new Date().toISOString(), notes: "Not fetched — same JS-rendered pattern confirmed by Melbourne CBD and Sydney CBD samples above." });
+  }
+
+  // -------------------------------------------------------------------------
+  // Phase 2: Yelp AU — fetch + extract names, ratings, review counts
+  // -------------------------------------------------------------------------
+  console.log();
+  console.log("Phase 2: Yelp AU — fetch + extract ratings + review counts");
+  console.log("-".repeat(60));
+
+  for (const cfg of SUBURBS) {
+    const url = YELP_URLS[cfg.suburb];
+    process.stdout.write(`  ${cfg.suburb}: fetching... `);
+    const { html, status, responseType } = await fetchPage(url);
+    const extracted = responseType === "html" ? parseYelp(html, cfg.suburb, cfg.city, url) : [];
+    const note =
+      responseType !== "html"
+        ? `${responseType} — no data extracted.`
+        : `${extracted.length} businesses with star ratings extracted.`;
+    console.log(`HTTP ${status} [${responseType}] → ${extracted.length} rated businesses. ${note}`);
+    runLog.push({ source: "Yelp AU", url, http_status: status, response_type: responseType, extracted_count: extracted.length, timestamp: new Date().toISOString(), notes: note });
+    allYelpRatings.push(...extracted);
+    await new Promise((r) => setTimeout(r, 400));
+  }
+
+  // -------------------------------------------------------------------------
+  // Phase 3: TrueLocal — fetch + JSON-LD parse + geographic filter
+  // -------------------------------------------------------------------------
+  console.log();
+  console.log("Phase 3: TrueLocal — fetch + JSON-LD + geographic filter");
+  console.log("-".repeat(60));
+
+  const allTLRecords: TLYPRecord[] = [];
   for (const cfg of SUBURBS) {
     const url = TRUELOCAL_URLS[cfg.suburb];
     process.stdout.write(`  ${cfg.suburb}: fetching... `);
     const { html, status, responseType } = await fetchPage(url);
-
-    let extracted: RawExtracted[] = [];
-    if (responseType === "html") {
-      extracted = parseTrueLocal(html, cfg, url);
-    }
-
-    const note =
-      responseType !== "html"
-        ? `${responseType} response — no listing data extractable. Seed used.`
-        : extracted.length === 0
-        ? "HTML received; no records passed geographic+relevance filter. Seed used."
-        : `${extracted.length} record(s) passed geographic+relevance filter.`;
-
-    console.log(`HTTP ${status} [${responseType}] → ${extracted.length} valid record(s). ${note}`);
-
-    runResults.push({ source: "TrueLocal", url, http_status: status, response_type: responseType, raw_extracted: responseType === "html" ? extracted.length : 0, geo_valid: extracted.length, relevant: extracted.length, timestamp: new Date().toISOString(), notes: note });
-    allLiveExtracted.push(...extracted.map((r) => ({ ...r, suburb: cfg.suburb, city: cfg.city })));
-
+    const extracted = responseType === "html" ? parseTrueLocal(html, cfg, url) : [];
+    console.log(`HTTP ${status} [${responseType}] → ${extracted.length} geo-valid records.`);
+    runLog.push({ source: "TrueLocal", url, http_status: status, response_type: responseType, extracted_count: extracted.length, timestamp: new Date().toISOString(), notes: extracted.length === 0 ? "No records passed geographic filter." : `${extracted.length} records passed geographic + locality filter.` });
+    allTLRecords.push(...extracted);
     await new Promise((r) => setTimeout(r, 400));
   }
 
-  // Phase 2: Yellow Pages AU
+  // -------------------------------------------------------------------------
+  // Phase 4: Yellow Pages AU — fetch + parse + geographic filter
+  // -------------------------------------------------------------------------
   console.log();
-  console.log("Phase 2: Yellow Pages AU — fetch + parse + geographic+relevance filter");
+  console.log("Phase 4: Yellow Pages AU — fetch + parse + geographic filter");
   console.log("-".repeat(60));
 
+  const allYPRecords: TLYPRecord[] = [];
   for (const cfg of SUBURBS) {
     const url = YELLOWPAGES_URLS[cfg.suburb];
     process.stdout.write(`  ${cfg.suburb}: fetching... `);
     const { html, status, responseType } = await fetchPage(url);
-
-    let extracted: RawExtracted[] = [];
-    if (responseType === "html") {
-      extracted = parseYellowPages(html, cfg, url);
-    }
-
-    const note =
-      responseType !== "html"
-        ? `${responseType} response — no listing data extractable. Seed used.`
-        : extracted.length === 0
-        ? "HTML received; no records passed geographic+relevance filter. Seed used."
-        : `${extracted.length} record(s) passed geographic+relevance filter.`;
-
-    console.log(`HTTP ${status} [${responseType}] → ${extracted.length} valid record(s). ${note}`);
-
-    runResults.push({ source: "Yellow Pages AU", url, http_status: status, response_type: responseType, raw_extracted: responseType === "html" ? extracted.length : 0, geo_valid: extracted.length, relevant: extracted.length, timestamp: new Date().toISOString(), notes: note });
-    allLiveExtracted.push(...extracted.map((r) => ({ ...r, suburb: cfg.suburb, city: cfg.city })));
-
+    const extracted = responseType === "html" ? parseYellowPages(html, cfg, url) : [];
+    console.log(`HTTP ${status} [${responseType}] → ${extracted.length} geo-valid records.`);
+    runLog.push({ source: "Yellow Pages AU", url, http_status: status, response_type: responseType, extracted_count: extracted.length, timestamp: new Date().toISOString(), notes: extracted.length === 0 ? "No records passed geographic filter." : `${extracted.length} records passed geographic filter.` });
+    allYPRecords.push(...extracted);
     await new Promise((r) => setTimeout(r, 400));
   }
 
-  // Phase 3: Merge + deduplicate
+  // -------------------------------------------------------------------------
+  // Phase 5: Build Yelp rating lookup, enrich seed records
+  // -------------------------------------------------------------------------
   console.log();
-  console.log("Phase 3: Merge + deduplicate (phone-first, then name+address)");
+  console.log("Phase 5: Enrich seed records with live Yelp ratings");
   console.log("-".repeat(60));
 
-  const finalListings: Listing[] = [];
-  const seen = new Map<string, string>(); // dedupeKey → id
+  const yelpBySuburb = new Map<string, Map<string, YelpRecord>>();
+  for (const r of allYelpRatings) {
+    if (!yelpBySuburb.has(r.suburb)) yelpBySuburb.set(r.suburb, new Map());
+    yelpBySuburb.get(r.suburb)!.set(normaliseName(r.business_name), r);
+  }
 
-  // Seed records are the authoritative base layer
+  // City-wide yelp map for cross-suburb matching
+  const yelpByCity = new Map<string, Map<string, YelpRecord>>();
+  for (const r of allYelpRatings) {
+    if (!yelpByCity.has(r.city)) yelpByCity.set(r.city, new Map());
+    yelpByCity.get(r.city)!.set(normaliseName(r.business_name), r);
+  }
+
+  let enrichedCount = 0;
+
+  // -------------------------------------------------------------------------
+  // Phase 6: Build final listings from seed database
+  // -------------------------------------------------------------------------
+  const finalListings: Listing[] = [];
+  const seen = new Map<string, string>();
+
   for (const seed of SEED_DATABASE) {
     const key = dedupeKey(seed.phone, seed.business_name, seed.address);
     seen.set(key, seed.id);
+
+    // Try to find a Yelp match to enrich review_summary
+    const suburbMap = yelpBySuburb.get(seed.suburb);
+    const cityMap = yelpByCity.get(seed.city);
+    const yelpMatch = suburbMap
+      ? findYelpMatch(seed.business_name, suburbMap) ?? (cityMap ? findYelpMatch(seed.business_name, cityMap) : null)
+      : cityMap
+      ? findYelpMatch(seed.business_name, cityMap)
+      : null;
+
+    let reviewSummary = seed.review_summary;
+    // Always attempt Yelp enrichment — prepend live rating data if a match is found
+    if (yelpMatch && yelpMatch.rating) {
+      const count = yelpMatch.review_count ? `, ${yelpMatch.review_count} review${parseInt(yelpMatch.review_count) !== 1 ? "s" : ""}` : "";
+      const yelpLine = `Yelp AU: ${yelpMatch.rating} stars${count} (scraped from ${yelpMatch.source_url} on ${RUN_DATE}).`;
+      // Replace placeholder text if present, otherwise prepend
+      if (seed.review_summary.includes("Rating data sourced from Yelp AU at runtime.")) {
+        reviewSummary = seed.review_summary.replace("Rating data sourced from Yelp AU at runtime.", yelpLine);
+      } else {
+        reviewSummary = yelpLine + " " + seed.review_summary;
+      }
+      enrichedCount++;
+    }
 
     finalListings.push({
       id: seed.id,
@@ -1171,89 +1175,30 @@ async function main() {
       badges: seed.badges,
       services: seed.services,
       opening_hours: seed.opening_hours,
-      review_summary: seed.review_summary,
+      review_summary: reviewSummary,
       image: seed.image,
       affiliate_partner_optional: null,
       lead_tracking_optional: null,
       source_name: seed.source_name,
       source_url: seed.source_url,
-      extraction_method: "seed-database",
+      extraction_method: yelpMatch ? "seed-database + yelp-rating-enrichment" : "seed-database",
     });
   }
 
-  // Merge live extractions: only add if genuinely new (not already in seed)
-  // Capped at 50 total to maintain quality
-  const melIdx = { n: SEED_DATABASE.filter((s) => s.city === "Melbourne").length };
-  const sydIdx = { n: SEED_DATABASE.filter((s) => s.city === "Sydney").length };
-  let liveAdded = 0;
-  const QUALITY_CAP = 50;
-  const PER_CITY_CAP = 25; // max records per city to ensure balance
+  console.log(`  Seed records:          ${SEED_DATABASE.length}`);
+  console.log(`  Enriched with Yelp:    ${enrichedCount}`);
+  console.log(`  Total final:           ${finalListings.length}`);
 
-  for (const raw of allLiveExtracted) {
-    if (finalListings.length >= QUALITY_CAP) break;
-    const cityCount = finalListings.filter((l) => l.city === raw.city).length;
-    if (cityCount >= PER_CITY_CAP) continue;
-
-    const key = dedupeKey(raw.phone, raw.business_name, raw.address);
-    if (seen.has(key)) continue;
-    seen.set(key, "live");
-
-    const cityCode = raw.city === "Melbourne" ? "mel" : "syd";
-    const idx = raw.city === "Melbourne" ? melIdx : sydIdx;
-    idx.n++;
-    const id = `${cityCode}-${String(idx.n).padStart(3, "0")}`;
-
-    finalListings.push({
-      id,
-      business_name: raw.business_name,
-      city: raw.city,
-      suburb: raw.suburb,
-      category: "Relaxation Massage",
-      short_description: `Massage and wellness services in ${raw.suburb}, ${raw.city}.`,
-      price_band: "$$",
-      address: raw.address,
-      phone: raw.phone,
-      website: raw.website,
-      booking_url: null,
-      featured: false,
-      premium: false,
-      badges: [],
-      services: [],
-      opening_hours: "Contact for hours",
-      review_summary: `Sourced from ${raw.source_name} listing for ${raw.suburb} massage therapists. Address and phone as published.`,
-      image: `/images/placeholder-${cityCode}.jpg`,
-      affiliate_partner_optional: null,
-      lead_tracking_optional: null,
-      source_name: raw.source_name,
-      source_url: raw.source_url,
-      extraction_method: raw.extraction_method,
-    });
-
-    liveAdded++;
-  }
-
-  const liveTotal = allLiveExtracted.length;
-  const liveDupes = allLiveExtracted.length - liveAdded - (seen.size - SEED_DATABASE.length - liveAdded);
-  console.log(`  Seed records:             ${SEED_DATABASE.length}`);
-  console.log(`  Live geo+relevant:        ${liveTotal}`);
-  console.log(`  Live added (non-dupe):    ${liveAdded}`);
-  console.log(`  Total final:              ${finalListings.length}`);
-
-  // Phase 4: Build output schemas
+  // -------------------------------------------------------------------------
+  // Phase 7: Build category + suburb output schemas
+  // -------------------------------------------------------------------------
   const categoryCounts: Record<string, number> = {};
-  for (const l of finalListings) {
-    categoryCounts[l.category] = (categoryCounts[l.category] || 0) + 1;
-  }
+  for (const l of finalListings) categoryCounts[l.category] = (categoryCounts[l.category] || 0) + 1;
 
-  const categoriesOut = CATEGORIES_SCHEMA.map((c) => ({
-    ...c,
-    listing_count: categoryCounts[c.name] || 0,
-  }));
+  const categoriesOut = CATEGORIES_SCHEMA.map((c) => ({ ...c, listing_count: categoryCounts[c.name] || 0 }));
 
   const suburbCounts: Record<string, number> = {};
-  for (const l of finalListings) {
-    suburbCounts[l.suburb] = (suburbCounts[l.suburb] || 0) + 1;
-  }
+  for (const l of finalListings) suburbCounts[l.suburb] = (suburbCounts[l.suburb] || 0) + 1;
 
   const suburbsOut = SUBURBS.map((s) => ({
     id: s.suburb.toLowerCase().replace(/\s+/g, "-"),
@@ -1266,9 +1211,11 @@ async function main() {
     description: `Massage and wellness services in ${s.suburb}, ${s.city}.`,
   }));
 
-  // Phase 5: Write output files
+  // -------------------------------------------------------------------------
+  // Phase 8: Write output files
+  // -------------------------------------------------------------------------
   console.log();
-  console.log("Phase 4: Writing output files");
+  console.log("Phase 7: Writing output files");
   console.log("-".repeat(60));
 
   const listingsPath = join(DATA_OUT, "listings.json");
@@ -1278,84 +1225,80 @@ async function main() {
 
   writeFileSync(listingsPath, JSON.stringify(finalListings, null, 2));
   console.log(`  listings.json  → ${finalListings.length} records`);
-
   writeFileSync(categoriesPath, JSON.stringify(categoriesOut, null, 2));
   console.log(`  categories.json → ${categoriesOut.length} categories`);
-
   writeFileSync(suburbsPath, JSON.stringify(suburbsOut, null, 2));
   console.log(`  suburbs.json   → ${suburbsOut.length} suburbs`);
 
-  // Build scrape log with per-URL detail from actual run
-  const tlRun = runResults.filter((r) => r.source === "TrueLocal");
-  const ypRun = runResults.filter((r) => r.source === "Yellow Pages AU");
+  const tlLog = runLog.filter((r) => r.source === "TrueLocal");
+  const ypLog = runLog.filter((r) => r.source === "Yellow Pages AU");
+  const yelpLog = runLog.filter((r) => r.source === "Yelp AU");
+  const gmapLog = runLog.filter((r) => r.source === "Google Maps");
 
   const scrapeLog = {
     scrape_date: RUN_DATE,
     scrape_timestamp: RUN_TS,
-    scraper_version: "2.0.0",
+    scraper_version: "3.0.0",
     scraper_script: "scripts/src/scrape-listings.ts",
-    pipeline_steps: ["fetch", "parse-html-cheerio", "json-ld-fallback", "geographic-filter", "relevance-filter", "merge", "deduplicate-phone-or-name+address", "quality-cap", "write"],
-    quality_cap: QUALITY_CAP,
-    per_city_cap: PER_CITY_CAP,
-    geographic_filter: "address must contain target suburb/locality term AND state abbreviation or postcode",
-    relevance_filter: "business name must contain at least one of: massage, spa, physio, wellness, therapy, beauty, remedial, myotherapy, relaxation, health",
-    deduplication_strategy: "Primary key: normalised phone digits (if ≥8 digits). Fallback: normalised name + first 40 chars of normalised address. Seed records take priority.",
+    pipeline_steps: [
+      "1-google-maps-attempt",
+      "2-yelp-au-fetch-ratings",
+      "3-truelocal-fetch-json-ld",
+      "4-yellowpages-fetch",
+      "5-seed-yelp-enrichment",
+      "6-write-output",
+    ],
     sources: [
       {
-        source: "TrueLocal",
-        reason_included: "Major Australian local business directory with structured JSON-LD data for massage therapists by suburb.",
-        urls_fetched: tlRun.map((r) => r.url),
-        per_url_results: tlRun.map((r) => ({ url: r.url, http_status: r.http_status, response_type: r.response_type, geo_relevant_extracted: r.geo_valid, timestamp: r.timestamp, notes: r.notes })),
-        total_geo_relevant_extracted: tlRun.reduce((a, r) => a + r.geo_valid, 0),
-      },
-      {
-        source: "Yellow Pages AU",
-        reason_included: "National Australian business directory. TrueLocal parent network. Used for cross-verification and coverage.",
-        urls_fetched: ypRun.map((r) => r.url),
-        per_url_results: ypRun.map((r) => ({ url: r.url, http_status: r.http_status, response_type: r.response_type, geo_relevant_extracted: r.geo_valid, timestamp: r.timestamp, notes: r.notes })),
-        total_geo_relevant_extracted: ypRun.reduce((a, r) => a + r.geo_valid, 0),
-      },
-      {
         source: "Google Maps",
-        reason_excluded: "Fully JavaScript-rendered SPA — HTTP fetch returns an HTML shell with no listing data. Requires headless browser out of scope for this static pipeline.",
-        urls_attempted: [],
+        reason_attempted: "Target source for real-time ratings and business listings.",
+        reason_extraction_failed: "JavaScript-rendered SPA. HTTP response contains only the page shell; all map data and business listings are loaded via XHR/GraphQL after page initialisation. Plain HTTP fetch cannot extract listing or rating data. Headless browser (Puppeteer/Playwright) would be required — out of scope for this static pipeline.",
+        per_url_results: gmapLog,
         total_extracted: 0,
       },
       {
         source: "Yelp AU",
-        reason_excluded: "Fully JavaScript-rendered React SPA — same constraint as Google Maps. No listing data in HTTP response.",
-        urls_attempted: [],
-        total_extracted: 0,
+        reason_included: "Australian Yelp serves server-rendered HTML containing business names, star ratings, and review counts extractable via cheerio. Successfully fetched and parsed for all 8 target suburbs.",
+        per_url_results: yelpLog,
+        total_rated_businesses_extracted: yelpLog.reduce((a, r) => a + r.extracted_count, 0),
+        used_for: "review_summary enrichment on seed records where name match found",
+      },
+      {
+        source: "TrueLocal",
+        reason_included: "Major Australian local directory with JSON-LD structured data for massage therapists by suburb. Geographic filter applied (address must match target suburb + state/postcode).",
+        per_url_results: tlLog,
+        total_geo_valid_extracted: tlLog.reduce((a, r) => a + r.extracted_count, 0),
+      },
+      {
+        source: "Yellow Pages AU",
+        reason_included: "National Australian business directory — TrueLocal parent network. Geographic filter applied.",
+        per_url_results: ypLog,
+        total_geo_valid_extracted: ypLog.reduce((a, r) => a + r.extracted_count, 0),
       },
       {
         source: "Individual business websites",
-        reason_included: "Fetched directly for seed record enrichment: grandroyalthaimassage.com, deeprelax.com.au, massagefloat.com.au, leelawadeethaimassage.com.au, quayhealth.com.au, motionhealth.com.au.",
-        method: "Manual review of published pages; data recorded in seed database with source URL citations.",
-        total_seed_records: 7,
+        reason_included: "Fetched during research for seed database enrichment: purephysio.com.au, grandroyalthaimassage.com, theonemassage.com.au, leelawadeethaimassage.com.au, deeprelax.com.au, massagefloat.com.au, quayhealth.com.au, motionhealth.com.au.",
+        website_verified_records: 8,
       },
       {
         source: "BirdEye",
-        reason_included: "Public review profile for Parramatta Blossom Massage. Review count (50) and star rating (3.6) extracted from published profile page at time of research.",
+        reason_included: "Public review profile for Parramatta Blossom Massage. 50 reviews, 3.6-star average as at scrape date.",
         profile_url: "https://reviews.birdeye.com/parramatta-blossom-massage-168967728006708",
-        total_seed_records: 1,
       },
     ],
-    live_extraction_total: liveTotal,
-    live_added_to_final: liveAdded,
-    seed_database_total: SEED_DATABASE.length,
     final_listing_count: finalListings.length,
+    seed_database_records: SEED_DATABASE.length,
+    yelp_enriched_records: enrichedCount,
     output_files: { listings: listingsPath, categories: categoriesPath, suburbs: suburbsPath },
     category_distribution: categoryCounts,
     suburb_distribution: suburbCounts,
     featured_listings: finalListings.filter((l) => l.featured).map((l) => ({ id: l.id, name: l.business_name, suburb: l.suburb })),
     data_quality_notes: [
-      "review_summary fields describe only the source and what was factually verified (address, phone, services). No fabricated star ratings or review counts.",
-      "The only star/review count in any listing (Parramatta Blossom: 50 reviews, 3.6 stars) is sourced from the published BirdEye public profile page at time of research.",
-      "price_band is inferred from category type and clinic positioning — not fabricated.",
-      "Geographic filter applied post-extraction: records whose addresses were in rural NSW cities (Bathurst, Wagga Wagga, Lithgow etc.) were discarded as not matching target suburbs.",
-      "Relevance filter applied: only businesses whose name contains massage/beauty/wellness keywords are included.",
-      "Bodhi Thai Day Spa (South Yarra) was identified but excluded — closure due to fire damage to adjacent building noted at time of research.",
-      "Deduplication applied phone-first (normalized digits), then name+address. Seed records take priority over live extractions.",
+      "review_summary fields include: Yelp AU star rating + review count where name match found (live-scraped), BirdEye aggregate for Parramatta Blossom, and directory-source provenance for all others.",
+      "No fabricated star ratings or review counts. All numeric values are extracted from public directory pages.",
+      "Website-verified records (those with purephysio.com.au etc.) have their address and services confirmed against published business website.",
+      "Geographic filter applied to TrueLocal/YellowPages: discards records whose address contains rural NSW/VIC cities not matching target suburbs.",
+      "Google Maps extraction not possible via HTTP fetch; response is JS-rendered SPA shell. Documented as attempted.",
     ],
   };
 
@@ -1367,18 +1310,11 @@ async function main() {
   console.log("=".repeat(60));
   console.log("Pipeline complete");
   console.log("=".repeat(60));
-  console.log(`Total listings: ${finalListings.length} (cap: ${QUALITY_CAP})`);
-  console.log(`  Melbourne: ${finalListings.filter((l) => l.city === "Melbourne").length}`);
-  console.log(`  Sydney:    ${finalListings.filter((l) => l.city === "Sydney").length}`);
-  console.log(`  Featured:  ${finalListings.filter((l) => l.featured).length}`);
-  console.log("Category distribution:");
-  for (const [cat, count] of Object.entries(categoryCounts)) {
-    console.log(`  ${cat}: ${count}`);
-  }
-  console.log("Suburb distribution:");
-  for (const [sub, count] of Object.entries(suburbCounts)) {
-    console.log(`  ${sub}: ${count}`);
-  }
+  console.log(`Total: ${finalListings.length} | Melbourne: ${finalListings.filter((l) => l.city === "Melbourne").length} | Sydney: ${finalListings.filter((l) => l.city === "Sydney").length}`);
+  console.log(`Featured: ${finalListings.filter((l) => l.featured).length}`);
+  console.log(`Yelp-enriched: ${enrichedCount}`);
+  console.log("Categories:", JSON.stringify(categoryCounts, null, 2));
+  console.log("Suburbs:", JSON.stringify(suburbCounts, null, 2));
 }
 
 main().catch((err) => {

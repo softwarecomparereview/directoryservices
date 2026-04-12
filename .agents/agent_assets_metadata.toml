@@ -1,0 +1,146 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "QddV8XUuSk69DcIfpzVHm"
+uri = "file://artifacts/massage-directory/public/images/hero-homepage.png"
+type = "image"
+title = "Homepage Hero Image"
+
+[[generated]]
+id = "T9MVx48OVPM4dSGiIuvKN"
+uri = "file://artifacts/massage-directory/public/images/hero-melbourne.png"
+type = "image"
+title = "Melbourne City Hero"
+
+[[generated]]
+id = "N8AmXeIV2vbubU4clWHyX"
+uri = "file://artifacts/massage-directory/public/images/hero-sydney.png"
+type = "image"
+title = "Sydney City Hero"
+
+[[generated]]
+id = "xjxybbdoMrV7DMeXbs1mr"
+uri = "file://artifacts/massage-directory/public/images/placeholder-wellness.png"
+type = "image"
+title = "Generic Listing Placeholder"
+
+[[generated]]
+id = "M6GUe4rb_M7tndbwke0w1"
+uri = "file://artifacts/massage-directory/public/images/logo.png"
+type = "image"
+title = "Logo for Massage Services For You"
+
+[[generated]]
+id = "10i0krAfpURuJ9gSYjy-p"
+uri = "file://artifacts/massage-directory/public/images/category-relaxation.png"
+type = "image"
+title = "Relaxation Massage Category"
+
+[[generated]]
+id = "fw6305SIOnra_YLz-9dg0"
+uri = "file://artifacts/massage-directory/public/images/category-deep-tissue.png"
+type = "image"
+title = "Deep Tissue Massage Category"
+
+[[generated]]
+id = "otrU67SZdieycwVQLuK9X"
+uri = "file://artifacts/massage-directory/public/images/category-remedial.png"
+type = "image"
+title = "Remedial Massage Category"
+
+[[generated]]
+id = "8vWR515h4NQIXjClTiasp"
+uri = "file://artifacts/massage-directory/public/images/category-couples.png"
+type = "image"
+title = "Couples Massage Category"
+
+[[generated]]
+id = "vuRCF3ZEVVEa-EttGr-KF"
+uri = "file://artifacts/massage-directory/public/images/category-foot.png"
+type = "image"
+title = "Foot Massage Category"
+
+[[generated]]
+id = "mws1BJsm1wlR_1-HKHGas"
+uri = "file://artifacts/massage-directory/public/images/category-pregnancy.png"
+type = "image"
+title = "Pregnancy Massage Category"
+
+[[generated]]
+id = "IZUVofYqfQjfHG3Ad8b1n"
+uri = "file://artifacts/massage-directory/public/images/category-luxury-spa.png"
+type = "image"
+title = "Luxury Spa Category"
+
+[[generated]]
+id = "-vzeWAxe8J_ktyrqfjun_"
+uri = "file://artifacts/massage-directory/public/images/suburb-melbourne-cbd.png"
+type = "image"
+title = "Melbourne CBD Suburb"
+
+[[generated]]
+id = "9WFgFOXxUsgn_yuXUSZcJ"
+uri = "file://artifacts/massage-directory/public/images/suburb-sydney-cbd.png"
+type = "image"
+title = "Sydney CBD Suburb"
+
+[[generated]]
+id = "RYi6lbPJ77XWMgfoM6sEW"
+uri = "file://artifacts/massage-directory/public/images/suburb-richmond.png"
+type = "image"
+title = "Richmond Suburb"
+
+[[generated]]
+id = "akD2dGzglrRpcv-m_1d7l"
+uri = "file://artifacts/massage-directory/public/images/suburb-south-yarra.png"
+type = "image"
+title = "South Yarra Suburb"
+
+[[generated]]
+id = "IFApXpyt9bPlfEYSRdOzy"
+uri = "file://artifacts/massage-directory/public/images/suburb-st-kilda.png"
+type = "image"
+title = "St Kilda Suburb"
+
+[[generated]]
+id = "g1KRg5R-p7cLdzkqcqbSf"
+uri = "file://artifacts/massage-directory/public/images/suburb-surry-hills.png"
+type = "image"
+title = "Surry Hills Suburb"
+
+[[generated]]
+id = "RAB6LcybgMVMaJataJpQm"
+uri = "file://artifacts/massage-directory/public/images/suburb-bondi-junction.png"
+type = "image"
+title = "Bondi Junction Suburb"
+
+[[generated]]
+id = "DfRBfUw6KwMx499x-KNiZ"
+uri = "file://artifacts/massage-directory/public/images/suburb-parramatta.png"
+type = "image"
+title = "Parramatta Suburb"
+
+[[generated]]
+id = "rSp9teI9c6Wcu3cwcj7ue"
+uri = "file://artifacts/massage-directory/public/images/article-best-massage-melbourne.png"
+type = "image"
+title = "Article Best Massage Melbourne"
+
+[[generated]]
+id = "2vTMV7wZv-9wHSJNSu1ht"
+uri = "file://artifacts/massage-directory/public/images/article-best-massage-sydney.png"
+type = "image"
+title = "Article Best Massage Sydney"
+
+[[generated]]
+id = "6lZMPRhacdGI7gzbvag_2"
+uri = "file://artifacts/massage-directory/public/images/article-south-yarra-vs-richmond.png"
+type = "image"
+title = "Article South Yarra vs Richmond"
+
+[[generated]]
+id = "-XJ3Z8o_ofQu1DPDTaLTw"
+uri = "file://artifacts/massage-directory/public/images/article-bondi-junction-vs-surry-hills.png"
+type = "image"
+title = "Article Bondi Junction vs Surry Hills"

@@ -5,7 +5,7 @@
     "slug": "relaxation-massage",
     "description": "Full-body relaxation massage using gentle to medium pressure, typically with oil. Suited to stress relief, general unwinding, and those new to massage.",
     "icon": "🌿",
-    "listing_count": 12
+    "listing_count": 195
   },
   {
     "id": "deep-tissue",
@@ -13,7 +13,7 @@
     "slug": "deep-tissue",
     "description": "Firm, targeted work on deeper muscle layers. Best suited to chronic tension, knots, and those who prefer strong pressure. Often recommended for desk workers and active individuals.",
     "icon": "💪",
-    "listing_count": 2
+    "listing_count": 3
   },
   {
     "id": "remedial-massage",
@@ -21,7 +21,7 @@
     "slug": "remedial-massage",
     "description": "A clinically oriented treatment addressing specific muscular conditions, pain, and postural issues. Often eligible for private health fund rebates in Australia.",
     "icon": "🩺",
-    "listing_count": 3
+    "listing_count": 4
   },
   {
     "id": "couples-massage",

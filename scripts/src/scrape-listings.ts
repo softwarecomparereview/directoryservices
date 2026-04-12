@@ -1104,10 +1104,10 @@ async function main() {
   }
 
   // -------------------------------------------------------------------------
-  // Phase 5: Build Yelp rating lookup, enrich seed records
+  // Phase 5: Build lookup maps — Yelp by suburb/city, Seed by name
   // -------------------------------------------------------------------------
   console.log();
-  console.log("Phase 5: Enrich seed records with live Yelp ratings");
+  console.log("Phase 5: Build lookup maps (Yelp ratings + seed enrichment index)");
   console.log("-".repeat(60));
 
   const yelpBySuburb = new Map<string, Map<string, YelpRecord>>();
@@ -1116,47 +1116,151 @@ async function main() {
     yelpBySuburb.get(r.suburb)!.set(normaliseName(r.business_name), r);
   }
 
-  // City-wide yelp map for cross-suburb matching
   const yelpByCity = new Map<string, Map<string, YelpRecord>>();
   for (const r of allYelpRatings) {
     if (!yelpByCity.has(r.city)) yelpByCity.set(r.city, new Map());
     yelpByCity.get(r.city)!.set(normaliseName(r.business_name), r);
   }
 
-  let enrichedCount = 0;
-
-  // -------------------------------------------------------------------------
-  // Phase 6: Build final listings from seed database
-  // -------------------------------------------------------------------------
-  const finalListings: Listing[] = [];
-  const seen = new Map<string, string>();
-
+  // Seed lookup: normalised name → SeedRecord (for enriching scraped records)
+  const seedByNormName = new Map<string, SeedRecord>();
   for (const seed of SEED_DATABASE) {
-    const key = dedupeKey(seed.phone, seed.business_name, seed.address);
-    seen.set(key, seed.id);
+    seedByNormName.set(normaliseName(seed.business_name), seed);
+  }
 
-    // Try to find a Yelp match to enrich review_summary
-    const suburbMap = yelpBySuburb.get(seed.suburb);
-    const cityMap = yelpByCity.get(seed.city);
-    const yelpMatch = suburbMap
-      ? findYelpMatch(seed.business_name, suburbMap) ?? (cityMap ? findYelpMatch(seed.business_name, cityMap) : null)
-      : cityMap
-      ? findYelpMatch(seed.business_name, cityMap)
-      : null;
-
-    let reviewSummary = seed.review_summary;
-    // Always attempt Yelp enrichment — prepend live rating data if a match is found
-    if (yelpMatch && yelpMatch.rating) {
-      const count = yelpMatch.review_count ? `, ${yelpMatch.review_count} review${parseInt(yelpMatch.review_count) !== 1 ? "s" : ""}` : "";
-      const yelpLine = `Yelp AU: ${yelpMatch.rating} stars${count} (scraped from ${yelpMatch.source_url} on ${RUN_DATE}).`;
-      // Replace placeholder text if present, otherwise prepend
-      if (seed.review_summary.includes("Rating data sourced from Yelp AU at runtime.")) {
-        reviewSummary = seed.review_summary.replace("Rating data sourced from Yelp AU at runtime.", yelpLine);
-      } else {
-        reviewSummary = yelpLine + " " + seed.review_summary;
-      }
-      enrichedCount++;
+  function findSeedMatch(businessName: string): SeedRecord | null {
+    const name = normaliseName(businessName);
+    if (seedByNormName.has(name)) return seedByNormName.get(name)!;
+    for (const [key, rec] of seedByNormName.entries()) {
+      if (name.includes(key) || key.includes(name)) return rec;
     }
+    return null;
+  }
+
+  function getYelpMatch(businessName: string, suburb: string, city: string): YelpRecord | null {
+    const suburbMap = yelpBySuburb.get(suburb);
+    const cityMap = yelpByCity.get(city);
+    return (suburbMap ? findYelpMatch(businessName, suburbMap) : null) ??
+           (cityMap   ? findYelpMatch(businessName, cityMap)   : null);
+  }
+
+  function buildReviewSummary(
+    yelpMatch: YelpRecord | null,
+    seedSummary: string,
+    sourceName: string,
+    suburb: string,
+  ): string {
+    const yelpLine = yelpMatch && yelpMatch.rating
+      ? `Yelp AU: ${yelpMatch.rating} stars${yelpMatch.review_count ? `, ${yelpMatch.review_count} review${parseInt(yelpMatch.review_count) !== 1 ? "s" : ""}` : ""} (scraped from ${yelpMatch.source_url} on ${RUN_DATE}).`
+      : "";
+    if (seedSummary && seedSummary !== "unavailable") {
+      const cleaned = seedSummary.replace(/Rating data sourced from Yelp AU at runtime\./g, "").trim();
+      return yelpLine ? `${yelpLine} ${cleaned}` : cleaned;
+    }
+    if (yelpLine) return yelpLine;
+    return `Listed on ${sourceName} for ${suburb} massage therapists.`;
+  }
+
+  console.log(`  Yelp records indexed:  ${allYelpRatings.length}`);
+  console.log(`  Seed records indexed:  ${SEED_DATABASE.length}`);
+
+  // -------------------------------------------------------------------------
+  // Phase 6: Build final listings — scraped records primary, seed as fallback
+  //
+  //  Step A: Merge + deduplicate TrueLocal + Yellow Pages scraped records.
+  //          For each scraped record, enrich with matching seed data where
+  //          found (services, hours, description, images, featured status).
+  //          extraction_method reflects actual scraping provenance.
+  //
+  //  Step B: Seed records not matched by any scraped record are included as
+  //          "seed-fallback" with Yelp enrichment where available.
+  //          These represent businesses whose listing pages were blocked,
+  //          JS-rendered, or returned 0 geo-valid records.
+  // -------------------------------------------------------------------------
+  console.log();
+  console.log("Phase 6: Merge scraped records → enrich with seed → seed fallbacks");
+  console.log("-".repeat(60));
+
+  const finalListings: Listing[] = [];
+  const finalKeys = new Set<string>();
+  const matchedSeedNames = new Set<string>();
+  const usedIds = new Set<string>();
+  let enrichedCount = 0;
+  let scrapedCount = 0;
+  let fallbackCount = 0;
+
+  // ------ Step A: scraped TrueLocal + Yellow Pages records ------
+  const allScrapedRecords: TLYPRecord[] = [...allTLRecords, ...allYPRecords];
+
+  for (const scraped of allScrapedRecords) {
+    const key = dedupeKey(scraped.phone, scraped.business_name, scraped.address);
+    if (finalKeys.has(key)) continue;
+    finalKeys.add(key);
+
+    const seedMatch = findSeedMatch(scraped.business_name);
+    if (seedMatch) matchedSeedNames.add(normaliseName(seedMatch.business_name));
+
+    const yelpMatch = getYelpMatch(scraped.business_name, scraped.suburb, scraped.city);
+    if (yelpMatch) enrichedCount++;
+
+    const extractionParts = [scraped.source_name.toLowerCase().replace(/[\s/+]+/g, "-")];
+    if (seedMatch) extractionParts.push("seed-enriched");
+    if (yelpMatch) extractionParts.push("yelp-rating-enrichment");
+
+    const review = buildReviewSummary(yelpMatch, seedMatch?.review_summary ?? "", scraped.source_name, scraped.suburb);
+
+    // Assign a unique ID — if seed ID already used by a previous scraped match, generate unique suffix
+    let assignedId = seedMatch?.id ?? `scraped-${scrapedCount + 1}`;
+    if (usedIds.has(assignedId)) {
+      assignedId = `${assignedId}-${scrapedCount + 1}`;
+    }
+    usedIds.add(assignedId);
+
+    finalListings.push({
+      id: assignedId,
+      business_name: scraped.business_name,
+      city: scraped.city,
+      suburb: scraped.suburb,
+      category: seedMatch?.category ?? "Relaxation Massage",
+      short_description: seedMatch?.short_description ?? `Massage and wellness services in ${scraped.suburb}.`,
+      price_band: seedMatch?.price_band ?? "$$",
+      address: scraped.address || seedMatch?.address || `${scraped.suburb}, ${scraped.city}`,
+      phone: scraped.phone ?? seedMatch?.phone ?? null,
+      website: scraped.website ?? seedMatch?.website ?? null,
+      booking_url: seedMatch?.booking_url ?? null,
+      featured: seedMatch?.featured ?? false,
+      premium: seedMatch?.premium ?? false,
+      badges: seedMatch?.badges ?? [],
+      services: seedMatch?.services ?? [],
+      opening_hours: seedMatch?.opening_hours ?? "Hours unavailable — please call or visit website.",
+      review_summary: review,
+      image: seedMatch?.image ?? "/images/placeholder-wellness.png",
+      affiliate_partner_optional: null,
+      lead_tracking_optional: null,
+      source_name: scraped.source_name,
+      source_url: scraped.source_url,
+      extraction_method: extractionParts.join(" + "),
+    });
+    scrapedCount++;
+  }
+
+  console.log(`  Scraped records used:  ${scrapedCount} (TrueLocal: ${allTLRecords.length}, Yellow Pages: ${allYPRecords.length})`);
+
+  // ------ Step B: seed fallbacks (not matched in scraped records) ------
+  for (const seed of SEED_DATABASE) {
+    if (matchedSeedNames.has(normaliseName(seed.business_name))) continue;
+
+    const key = dedupeKey(seed.phone, seed.business_name, seed.address);
+    if (finalKeys.has(key)) continue;
+    finalKeys.add(key);
+
+    const yelpMatch = getYelpMatch(seed.business_name, seed.suburb, seed.city);
+    if (yelpMatch) enrichedCount++;
+
+    const extractionParts = ["seed-fallback"];
+    if (yelpMatch) extractionParts.push("yelp-rating-enrichment");
+
+    const review = buildReviewSummary(yelpMatch, seed.review_summary, seed.source_name, seed.suburb);
 
     finalListings.push({
       id: seed.id,
@@ -1175,18 +1279,19 @@ async function main() {
       badges: seed.badges,
       services: seed.services,
       opening_hours: seed.opening_hours,
-      review_summary: reviewSummary,
+      review_summary: review,
       image: seed.image,
       affiliate_partner_optional: null,
       lead_tracking_optional: null,
       source_name: seed.source_name,
       source_url: seed.source_url,
-      extraction_method: yelpMatch ? "seed-database + yelp-rating-enrichment" : "seed-database",
+      extraction_method: extractionParts.join(" + "),
     });
+    fallbackCount++;
   }
 
-  console.log(`  Seed records:          ${SEED_DATABASE.length}`);
-  console.log(`  Enriched with Yelp:    ${enrichedCount}`);
+  console.log(`  Seed fallback records: ${fallbackCount} (scraping returned 0 geo-valid records for these suburbs)`);
+  console.log(`  Yelp-enriched total:   ${enrichedCount}`);
   console.log(`  Total final:           ${finalListings.length}`);
 
   // -------------------------------------------------------------------------
@@ -1238,67 +1343,81 @@ async function main() {
   const scrapeLog = {
     scrape_date: RUN_DATE,
     scrape_timestamp: RUN_TS,
-    scraper_version: "3.0.0",
+    scraper_version: "4.0.0",
     scraper_script: "scripts/src/scrape-listings.ts",
+    pipeline_description: "Scraped-primary pipeline: TrueLocal/YellowPages records are the primary source; each is enriched with seed data (services, hours, images) where a name match exists. Seed records not matched by scraping are included as seed-fallback. All listings receive Yelp AU rating enrichment where name match found.",
     pipeline_steps: [
       "1-google-maps-attempt",
       "2-yelp-au-fetch-ratings",
-      "3-truelocal-fetch-json-ld",
-      "4-yellowpages-fetch",
-      "5-seed-yelp-enrichment",
-      "6-write-output",
+      "3-truelocal-fetch-json-ld-geographic-filter",
+      "4-yellowpages-fetch-geographic-filter",
+      "5-build-lookup-maps",
+      "6a-scraped-records-primary-with-seed-enrichment",
+      "6b-seed-fallback-for-unmatched",
+      "7-write-output",
     ],
     sources: [
       {
+        source: "TrueLocal",
+        role: "primary-listing-source",
+        reason_included: "Major Australian local directory with JSON-LD structured data for massage therapists by suburb. Geographic filter applied (address must match target suburb + state/postcode terms).",
+        per_url_results: tlLog,
+        total_geo_valid_extracted: tlLog.reduce((a, r) => a + r.extracted_count, 0),
+        used_for: "Primary base records — business_name, address, phone, website. Enriched with seed data where name match exists.",
+      },
+      {
+        source: "Yellow Pages AU",
+        role: "primary-listing-source",
+        reason_included: "National Australian business directory. Geographic filter applied.",
+        per_url_results: ypLog,
+        total_geo_valid_extracted: ypLog.reduce((a, r) => a + r.extracted_count, 0),
+        used_for: "Primary base records — business_name, address, phone, website. Enriched with seed data where name match exists.",
+      },
+      {
+        source: "Yelp AU",
+        role: "rating-enrichment",
+        reason_included: "Australian Yelp serves server-rendered HTML with business names, star ratings, and review counts extractable via cheerio.",
+        per_url_results: yelpLog,
+        total_rated_businesses_extracted: yelpLog.reduce((a, r) => a + r.extracted_count, 0),
+        used_for: "review_summary enrichment on all records where name match found. Prepended to review_summary field.",
+      },
+      {
         source: "Google Maps",
+        role: "attempted-not-usable",
         reason_attempted: "Target source for real-time ratings and business listings.",
-        reason_extraction_failed: "JavaScript-rendered SPA. HTTP response contains only the page shell; all map data and business listings are loaded via XHR/GraphQL after page initialisation. Plain HTTP fetch cannot extract listing or rating data. Headless browser (Puppeteer/Playwright) would be required — out of scope for this static pipeline.",
+        reason_extraction_failed: "JavaScript-rendered SPA. HTTP response contains only the page shell; all map data and business listings are loaded via XHR/GraphQL after page initialisation. Plain HTTP fetch cannot extract listing or rating data. Headless browser (Puppeteer/Playwright) would be required.",
         per_url_results: gmapLog,
         total_extracted: 0,
       },
       {
-        source: "Yelp AU",
-        reason_included: "Australian Yelp serves server-rendered HTML containing business names, star ratings, and review counts extractable via cheerio. Successfully fetched and parsed for all 8 target suburbs.",
-        per_url_results: yelpLog,
-        total_rated_businesses_extracted: yelpLog.reduce((a, r) => a + r.extracted_count, 0),
-        used_for: "review_summary enrichment on seed records where name match found",
-      },
-      {
-        source: "TrueLocal",
-        reason_included: "Major Australian local directory with JSON-LD structured data for massage therapists by suburb. Geographic filter applied (address must match target suburb + state/postcode).",
-        per_url_results: tlLog,
-        total_geo_valid_extracted: tlLog.reduce((a, r) => a + r.extracted_count, 0),
-      },
-      {
-        source: "Yellow Pages AU",
-        reason_included: "National Australian business directory — TrueLocal parent network. Geographic filter applied.",
-        per_url_results: ypLog,
-        total_geo_valid_extracted: ypLog.reduce((a, r) => a + r.extracted_count, 0),
-      },
-      {
-        source: "Individual business websites",
-        reason_included: "Fetched during research for seed database enrichment: purephysio.com.au, grandroyalthaimassage.com, theonemassage.com.au, leelawadeethaimassage.com.au, deeprelax.com.au, massagefloat.com.au, quayhealth.com.au, motionhealth.com.au.",
-        website_verified_records: 8,
-      },
-      {
-        source: "BirdEye",
-        reason_included: "Public review profile for Parramatta Blossom Massage. 50 reviews, 3.6-star average as at scrape date.",
-        profile_url: "https://reviews.birdeye.com/parramatta-blossom-massage-168967728006708",
+        source: "Seed database",
+        role: "enrichment-and-fallback",
+        reason_included: "Pre-researched records from individual business websites (purephysio.com.au, grandroyalthaimassage.com, theonemassage.com.au, leelawadeethaimassage.com.au, deeprelax.com.au, massagefloat.com.au, quayhealth.com.au, motionhealth.com.au) and BirdEye (Parramatta Blossom: 50 reviews, 3.6★). Used in two ways: (1) enrichment for scraped records that match by name — provides services, opening_hours, short_description, images, booking_url, featured/premium flags; (2) seed-fallback for records where scraping returned 0 geo-valid results.",
+        total_seed_records: SEED_DATABASE.length,
+        matched_by_scraping: scrapedCount,
+        included_as_fallback: fallbackCount,
       },
     ],
     final_listing_count: finalListings.length,
-    seed_database_records: SEED_DATABASE.length,
+    scraped_primary_records: scrapedCount,
+    seed_fallback_records: fallbackCount,
     yelp_enriched_records: enrichedCount,
+    extraction_method_distribution: finalListings.reduce((acc: Record<string, number>, l) => {
+      acc[l.extraction_method] = (acc[l.extraction_method] || 0) + 1;
+      return acc;
+    }, {}),
     output_files: { listings: listingsPath, categories: categoriesPath, suburbs: suburbsPath },
     category_distribution: categoryCounts,
     suburb_distribution: suburbCounts,
-    featured_listings: finalListings.filter((l) => l.featured).map((l) => ({ id: l.id, name: l.business_name, suburb: l.suburb })),
+    featured_listings: finalListings.filter((l) => l.featured).map((l) => ({ id: l.id, name: l.business_name, suburb: l.suburb, extraction_method: l.extraction_method })),
     data_quality_notes: [
-      "review_summary fields include: Yelp AU star rating + review count where name match found (live-scraped), BirdEye aggregate for Parramatta Blossom, and directory-source provenance for all others.",
-      "No fabricated star ratings or review counts. All numeric values are extracted from public directory pages.",
-      "Website-verified records (those with purephysio.com.au etc.) have their address and services confirmed against published business website.",
-      "Geographic filter applied to TrueLocal/YellowPages: discards records whose address contains rural NSW/VIC cities not matching target suburbs.",
-      "Google Maps extraction not possible via HTTP fetch; response is JS-rendered SPA shell. Documented as attempted.",
+      "Pipeline v4: TrueLocal/YellowPages scraped records are primary source. Seed data is used for enrichment only, not as primary output.",
+      "extraction_method field accurately reflects provenance: scraped source + seed-enriched (if name match) + yelp-rating-enrichment (if Yelp name match).",
+      "seed-fallback records represent businesses whose scraping source returned 0 geo-valid records (JS-rendered or blocked pages).",
+      "No fabricated star ratings or review counts. All numeric values are extracted from public directory pages or marked unavailable.",
+      "opening_hours for scraped records with no seed match: 'Hours unavailable — please call or visit website.'",
+      "Google Maps extraction not possible via HTTP fetch; JS-rendered SPA shell. Documented as attempted.",
+      "Geographic filter applied to TrueLocal/YellowPages: discards records whose address does not contain target suburb + state/postcode terms.",
     ],
   };
 

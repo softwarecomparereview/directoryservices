@@ -1,98 +1,133 @@
 import { Link } from "wouter";
+import { ArrowRight } from "lucide-react";
+
+const MELB_SUBURBS = [
+  { href: "/melbourne/melbourne-cbd", label: "Melbourne CBD" },
+  { href: "/melbourne/south-yarra", label: "South Yarra" },
+  { href: "/melbourne/richmond", label: "Richmond" },
+  { href: "/melbourne/st-kilda", label: "St Kilda" },
+];
+
+const SYD_SUBURBS = [
+  { href: "/sydney/sydney-cbd", label: "Sydney CBD" },
+  { href: "/sydney/surry-hills", label: "Surry Hills" },
+  { href: "/sydney/bondi-junction", label: "Bondi Junction" },
+  { href: "/sydney/parramatta", label: "Parramatta" },
+];
+
+const ARTICLES = [
+  { href: "/articles/best-massage-melbourne", label: "Best Massage in Melbourne" },
+  { href: "/articles/best-massage-sydney", label: "Best Massage in Sydney" },
+  { href: "/articles/deep-tissue-vs-relaxation", label: "Deep Tissue vs Relaxation" },
+  { href: "/articles/how-often-massage", label: "How Often Should You Book?" },
+  { href: "/articles/choosing-a-provider", label: "Choosing a Provider" },
+  { href: "/articles/first-massage-appointment-guide", label: "First Appointment Guide" },
+];
+
+const COMPANY = [
+  { href: "/about", label: "About Us" },
+  { href: "/contact", label: "Contact" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/advertise", label: "Advertise With Us" },
+  { href: "/submit", label: "Submit a Listing" },
+  { href: "/affiliate", label: "Affiliate Disclosure" },
+  { href: "/privacy", label: "Privacy Policy" },
+];
 
 export function Footer() {
   return (
     <footer className="border-t border-border bg-card">
-      <div className="container mx-auto px-4 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12">
-          <div className="space-y-4">
-            <span className="font-serif text-xl font-bold tracking-tight text-primary">
-              Massage Services For You
-            </span>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              The trusted local guide to premium massage, beauty, and therapy services in Melbourne and Sydney. We help you find quality care in your neighbourhood.
+      <div className="container mx-auto px-4 pt-14 pb-10 md:pt-16">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-8 lg:gap-10">
+
+          {/* Brand */}
+          <div className="col-span-2 md:col-span-4 space-y-4">
+            <Link href="/" className="inline-block">
+              <span className="font-serif text-xl font-bold tracking-tight text-primary">
+                Massage Services For You
+              </span>
+            </Link>
+            <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
+              An independent guide to quality massage, beauty, and therapy services in Melbourne and Sydney. We research, write, and curate — so you can book with confidence.
             </p>
+            <div className="pt-2">
+              <Link
+                href="/directory"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline underline-offset-4"
+              >
+                Browse directory <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
 
-          <div>
-            <h3 className="font-semibold mb-4 text-foreground">Cities</h3>
+          {/* Melbourne */}
+          <div className="col-span-1 md:col-span-2">
+            <Link href="/melbourne" className="font-semibold text-sm text-foreground hover:text-primary transition-colors block mb-3">
+              Melbourne
+            </Link>
             <ul className="space-y-2.5">
-              <li>
-                <Link href="/melbourne" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Melbourne
-                </Link>
-              </li>
-              <li>
-                <Link href="/melbourne/melbourne-cbd" className="text-sm text-muted-foreground hover:text-primary transition-colors pl-2">
-                  — Melbourne CBD
-                </Link>
-              </li>
-              <li>
-                <Link href="/melbourne/south-yarra" className="text-sm text-muted-foreground hover:text-primary transition-colors pl-2">
-                  — South Yarra
-                </Link>
-              </li>
-              <li>
-                <Link href="/melbourne/richmond" className="text-sm text-muted-foreground hover:text-primary transition-colors pl-2">
-                  — Richmond
-                </Link>
-              </li>
-              <li>
-                <Link href="/melbourne/st-kilda" className="text-sm text-muted-foreground hover:text-primary transition-colors pl-2">
-                  — St Kilda
-                </Link>
-              </li>
+              {MELB_SUBURBS.map(link => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          <div>
-            <h3 className="font-semibold mb-4 text-foreground"></h3>
-            <ul className="space-y-2.5 mt-8">
-              <li>
-                <Link href="/sydney" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                  Sydney
-                </Link>
-              </li>
-              <li>
-                <Link href="/sydney/sydney-cbd" className="text-sm text-muted-foreground hover:text-primary transition-colors pl-2">
-                  — Sydney CBD
-                </Link>
-              </li>
-              <li>
-                <Link href="/sydney/surry-hills" className="text-sm text-muted-foreground hover:text-primary transition-colors pl-2">
-                  — Surry Hills
-                </Link>
-              </li>
-              <li>
-                <Link href="/sydney/bondi-junction" className="text-sm text-muted-foreground hover:text-primary transition-colors pl-2">
-                  — Bondi Junction
-                </Link>
-              </li>
-              <li>
-                <Link href="/sydney/parramatta" className="text-sm text-muted-foreground hover:text-primary transition-colors pl-2">
-                  — Parramatta
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-semibold mb-4 text-foreground">Company</h3>
+          {/* Sydney */}
+          <div className="col-span-1 md:col-span-2">
+            <Link href="/sydney" className="font-semibold text-sm text-foreground hover:text-primary transition-colors block mb-3">
+              Sydney
+            </Link>
             <ul className="space-y-2.5">
-              <li><Link href="/about" className="text-sm text-muted-foreground hover:text-primary transition-colors">About Us</Link></li>
-              <li><Link href="/contact" className="text-sm text-muted-foreground hover:text-primary transition-colors">Contact</Link></li>
-              <li><Link href="/faq" className="text-sm text-muted-foreground hover:text-primary transition-colors">FAQ</Link></li>
-              <li><Link href="/advertise" className="text-sm text-muted-foreground hover:text-primary transition-colors">Advertise</Link></li>
-              <li><Link href="/submit" className="text-sm text-muted-foreground hover:text-primary transition-colors">Submit a Listing</Link></li>
-              <li><Link href="/affiliate" className="text-sm text-muted-foreground hover:text-primary transition-colors">Affiliate Disclosure</Link></li>
-              <li><Link href="/privacy" className="text-sm text-muted-foreground hover:text-primary transition-colors">Privacy Policy</Link></li>
+              {SYD_SUBURBS.map(link => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
+
+          {/* Articles */}
+          <div className="col-span-1 md:col-span-2">
+            <span className="font-semibold text-sm text-foreground block mb-3">Guides</span>
+            <ul className="space-y-2.5">
+              {ARTICLES.map(link => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company */}
+          <div className="col-span-1 md:col-span-2">
+            <span className="font-semibold text-sm text-foreground block mb-3">Company</span>
+            <ul className="space-y-2.5">
+              {COMPANY.map(link => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
         </div>
 
-        <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-muted-foreground">
+        <div className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-3">
+          <p className="text-xs text-muted-foreground">
             &copy; {new Date().getFullYear()} Massage Services For You. All rights reserved.
+          </p>
+          <p className="text-xs text-muted-foreground">
+            An independent editorial directory. Not affiliated with any listed practice.
           </p>
         </div>
       </div>

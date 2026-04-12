@@ -278,9 +278,9 @@ export default function SuburbPage() {
       </div>
 
       <div className="w-full">
-        {/* Suburb Hero Image */}
+        {/* Suburb Hero with gradient overlay and title */}
         {content && (
-          <div className="w-full h-[35vh] md:h-[45vh] relative bg-muted">
+          <div className="w-full h-[40vh] md:h-[50vh] relative bg-muted overflow-hidden">
             <img
               src={imagePath}
               alt={content.title}
@@ -289,32 +289,34 @@ export default function SuburbPage() {
                 (e.target as HTMLImageElement).src = `${baseUrl}images/placeholder-wellness.png`;
               }}
             />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
+            <div className="absolute inset-0 flex flex-col justify-end pb-10 px-4">
+              <div className="container mx-auto max-w-4xl">
+                <Button variant="ghost" size="sm" asChild className="mb-4 text-white/70 hover:text-white hover:bg-white/10 -ml-3">
+                  <Link href={`/${city}`}>
+                    <ArrowLeft className="w-4 h-4 mr-2" /> {cityCapitalized} guide
+                  </Link>
+                </Button>
+                <h1 className="text-3xl md:text-5xl font-serif font-bold text-white leading-tight">
+                  {content.title}
+                </h1>
+              </div>
+            </div>
           </div>
         )}
 
-        {/* Suburb Header */}
-        <section className="py-16 px-4 bg-background">
-          <div className="container mx-auto max-w-4xl space-y-6">
-            <Button variant="ghost" size="sm" asChild className="mb-4 -ml-4 text-muted-foreground">
-              <Link href={`/${city}`}>
-                <ArrowLeft className="w-4 h-4 mr-2" /> Back to {cityCapitalized} guide
-              </Link>
-            </Button>
-            
+        {/* Suburb Intro */}
+        <section className="py-12 px-4 bg-background border-b border-border">
+          <div className="container mx-auto max-w-4xl">
             {isLoading ? (
               <div className="space-y-4">
                 <div className="h-12 bg-muted rounded animate-pulse w-3/4" />
-                <div className="h-32 bg-muted rounded animate-pulse w-full" />
+                <div className="h-20 bg-muted rounded animate-pulse w-full" />
               </div>
             ) : (
-              <>
-                <h1 className="text-4xl md:text-5xl font-serif font-bold text-foreground">
-                  {content.title}
-                </h1>
-                <p className="text-xl text-muted-foreground leading-relaxed">
-                  {content.intro}
-                </p>
-              </>
+              <p className="text-lg md:text-xl text-muted-foreground leading-[1.8] max-w-3xl">
+                {content?.intro}
+              </p>
             )}
           </div>
         </section>
@@ -340,29 +342,40 @@ export default function SuburbPage() {
         )}
 
         {/* Suburb Listings */}
-        <section className="py-16 px-4 bg-muted/30 border-t border-border">
+        <section className="py-14 px-4 bg-muted/30 border-t border-border">
           <div className="container mx-auto">
-            <div className="flex justify-between items-end mb-10">
-              <h2 className="text-3xl font-serif font-bold">
-                Providers in {suburbData?.name}
-              </h2>
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-8">
+              <div>
+                <h2 className="text-2xl md:text-3xl font-serif font-bold">
+                  Providers in {suburbData?.name}
+                </h2>
+                {!isLoading && suburbListings.length > 0 && (
+                  <p className="text-muted-foreground text-sm mt-1">
+                    {suburbListings.length} verified {suburbListings.length === 1 ? "practice" : "practices"} in this area
+                  </p>
+                )}
+              </div>
+              <Link href={`/directory?city=${cityCapitalized}`} className="text-primary text-sm font-medium hover:underline underline-offset-4 flex items-center gap-1 shrink-0">
+                View all {cityCapitalized} providers <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
+              </Link>
             </div>
 
             {isLoading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {[1, 2, 3].map(i => <div key={i} className="h-96 bg-muted rounded-lg animate-pulse" />)}
+                {[1, 2, 3].map(i => <div key={i} className="h-80 bg-muted rounded-xl animate-pulse" />)}
               </div>
             ) : suburbListings.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {suburbListings.map(listing => (
                   <ListingCard key={listing.id} listing={listing} />
                 ))}
               </div>
             ) : (
-              <div className="text-center py-20 bg-background rounded-xl border border-dashed border-border">
-                <h3 className="text-xl font-semibold mb-2">No listings found in this area yet</h3>
-                <p className="text-muted-foreground mb-6">We are currently reviewing providers in {suburbData?.name}.</p>
-                <Button asChild>
+              <div className="text-center py-16 bg-background rounded-2xl border border-dashed border-border">
+                <div className="text-4xl mb-3">📍</div>
+                <h3 className="text-xl font-serif font-semibold mb-2">No listings in {suburbData?.name} yet</h3>
+                <p className="text-muted-foreground mb-5 text-sm">We're reviewing providers in this area. Check the full {cityCapitalized} directory in the meantime.</p>
+                <Button asChild className="rounded-full">
                   <Link href={`/directory?city=${cityCapitalized}`}>View all in {cityCapitalized}</Link>
                 </Button>
               </div>
@@ -372,14 +385,14 @@ export default function SuburbPage() {
 
         {/* CTA */}
         {!isLoading && content && (
-          <section className="py-12 px-4 bg-background border-t border-border">
-            <div className="container mx-auto max-w-4xl text-center">
-              <p className="text-muted-foreground mb-6">{content.cta}</p>
-              <div className="flex flex-wrap gap-4 justify-center">
-                <Button asChild>
+          <section className="py-12 px-4 bg-primary text-primary-foreground">
+            <div className="container mx-auto max-w-3xl text-center">
+              <p className="text-primary-foreground/80 mb-6 text-lg leading-relaxed">{content.cta}</p>
+              <div className="flex flex-wrap gap-3 justify-center">
+                <Button variant="secondary" asChild className="text-primary font-bold rounded-full px-6">
                   <Link href={`/directory?city=${cityCapitalized}`}>Browse {cityCapitalized} Directory</Link>
                 </Button>
-                <Button variant="outline" asChild>
+                <Button variant="outline" asChild className="bg-transparent border-white/30 text-white hover:bg-white/10 rounded-full px-6">
                   <Link href={`/${city}`}>{cityCapitalized} City Guide</Link>
                 </Button>
               </div>

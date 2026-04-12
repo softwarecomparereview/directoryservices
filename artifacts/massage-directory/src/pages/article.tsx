@@ -337,7 +337,7 @@ const ARTICLES: Record<string, { title: string; description: string; content: Re
   "first-massage-appointment-guide": {
     title: "What to Expect From a First Massage Appointment",
     description: "A practical, straightforward guide to your first professional massage appointment — what happens before, during, and after, and how to get the most from it.",
-    image: "placeholder-wellness.png",
+    image: "category-relaxation.png",
     content: (
       <>
         <p className="lead text-xl text-muted-foreground font-medium mb-8">
@@ -406,7 +406,7 @@ const ARTICLES: Record<string, { title: string; description: string; content: Re
   "deep-tissue-vs-relaxation": {
     title: "Deep Tissue vs Relaxation Massage: Which One Suits Your Week",
     description: "The most common booking mistake is choosing the wrong massage type for your current state. Here's a clear guide to understanding the difference between deep tissue and relaxation massage.",
-    image: "placeholder-wellness.png",
+    image: "category-deep-tissue.png",
     content: (
       <>
         <p className="lead text-xl text-muted-foreground font-medium mb-8">
@@ -496,7 +496,7 @@ const ARTICLES: Record<string, { title: string; description: string; content: Re
   "how-often-massage": {
     title: "How Often Should You Book a Massage Service",
     description: "The ideal massage frequency depends on your goals, lifestyle, and physical state. Here's a practical guide to building an effective maintenance schedule.",
-    image: "placeholder-wellness.png",
+    image: "category-remedial.png",
     content: (
       <>
         <p className="lead text-xl text-muted-foreground font-medium mb-8">
@@ -558,7 +558,7 @@ const ARTICLES: Record<string, { title: string; description: string; content: Re
   "choosing-a-provider": {
     title: "How to Choose a Professional Massage, Beauty, or Therapy Provider",
     description: "A practical guide to evaluating and selecting a quality massage or wellness provider — what credentials matter, what red flags to avoid, and how to trust your instincts.",
-    image: "placeholder-wellness.png",
+    image: "category-luxury-spa.png",
     content: (
       <>
         <p className="lead text-xl text-muted-foreground font-medium mb-8">
@@ -629,7 +629,7 @@ const ARTICLES: Record<string, { title: string; description: string; content: Re
   "gift-guide": {
     title: "Gift Guide: Best Massage and Wellness Gift Ideas in Melbourne and Sydney",
     description: "Practical advice on gifting a wellness experience — what to book, where to look, and how to match the gift to the recipient without making common mistakes.",
-    image: "placeholder-wellness.png",
+    image: "category-couples.png",
     content: (
       <>
         <p className="lead text-xl text-muted-foreground font-medium mb-8">
@@ -698,7 +698,7 @@ const ARTICLES: Record<string, { title: string; description: string; content: Re
   "booking-tools": {
     title: "Best Booking Tools for Massage and Beauty Businesses in Australia",
     description: "An honest comparison of the main booking software platforms for Australian massage and beauty clinics — covering Fresha, Mindbody, Cliniko, and alternatives.",
-    image: "placeholder-wellness.png",
+    image: "hero-homepage.png",
     content: (
       <>
         <p className="lead text-xl text-muted-foreground font-medium mb-8">
@@ -808,27 +808,37 @@ export default function ArticlePage() {
 
   return (
     <>
-      <SEO 
+      <SEO
         title={`${article.title} | Massage Services For You`}
         description={article.description}
+        image={`images/${article.image}`}
         schema={schema}
+        type="article"
       />
-      
+
       <div className="bg-muted/30 border-b border-border">
-        <div className="container mx-auto px-4 py-4 flex items-center text-sm text-muted-foreground">
+        <div className="container mx-auto px-4 py-3 flex items-center text-sm text-muted-foreground">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>
-          <ChevronRight className="w-4 h-4 mx-2 opacity-50" />
-          <span className="text-foreground font-medium">Article</span>
+          <ChevronRight className="w-4 h-4 mx-1.5 opacity-40" />
+          <span className="text-muted-foreground">Editorial</span>
+          <ChevronRight className="w-4 h-4 mx-1.5 opacity-40" />
+          <span className="text-foreground font-medium truncate max-w-xs">{article.title}</span>
         </div>
       </div>
 
-      <article className="container mx-auto px-4 py-16 max-w-4xl">
-        <header className="mb-12">
-          <h1 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-8 leading-tight">
+      <article className="container mx-auto px-4 py-12 md:py-16 max-w-3xl">
+        <header className="mb-10">
+          <div className="mb-5">
+            <span className="text-xs text-primary font-semibold uppercase tracking-widest">Wellness Guide</span>
+          </div>
+          <h1 className="text-3xl md:text-5xl font-serif font-bold text-foreground mb-5 leading-tight text-balance">
             {article.title}
           </h1>
-          <div className="w-full aspect-[16/9] bg-muted rounded-xl overflow-hidden mb-12">
-            <img 
+          <p className="text-lg text-muted-foreground leading-relaxed mb-8 border-l-2 border-primary/30 pl-4">
+            {article.description}
+          </p>
+          <div className="w-full aspect-[16/9] bg-muted rounded-2xl overflow-hidden shadow-sm">
+            <img
               src={imagePath}
               alt={article.title}
               className="w-full h-full object-cover"
@@ -839,7 +849,7 @@ export default function ArticlePage() {
           </div>
         </header>
 
-        <div className="prose prose-lg dark:prose-invert max-w-none prose-h2:font-serif prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-6 prose-p:leading-relaxed prose-p:text-muted-foreground">
+        <div className="prose prose-lg dark:prose-invert max-w-none prose-h2:font-serif prose-h2:text-2xl md:prose-h2:text-3xl prose-h2:mt-10 prose-h2:mb-4 prose-h3:font-serif prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3 prose-p:leading-[1.85] prose-p:text-muted-foreground prose-strong:text-foreground prose-a:text-primary prose-a:no-underline hover:prose-a:underline">
           {article.content}
         </div>
         

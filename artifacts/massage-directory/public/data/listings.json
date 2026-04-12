@@ -167,31 +167,6 @@
   },
   {
     "id": "scraped-7",
-    "business_name": "Broadbent Cheryl",
-    "city": "Melbourne",
-    "suburb": "Melbourne CBD",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Melbourne CBD.",
-    "price_band": "$$",
-    "address": "428 Saint Kilda Road, Melbourne, VIC, 3004",
-    "phone": "(03) 9820 3636",
-    "website": "https://www.truelocal.com.au/melbourne-vic/tlp/broadbent-cheryl-580970549",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Melbourne CBD massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/melbourne-vic/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-8",
     "business_name": "Massage & Myotherapy Australia",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -216,32 +191,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-9",
-    "business_name": "Warnett Luke",
-    "city": "Melbourne",
-    "suburb": "Melbourne CBD",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Melbourne CBD.",
-    "price_band": "$$",
-    "address": "250 Collins Street, Melbourne, VIC, 3000",
-    "phone": "(03) 9650 9372",
-    "website": "https://www.truelocal.com.au/melbourne-vic/tlp/warnett-luke-580691652",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Melbourne CBD massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/melbourne-vic/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-10",
+    "id": "scraped-8",
     "business_name": "The Movement Clinic",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -266,7 +216,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-11",
+    "id": "scraped-9",
     "business_name": "Lotus Day Spa",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -291,57 +241,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-12",
-    "business_name": "Sandra Heeps",
-    "city": "Melbourne",
-    "suburb": "Melbourne CBD",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Melbourne CBD.",
-    "price_band": "$$",
-    "address": "178 Collins Street, Melbourne, VIC, 3000",
-    "phone": "(03) 9654 4544",
-    "website": "https://www.truelocal.com.au/melbourne-vic/tlp/sandra-heeps-580496992",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Melbourne CBD massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/melbourne-vic/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-13",
-    "business_name": "Ann-Marie Burgar",
-    "city": "Melbourne",
-    "suburb": "Melbourne CBD",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Melbourne CBD.",
-    "price_band": "$$",
-    "address": "Se 617 220 Collins Street, Melbourne, VIC, 3000",
-    "phone": "0429 016 825",
-    "website": "https://www.truelocal.com.au/melbourne-vic/tlp/ann-marie-burgar-580461049",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Melbourne CBD massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/melbourne-vic/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-14",
+    "id": "scraped-10",
     "business_name": "Hawaii Lomi Massage - Swanston st, Melbounre CBD",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -366,7 +266,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-15",
+    "id": "scraped-11",
     "business_name": "IZUMI Japanese Massage",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -391,7 +291,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-16",
+    "id": "scraped-12",
     "business_name": "Urban Massage Centre",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -416,57 +316,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-17",
-    "business_name": "Luan Pham",
-    "city": "Melbourne",
-    "suburb": "Melbourne CBD",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Melbourne CBD.",
-    "price_band": "$$",
-    "address": "Level 3 313 Little Collins Street, Melbourne, VIC, 3000",
-    "phone": "0416 162 881",
-    "website": "https://www.truelocal.com.au/melbourne-vic/tlp/luan-pham-580870726",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Melbourne CBD massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/melbourne-vic/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-18",
-    "business_name": "Roddy Yvonne",
-    "city": "Melbourne",
-    "suburb": "Melbourne CBD",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Melbourne CBD.",
-    "price_band": "$$",
-    "address": "100 Collins Street, Melbourne, VIC, 3000",
-    "phone": "(03) 9654 5600",
-    "website": "https://www.truelocal.com.au/melbourne-vic/tlp/roddy-yvonne-580446729",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Melbourne CBD massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/melbourne-vic/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-19",
+    "id": "scraped-13",
     "business_name": "Ashiatsu Barefoot Massage",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -491,7 +341,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-20",
+    "id": "scraped-14",
     "business_name": "Core Therapy",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -516,7 +366,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-21",
+    "id": "scraped-15",
     "business_name": "Great City Massage",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -541,32 +391,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-22",
-    "business_name": "Charlie Lily",
-    "city": "Melbourne",
-    "suburb": "Melbourne CBD",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Melbourne CBD.",
-    "price_band": "$$",
-    "address": "525 Collins Street, Melbourne, VIC, 3000",
-    "phone": "(03) 9078 6977",
-    "website": "https://www.truelocal.com.au/melbourne-vic/tlp/charlie-lily-580647289",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Melbourne CBD massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/melbourne-vic/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-23",
+    "id": "scraped-16",
     "business_name": "True Thai Massage",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -591,7 +416,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-24",
+    "id": "scraped-17",
     "business_name": "Level Up Relaxation",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -616,7 +441,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-25",
+    "id": "scraped-18",
     "business_name": "Touch of Light Natural Therapies",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -641,7 +466,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-26",
+    "id": "scraped-19",
     "business_name": "Backfocus Myotherapy",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -666,32 +491,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-27",
-    "business_name": "Forever Young",
-    "city": "Melbourne",
-    "suburb": "Melbourne CBD",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Melbourne CBD.",
-    "price_band": "$$",
-    "address": "Se 1 Level 4 24-28 Collins Street, Melbourne, VIC, 3000",
-    "phone": "(03) 9650 7988",
-    "website": "https://www.truelocal.com.au/melbourne-vic/tlp/forever-young-580537332",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Melbourne CBD massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/melbourne-vic/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-28",
+    "id": "scraped-20",
     "business_name": "Massage @ Home",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -716,7 +516,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-29",
+    "id": "scraped-21",
     "business_name": "The Healing Room",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -741,7 +541,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-30",
+    "id": "scraped-22",
     "business_name": "The One Massage",
     "city": "Melbourne",
     "suburb": "South Yarra",
@@ -766,7 +566,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-31",
+    "id": "scraped-23",
     "business_name": "Compass Therapies",
     "city": "Melbourne",
     "suburb": "South Yarra",
@@ -820,7 +620,7 @@
     "extraction_method": "truelocal + seed-enriched"
   },
   {
-    "id": "scraped-33",
+    "id": "scraped-25",
     "business_name": "Daydream Thai Massage & Spa",
     "city": "Melbourne",
     "suburb": "South Yarra",
@@ -845,7 +645,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-34",
+    "id": "scraped-26",
     "business_name": "Andrew Zsigmond Remedial Massage",
     "city": "Melbourne",
     "suburb": "South Yarra",
@@ -870,7 +670,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-35",
+    "id": "scraped-27",
     "business_name": "Zenicure Massage",
     "city": "Melbourne",
     "suburb": "South Yarra",
@@ -895,7 +695,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-36",
+    "id": "scraped-28",
     "business_name": "Lotus Chinese Massage",
     "city": "Melbourne",
     "suburb": "South Yarra",
@@ -920,7 +720,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-37",
+    "id": "scraped-29",
     "business_name": "True Harmony Remedial Massage",
     "city": "Melbourne",
     "suburb": "South Yarra",
@@ -945,7 +745,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-38",
+    "id": "scraped-30",
     "business_name": "Massage Therapy at South Yarra Chiropractic & Wellness",
     "city": "Melbourne",
     "suburb": "South Yarra",
@@ -970,7 +770,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-39",
+    "id": "scraped-31",
     "business_name": "Sports Optimum",
     "city": "Melbourne",
     "suburb": "South Yarra",
@@ -995,32 +795,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-40",
-    "business_name": "South Yarra Fitness",
-    "city": "Melbourne",
-    "suburb": "South Yarra",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in South Yarra.",
-    "price_band": "$$",
-    "address": "337 Toorak Road, South Yarra, VIC, 3141",
-    "phone": "(03) 9015 7546",
-    "website": "https://www.truelocal.com.au/south-yarra-vic/tlp/south-yarra-fitness-580811620",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for South Yarra massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/south-yarra-vic/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-41",
+    "id": "scraped-32",
     "business_name": "Rainbow Massage",
     "city": "Melbourne",
     "suburb": "South Yarra",
@@ -1045,7 +820,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-42",
+    "id": "scraped-33",
     "business_name": "Siam Thai Massage",
     "city": "Melbourne",
     "suburb": "South Yarra",
@@ -1070,32 +845,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-43",
-    "business_name": "Axford Brad",
-    "city": "Melbourne",
-    "suburb": "South Yarra",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in South Yarra.",
-    "price_band": "$$",
-    "address": "435 Malvern Road, South Yarra, VIC, 3141",
-    "phone": "(03) 9529 8899",
-    "website": "https://www.truelocal.com.au/south-yarra-vic/tlp/axford-brad-580681785",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for South Yarra massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/south-yarra-vic/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-44",
+    "id": "scraped-34",
     "business_name": "Pailin Thai Wellness",
     "city": "Melbourne",
     "suburb": "South Yarra",
@@ -1120,7 +870,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-45",
+    "id": "scraped-35",
     "business_name": "Naturally U Body & Soul",
     "city": "Melbourne",
     "suburb": "Richmond",
@@ -1145,7 +895,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-46",
+    "id": "scraped-36",
     "business_name": "MyoMovements",
     "city": "Melbourne",
     "suburb": "Richmond",
@@ -1170,7 +920,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-47",
+    "id": "scraped-37",
     "business_name": "Yans Massage",
     "city": "Melbourne",
     "suburb": "Richmond",
@@ -1226,7 +976,7 @@
     "extraction_method": "truelocal + seed-enriched"
   },
   {
-    "id": "scraped-49",
+    "id": "scraped-39",
     "business_name": "Go Massage",
     "city": "Melbourne",
     "suburb": "Richmond",
@@ -1251,32 +1001,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-50",
-    "business_name": "Precision Personal Training",
-    "city": "Melbourne",
-    "suburb": "Richmond",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Richmond.",
-    "price_band": "$$",
-    "address": "10 Lyndhurst Street, Richmond, VIC, 3121",
-    "phone": "0411 141 885",
-    "website": "https://www.truelocal.com.au/richmond-vic/tlp/precision-personal-training-580415628",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Richmond massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/richmond-vic/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-51",
+    "id": "scraped-40",
     "business_name": "Richmond Physiotherapy Clinic",
     "city": "Melbourne",
     "suburb": "Richmond",
@@ -1330,7 +1055,7 @@
     "extraction_method": "truelocal + seed-enriched"
   },
   {
-    "id": "scraped-53",
+    "id": "scraped-42",
     "business_name": "Sense Of Thai",
     "city": "Melbourne",
     "suburb": "Richmond",
@@ -1355,7 +1080,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-54",
+    "id": "scraped-43",
     "business_name": "Bodyactive Health",
     "city": "Melbourne",
     "suburb": "Richmond",
@@ -1380,7 +1105,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-55",
+    "id": "scraped-44",
     "business_name": "A Patch Of Thailand",
     "city": "Melbourne",
     "suburb": "Richmond",
@@ -1405,7 +1130,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-56",
+    "id": "scraped-45",
     "business_name": "PhonKlai Massage and Beauty",
     "city": "Melbourne",
     "suburb": "Richmond",
@@ -1430,7 +1155,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-57",
+    "id": "scraped-46",
     "business_name": "Melbourne Ka Huna Massage",
     "city": "Melbourne",
     "suburb": "Richmond",
@@ -1455,7 +1180,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-58",
+    "id": "scraped-47",
     "business_name": "Finely Tuned Myotherapy",
     "city": "Melbourne",
     "suburb": "Richmond",
@@ -1480,7 +1205,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-59",
+    "id": "scraped-48",
     "business_name": "Back Pain Solutions Clinic",
     "city": "Melbourne",
     "suburb": "Richmond",
@@ -1505,7 +1230,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-60",
+    "id": "scraped-49",
     "business_name": "Ministry of Myotherapy",
     "city": "Melbourne",
     "suburb": "Richmond",
@@ -1530,7 +1255,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-61",
+    "id": "scraped-50",
     "business_name": "Total Relaxation Therapy - Massage",
     "city": "Melbourne",
     "suburb": "Richmond",
@@ -1555,32 +1280,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-62",
-    "business_name": "Isabel Smith",
-    "city": "Melbourne",
-    "suburb": "Richmond",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Richmond.",
-    "price_band": "$$",
-    "address": "71 Swan Street, Richmond, VIC, 3121",
-    "phone": "0419 892 556",
-    "website": "https://www.truelocal.com.au/richmond-vic/tlp/isabel-smith-580967487",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Richmond massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/richmond-vic/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-63",
+    "id": "scraped-51",
     "business_name": "Peta Glaister - Evolutio Remedial Massage Therapist",
     "city": "Melbourne",
     "suburb": "Richmond",
@@ -1605,7 +1305,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-64",
+    "id": "scraped-52",
     "business_name": "Aroma Studio",
     "city": "Melbourne",
     "suburb": "Richmond",
@@ -1630,7 +1330,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-65",
+    "id": "scraped-53",
     "business_name": "Magic Hands Massage Service",
     "city": "Melbourne",
     "suburb": "Richmond",
@@ -1655,7 +1355,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-66",
+    "id": "scraped-54",
     "business_name": "No.1 St Kilda Massage",
     "city": "Melbourne",
     "suburb": "St Kilda",
@@ -1680,32 +1380,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-67",
-    "business_name": "Mind Body Soul Mastery",
-    "city": "Melbourne",
-    "suburb": "St Kilda",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in St Kilda.",
-    "price_band": "$$",
-    "address": "7 Market Street, St Kilda, VIC, 3182",
-    "phone": "0448 633 801",
-    "website": "https://www.truelocal.com.au/st-kilda-vic/tlp/mind-body-soul-mastery-580835962",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for St Kilda massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/st-kilda-vic/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-68",
+    "id": "scraped-55",
     "business_name": "Full Moon Thai Massage",
     "city": "Melbourne",
     "suburb": "St Kilda",
@@ -1730,7 +1405,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-69",
+    "id": "scraped-56",
     "business_name": "Design Therapy",
     "city": "Melbourne",
     "suburb": "St Kilda",
@@ -1755,7 +1430,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-70",
+    "id": "scraped-57",
     "business_name": "The One Massage",
     "city": "Melbourne",
     "suburb": "St Kilda",
@@ -1780,7 +1455,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-71",
+    "id": "scraped-58",
     "business_name": "Leap Of Faith Wellness",
     "city": "Melbourne",
     "suburb": "St Kilda",
@@ -1805,7 +1480,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-72",
+    "id": "scraped-59",
     "business_name": "Resilience Massage And Training",
     "city": "Melbourne",
     "suburb": "St Kilda",
@@ -1830,32 +1505,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-73",
-    "business_name": "Galit Cohen",
-    "city": "Melbourne",
-    "suburb": "St Kilda",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in St Kilda.",
-    "price_band": "$$",
-    "address": "26 King Street, St Kilda East, VIC, 3183",
-    "phone": "0439 310 665",
-    "website": "https://www.truelocal.com.au/st-kilda-east-vic/tlp/galit-cohen-580967972",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for St Kilda massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/st-kilda-vic/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-74",
+    "id": "scraped-60",
     "business_name": "Evolve Physio Group",
     "city": "Melbourne",
     "suburb": "St Kilda",
@@ -1880,7 +1530,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-75",
+    "id": "scraped-61",
     "business_name": "Day Spa Club (Massage on Demand)",
     "city": "Sydney",
     "suburb": "Surry Hills",
@@ -1905,7 +1555,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-76",
+    "id": "scraped-62",
     "business_name": "Central Princess Massage",
     "city": "Sydney",
     "suburb": "Surry Hills",
@@ -1930,7 +1580,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-77",
+    "id": "scraped-63",
     "business_name": "Grip Massage",
     "city": "Sydney",
     "suburb": "Surry Hills",
@@ -1955,7 +1605,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-78",
+    "id": "scraped-64",
     "business_name": "Tiya Traditional Thai Massage",
     "city": "Sydney",
     "suburb": "Surry Hills",
@@ -1980,7 +1630,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-79",
+    "id": "scraped-65",
     "business_name": "Massage Plus",
     "city": "Sydney",
     "suburb": "Surry Hills",
@@ -2005,7 +1655,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-80",
+    "id": "scraped-66",
     "business_name": "Central Massage CBD",
     "city": "Sydney",
     "suburb": "Surry Hills",
@@ -2030,7 +1680,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-81",
+    "id": "scraped-67",
     "business_name": "Massage at Central",
     "city": "Sydney",
     "suburb": "Surry Hills",
@@ -2055,7 +1705,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-82",
+    "id": "scraped-68",
     "business_name": "Daniela Osiander Tonika Health",
     "city": "Sydney",
     "suburb": "Surry Hills",
@@ -2080,57 +1730,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-83",
-    "business_name": "ACE CLUB 359",
-    "city": "Sydney",
-    "suburb": "Surry Hills",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Surry Hills.",
-    "price_band": "$$",
-    "address": "359 Riley Street, Surry Hills, NSW, 2010",
-    "phone": "0409 799 359",
-    "website": "https://www.truelocal.com.au/surry-hills-nsw/tlp/ace-club-359-581354794",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Surry Hills massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/surry-hills-nsw/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-84",
-    "business_name": "Erika Murray",
-    "city": "Sydney",
-    "suburb": "Surry Hills",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Surry Hills.",
-    "price_band": "$$",
-    "address": "17 Randle Street, Surry Hills, NSW, 2010",
-    "phone": "(02) 9211 3811",
-    "website": "https://www.truelocal.com.au/surry-hills-nsw/tlp/erika-murray-580578817",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Surry Hills massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/surry-hills-nsw/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-85",
+    "id": "scraped-69",
     "business_name": "Thana Thai Massage",
     "city": "Sydney",
     "suburb": "Surry Hills",
@@ -2155,7 +1755,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-86",
+    "id": "scraped-70",
     "business_name": "Align Massage",
     "city": "Sydney",
     "suburb": "Surry Hills",
@@ -2180,7 +1780,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-87",
+    "id": "scraped-71",
     "business_name": "Toshi Massage",
     "city": "Sydney",
     "suburb": "Surry Hills",
@@ -2205,7 +1805,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-88",
+    "id": "scraped-72",
     "business_name": "Massage Therapies",
     "city": "Sydney",
     "suburb": "Surry Hills",
@@ -2230,7 +1830,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-89",
+    "id": "scraped-73",
     "business_name": "Male Massage Therapist",
     "city": "Sydney",
     "suburb": "Surry Hills",
@@ -2255,7 +1855,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-90",
+    "id": "scraped-74",
     "business_name": "Cameron Bishop Remedial Massage",
     "city": "Sydney",
     "suburb": "Surry Hills",
@@ -2280,7 +1880,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-91",
+    "id": "scraped-75",
     "business_name": "Napat Thai Massage",
     "city": "Sydney",
     "suburb": "Surry Hills",
@@ -2305,7 +1905,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-92",
+    "id": "scraped-76",
     "business_name": "Siam Cabana Fine Thai Massage",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2330,32 +1930,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-93",
-    "business_name": "Tamara Maximova",
-    "city": "Sydney",
-    "suburb": "Bondi Junction",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Bondi Junction.",
-    "price_band": "$$",
-    "address": "Bondi Road, Bondi, NSW, 2026",
-    "phone": "0412 135 655",
-    "website": "https://www.truelocal.com.au/bondi-nsw/tlp/tamara-maximova-580567488",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Bondi Junction massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/bondi-junction-nsw/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-94",
+    "id": "scraped-77",
     "business_name": "Tantawan Massage Spa & Aroma Therapy",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2380,7 +1955,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-95",
+    "id": "scraped-78",
     "business_name": "Palm Traditional Thai Massage",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2405,7 +1980,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-96",
+    "id": "scraped-79",
     "business_name": "Bondi Thai Massage and Spa",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2430,7 +2005,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-97",
+    "id": "scraped-80",
     "business_name": "Lian Ellison Remedial Massage Therapist",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2455,7 +2030,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-98",
+    "id": "scraped-81",
     "business_name": "Pine Tree Remedial Thai Massage",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2480,7 +2055,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-99",
+    "id": "scraped-82",
     "business_name": "Bondi Natural Health Therapy",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2505,32 +2080,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-100",
-    "business_name": "Flamingo Club Bondi",
-    "city": "Sydney",
-    "suburb": "Bondi Junction",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Bondi Junction.",
-    "price_band": "$$",
-    "address": "Unit 1 104 Ebley Street, Bondi Junction, NSW, 2022",
-    "phone": "(02) 8033 9933",
-    "website": "https://www.truelocal.com.au/bondi-junction-nsw/tlp/flamingo-club-bondi-581304199",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Bondi Junction massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/bondi-junction-nsw/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-101",
+    "id": "scraped-83",
     "business_name": "The Healing Touch Wellbeing Centre",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2555,7 +2105,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-102",
+    "id": "scraped-84",
     "business_name": "Bondi Massage",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2580,7 +2130,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-103",
+    "id": "scraped-85",
     "business_name": "Absolute Healing",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2605,57 +2155,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-104",
-    "business_name": "Spring Retreat",
-    "city": "Sydney",
-    "suburb": "Bondi Junction",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Bondi Junction.",
-    "price_band": "$$",
-    "address": "Se 103 Level 1 183-193 Oxford Street, Bondi Junction, NSW, 2022",
-    "phone": "(02) 8542 4414",
-    "website": "https://www.truelocal.com.au/bondi-junction-nsw/tlp/spring-retreat-581048743",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Bondi Junction massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/bondi-junction-nsw/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-105",
-    "business_name": "Ross Doherty",
-    "city": "Sydney",
-    "suburb": "Bondi Junction",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Bondi Junction.",
-    "price_band": "$$",
-    "address": "42 Grosvenor Street, Bondi Junction, NSW, 2022",
-    "phone": "0416 308 583",
-    "website": "https://www.truelocal.com.au/bondi-junction-nsw/tlp/ross-doherty-580715764",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Bondi Junction massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/bondi-junction-nsw/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-106",
+    "id": "scraped-86",
     "business_name": "Bondi Junction Massage & Float Centre",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2680,7 +2180,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-107",
+    "id": "scraped-87",
     "business_name": "Ally's Health & Beauty Centre",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2705,7 +2205,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-108",
+    "id": "scraped-88",
     "business_name": "Her Massage",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2730,7 +2230,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-109",
+    "id": "scraped-89",
     "business_name": "lotus healing center",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2755,7 +2255,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-110",
+    "id": "scraped-90",
     "business_name": "Bondi Junction Healing Centre",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2780,7 +2280,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-111",
+    "id": "scraped-91",
     "business_name": "Abe Pollak's Massage",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2805,7 +2305,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-112",
+    "id": "scraped-92",
     "business_name": "Massage Therapy",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2830,7 +2330,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-113",
+    "id": "scraped-93",
     "business_name": "Absolute Perfection Beauty",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2855,7 +2355,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-114",
+    "id": "scraped-94",
     "business_name": "Project Wellness",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2880,7 +2380,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-115",
+    "id": "scraped-95",
     "business_name": "Bondi Blossom Massage",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2905,32 +2405,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-116",
-    "business_name": "Personal Workout",
-    "city": "Sydney",
-    "suburb": "Bondi Junction",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Bondi Junction.",
-    "price_band": "$$",
-    "address": "Unit 112 29 Newland Street, Bondi Junction, NSW, 2022",
-    "phone": "0414 506 699",
-    "website": "https://www.truelocal.com.au/bondi-junction-nsw/tlp/personal-workout-580609744",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Bondi Junction massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/bondi-junction-nsw/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-117",
+    "id": "scraped-96",
     "business_name": "The Ayurvedic Wellness Centre",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2955,7 +2430,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-118",
+    "id": "scraped-97",
     "business_name": "Spring Street Health Centre",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -2980,7 +2455,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-119",
+    "id": "scraped-98",
     "business_name": "Massage & Osteopathy",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -3005,32 +2480,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-120",
-    "business_name": "Cazes Ben",
-    "city": "Sydney",
-    "suburb": "Bondi Junction",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Bondi Junction.",
-    "price_band": "$$",
-    "address": "Oxford Street, Bondi Junction, NSW, 2022",
-    "phone": "(02) 9386 4335",
-    "website": "https://www.truelocal.com.au/bondi-junction-nsw/tlp/cazes-ben-580475325",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Bondi Junction massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/bondi-junction-nsw/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-121",
+    "id": "scraped-99",
     "business_name": "Brandon Raynor's Massage & Natural Therapies School",
     "city": "Sydney",
     "suburb": "Bondi Junction",
@@ -3055,7 +2505,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-122",
+    "id": "scraped-100",
     "business_name": "Serenity Massage Studio",
     "city": "Sydney",
     "suburb": "Parramatta",
@@ -3080,32 +2530,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-123",
-    "business_name": "Zest For Well Being",
-    "city": "Sydney",
-    "suburb": "Parramatta",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Parramatta.",
-    "price_band": "$$",
-    "address": "180 George Street, Parramatta, NSW, 2150",
-    "phone": "(02) 9635 7434",
-    "website": "https://www.truelocal.com.au/parramatta-nsw/tlp/zest-for-well-being-580764179",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Parramatta massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/parramatta-nsw/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-124",
+    "id": "scraped-101",
     "business_name": "Hybrid Therapy",
     "city": "Sydney",
     "suburb": "Parramatta",
@@ -3130,57 +2555,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-125",
-    "business_name": "Wijohn Medina",
-    "city": "Sydney",
-    "suburb": "Parramatta",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Parramatta.",
-    "price_band": "$$",
-    "address": "Shop 13B Westfield Shopping Ctr, Parramatta, NSW, 2150",
-    "phone": "(02) 9687 6003",
-    "website": "https://www.truelocal.com.au/parramatta-nsw/tlp/wijohn-medina-580648262",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Parramatta massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/parramatta-nsw/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-126",
-    "business_name": "City Relaxology Pty Ltd",
-    "city": "Sydney",
-    "suburb": "Parramatta",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Parramatta.",
-    "price_band": "$$",
-    "address": "Shop 6 1 Horwood Place, Parramatta, NSW, 2150",
-    "phone": "0414 529 483",
-    "website": "https://www.truelocal.com.au/parramatta-nsw/tlp/city-relaxology-pty-ltd-580842525",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on TrueLocal for Parramatta massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "TrueLocal",
-    "source_url": "https://www.truelocal.com.au/parramatta-nsw/massage-therapists",
-    "extraction_method": "truelocal"
-  },
-  {
-    "id": "scraped-127",
+    "id": "scraped-102",
     "business_name": "Traditional Thai Massage Centre",
     "city": "Sydney",
     "suburb": "Parramatta",
@@ -3205,7 +2580,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-128",
+    "id": "scraped-103",
     "business_name": "Relaxation For Women",
     "city": "Sydney",
     "suburb": "Parramatta",
@@ -3293,7 +2668,32 @@
     "extraction_method": "truelocal + seed-enriched"
   },
   {
-    "id": "scraped-131",
+    "id": "scraped-106",
+    "business_name": "Back To Basics Chiropractic",
+    "city": "Sydney",
+    "suburb": "Parramatta",
+    "category": "Relaxation Massage",
+    "short_description": "Massage and wellness services in Parramatta.",
+    "price_band": "$$",
+    "address": "273 Church Street, Parramatta, NSW, 2150",
+    "phone": "(02) 9687 6003",
+    "website": "https://www.truelocal.com.au/parramatta-nsw/tlp/back-to-basics-chiropractic-580499980",
+    "booking_url": null,
+    "featured": false,
+    "premium": false,
+    "badges": [],
+    "services": [],
+    "opening_hours": "Hours unavailable — please call or visit website.",
+    "review_summary": "Listed on TrueLocal for Parramatta massage therapists.",
+    "image": "/images/placeholder-wellness.png",
+    "affiliate_partner_optional": null,
+    "lead_tracking_optional": null,
+    "source_name": "TrueLocal",
+    "source_url": "https://www.truelocal.com.au/parramatta-nsw/massage-therapists",
+    "extraction_method": "truelocal"
+  },
+  {
+    "id": "scraped-107",
     "business_name": "Dr. Ding Foot Massage",
     "city": "Sydney",
     "suburb": "Parramatta",
@@ -3318,7 +2718,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-132",
+    "id": "scraped-108",
     "business_name": "Baan Thai Massage",
     "city": "Sydney",
     "suburb": "Parramatta",
@@ -3343,7 +2743,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-133",
+    "id": "scraped-109",
     "business_name": "Herb Steam & Massage",
     "city": "Sydney",
     "suburb": "Parramatta",
@@ -3368,7 +2768,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-134",
+    "id": "scraped-110",
     "business_name": "Parramatta 105 Massage Clinic",
     "city": "Sydney",
     "suburb": "Parramatta",
@@ -3393,7 +2793,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-135",
+    "id": "scraped-111",
     "business_name": "Healing Herb Massage",
     "city": "Sydney",
     "suburb": "Parramatta",
@@ -3418,7 +2818,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-136",
+    "id": "scraped-112",
     "business_name": "Ruby Massage Parramatta",
     "city": "Sydney",
     "suburb": "Parramatta",
@@ -3443,7 +2843,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-137",
+    "id": "scraped-113",
     "business_name": "22 Parramatta Massage",
     "city": "Sydney",
     "suburb": "Parramatta",
@@ -3468,7 +2868,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-138",
+    "id": "scraped-114",
     "business_name": "Thai Village Massage and Spa",
     "city": "Sydney",
     "suburb": "Parramatta",
@@ -3493,7 +2893,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-139",
+    "id": "scraped-115",
     "business_name": "Dynamic Therapy",
     "city": "Sydney",
     "suburb": "Parramatta",
@@ -3518,7 +2918,7 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "scraped-140",
+    "id": "scraped-116",
     "business_name": "Therapure massage",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -3543,7 +2943,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-141",
+    "id": "scraped-117",
     "business_name": "Chinese Massage",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -3568,7 +2968,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-142",
+    "id": "scraped-118",
     "business_name": "Kaizen Massage",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -3593,57 +2993,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-143",
-    "business_name": "Shen Chinese Medicine",
-    "city": "Melbourne",
-    "suburb": "Melbourne CBD",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Melbourne CBD.",
-    "price_band": "$$",
-    "address": "Bourke StreetMelbourne, VIC 3000Bourke Street",
-    "phone": "0401419899",
-    "website": "http://www.shenchinesemedicine.com.au",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on Yellow Pages AU for Melbourne CBD massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "Yellow Pages AU",
-    "source_url": "https://www.yellowpages.com.au/find/massage/melbourne-vic-3000",
-    "extraction_method": "yellow-pages-au"
-  },
-  {
-    "id": "scraped-144",
-    "business_name": "Le Beau Monde",
-    "city": "Melbourne",
-    "suburb": "Melbourne CBD",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Melbourne CBD.",
-    "price_band": "$$",
-    "address": "Level 1 60 Hardware LaneMelbourne, VIC 3000Level 1 60 Hardware Lane",
-    "phone": "(03)96505153",
-    "website": null,
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on Yellow Pages AU for Melbourne CBD massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "Yellow Pages AU",
-    "source_url": "https://www.yellowpages.com.au/find/massage/melbourne-vic-3000",
-    "extraction_method": "yellow-pages-au"
-  },
-  {
-    "id": "scraped-145",
+    "id": "scraped-119",
     "business_name": "Siam Soul Thai Massage",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -3668,7 +3018,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-146",
+    "id": "scraped-120",
     "business_name": "Mystique Massage",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -3693,7 +3043,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-147",
+    "id": "scraped-121",
     "business_name": "Dynamic Myotherapy",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -3718,7 +3068,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-148",
+    "id": "scraped-122",
     "business_name": "2 Hands Corporate Massage",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -3743,7 +3093,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-149",
+    "id": "scraped-123",
     "business_name": "Magic Hands Mobile Massage",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -3768,7 +3118,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-150",
+    "id": "scraped-124",
     "business_name": "cbd massage melbourne",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -3793,7 +3143,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-151",
+    "id": "scraped-125",
     "business_name": "Clinic Providing Complementary Therapies",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -3818,7 +3168,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-152",
+    "id": "scraped-126",
     "business_name": "Core Therapy",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -3843,7 +3193,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-153",
+    "id": "scraped-127",
     "business_name": "Acacia Thai Massage",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -3868,7 +3218,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-154",
+    "id": "scraped-128",
     "business_name": "Smooth Day Spa",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -3893,7 +3243,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-155",
+    "id": "scraped-129",
     "business_name": "Ripple Melbourne Massage, Day Spa and Beauty",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
@@ -3918,7 +3268,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-156",
+    "id": "scraped-130",
     "business_name": "Musclefix",
     "city": "Melbourne",
     "suburb": "South Yarra",
@@ -3943,7 +3293,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-157",
+    "id": "scraped-131",
     "business_name": "Spot On Remedial",
     "city": "Melbourne",
     "suburb": "South Yarra",
@@ -3968,32 +3318,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-158",
-    "business_name": "Firm N Fold",
-    "city": "Melbourne",
-    "suburb": "South Yarra",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in South Yarra.",
-    "price_band": "$$",
-    "address": "Serving South Yarra, VIC 3141",
-    "phone": "(07)38541657",
-    "website": "http://www.firm-n-fold.com.au",
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on Yellow Pages AU for South Yarra massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "Yellow Pages AU",
-    "source_url": "https://www.yellowpages.com.au/find/massage/south-yarra-vic-3141",
-    "extraction_method": "yellow-pages-au"
-  },
-  {
-    "id": "scraped-159",
+    "id": "scraped-132",
     "business_name": "SOULFIRE; Sacred Bodywork",
     "city": "Melbourne",
     "suburb": "St Kilda",
@@ -4018,32 +3343,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-160",
-    "business_name": "Maurice Jay Morgan",
-    "city": "Melbourne",
-    "suburb": "St Kilda",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in St Kilda.",
-    "price_band": "$$",
-    "address": "Serving St Kilda, VIC 3182",
-    "phone": "0411252826",
-    "website": null,
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on Yellow Pages AU for St Kilda massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "Yellow Pages AU",
-    "source_url": "https://www.yellowpages.com.au/find/massage/st-kilda-vic-3182",
-    "extraction_method": "yellow-pages-au"
-  },
-  {
-    "id": "scraped-161",
+    "id": "scraped-133",
     "business_name": "Platform Health",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4068,32 +3368,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-162",
-    "business_name": "Medirub Australia",
-    "city": "Sydney",
-    "suburb": "Sydney CBD",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Sydney CBD.",
-    "price_band": "$$",
-    "address": "Se 508 229-231 Macquarie StreetSydney, NSW 2000Se 508 229-231 Macquarie Street",
-    "phone": "(02)92323371",
-    "website": null,
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on Yellow Pages AU for Sydney CBD massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "Yellow Pages AU",
-    "source_url": "https://www.yellowpages.com.au/find/massage/sydney-nsw-2000",
-    "extraction_method": "yellow-pages-au"
-  },
-  {
-    "id": "scraped-163",
+    "id": "scraped-134",
     "business_name": "My Massage Clinic",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4118,32 +3393,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-164",
-    "business_name": "Henri P Broder",
-    "city": "Sydney",
-    "suburb": "Sydney CBD",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Sydney CBD.",
-    "price_band": "$$",
-    "address": "424 George StreetSydney, NSW 2000424 George Street",
-    "phone": "0418214168",
-    "website": null,
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on Yellow Pages AU for Sydney CBD massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "Yellow Pages AU",
-    "source_url": "https://www.yellowpages.com.au/find/massage/sydney-nsw-2000",
-    "extraction_method": "yellow-pages-au"
-  },
-  {
-    "id": "scraped-165",
+    "id": "scraped-135",
     "business_name": "Health Heaven",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4168,7 +3418,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-166",
+    "id": "scraped-136",
     "business_name": "Muscle Medics - Remedial Massage Therapist Sydney",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4193,7 +3443,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-167",
+    "id": "scraped-137",
     "business_name": "Workwise Corporate Massage",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4218,7 +3468,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-168",
+    "id": "scraped-138",
     "business_name": "Tranquil Life Massage Therapy",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4243,7 +3493,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-169",
+    "id": "scraped-139",
     "business_name": "Massage Link Sydney Central Plaza",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4268,7 +3518,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-170",
+    "id": "scraped-140",
     "business_name": "Sydney Complementary Health",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4293,7 +3543,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-171",
+    "id": "scraped-141",
     "business_name": "Jackie's Sports Massage Therapy",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4318,7 +3568,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-172",
+    "id": "scraped-142",
     "business_name": "Kui Bao Acupuncture & Massage Therapy Centre",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4343,7 +3593,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-173",
+    "id": "scraped-143",
     "business_name": "Sydney Remedial Massage",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4368,7 +3618,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-174",
+    "id": "scraped-144",
     "business_name": "CBD Natural Health",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4393,32 +3643,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-175",
-    "business_name": "Sarah Thornton",
-    "city": "Sydney",
-    "suburb": "Sydney CBD",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Sydney CBD.",
-    "price_band": "$$",
-    "address": "Level 5 31 Market StreetSydney, NSW 2000Level 5 31 Market Street",
-    "phone": "(02)92991661",
-    "website": null,
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on Yellow Pages AU for Sydney CBD massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "Yellow Pages AU",
-    "source_url": "https://www.yellowpages.com.au/find/massage/sydney-nsw-2000",
-    "extraction_method": "yellow-pages-au"
-  },
-  {
-    "id": "scraped-176",
+    "id": "scraped-145",
     "business_name": "Varda Spa",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4443,7 +3668,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-177",
+    "id": "scraped-146",
     "business_name": "Massage Magic",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4468,7 +3693,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-178",
+    "id": "scraped-147",
     "business_name": "Gunning Health Studio",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4493,7 +3718,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-179",
+    "id": "scraped-148",
     "business_name": "City Clinic Remedial",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4518,57 +3743,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-180",
-    "business_name": "Lymphonetic",
-    "city": "Sydney",
-    "suburb": "Sydney CBD",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Sydney CBD.",
-    "price_band": "$$",
-    "address": "Park StreetSydney, NSW 2000Park Street",
-    "phone": "0410745055",
-    "website": null,
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on Yellow Pages AU for Sydney CBD massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "Yellow Pages AU",
-    "source_url": "https://www.yellowpages.com.au/find/massage/sydney-nsw-2000",
-    "extraction_method": "yellow-pages-au"
-  },
-  {
-    "id": "scraped-181",
-    "business_name": "Penny Eager DHM",
-    "city": "Sydney",
-    "suburb": "Sydney CBD",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Sydney CBD.",
-    "price_band": "$$",
-    "address": "Level 7 50 King StreetSydney, NSW 2000Level 7 50 King Street",
-    "phone": "(02)99066076",
-    "website": null,
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on Yellow Pages AU for Sydney CBD massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "Yellow Pages AU",
-    "source_url": "https://www.yellowpages.com.au/find/massage/sydney-nsw-2000",
-    "extraction_method": "yellow-pages-au"
-  },
-  {
-    "id": "scraped-182",
+    "id": "scraped-149",
     "business_name": "Mobile Healing Hands",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4593,7 +3768,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-183",
+    "id": "scraped-150",
     "business_name": "Ki Massage",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4618,7 +3793,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-184",
+    "id": "scraped-151",
     "business_name": "ZENTARA MASSAGE SYDNEY PTY LTD",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4643,7 +3818,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-185",
+    "id": "scraped-152",
     "business_name": "199 City Massage",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4668,32 +3843,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-186",
-    "business_name": "Unwind Mobile",
-    "city": "Sydney",
-    "suburb": "Sydney CBD",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Sydney CBD.",
-    "price_band": "$$",
-    "address": "209 Clarence StreetSydney, NSW 2000209 Clarence Street",
-    "phone": "0413558082",
-    "website": null,
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on Yellow Pages AU for Sydney CBD massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "Yellow Pages AU",
-    "source_url": "https://www.yellowpages.com.au/find/massage/sydney-nsw-2000",
-    "extraction_method": "yellow-pages-au"
-  },
-  {
-    "id": "scraped-187",
+    "id": "scraped-153",
     "business_name": "Grand Royal Thai Massage Sydney",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4718,7 +3868,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-188",
+    "id": "scraped-154",
     "business_name": "Sydney CBD Massages",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4743,7 +3893,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-189",
+    "id": "scraped-155",
     "business_name": "Four Seasons Massage",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4768,7 +3918,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-190",
+    "id": "scraped-156",
     "business_name": "Wynyard Blossom Massage",
     "city": "Sydney",
     "suburb": "Sydney CBD",
@@ -4793,7 +3943,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-191",
+    "id": "scraped-157",
     "business_name": "Japanese Mobile Massage",
     "city": "Sydney",
     "suburb": "Surry Hills",
@@ -4818,7 +3968,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-192",
+    "id": "scraped-158",
     "business_name": "Kamala Healing",
     "city": "Sydney",
     "suburb": "Surry Hills",
@@ -4843,32 +3993,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-193",
-    "business_name": "Serge Halin",
-    "city": "Sydney",
-    "suburb": "Bondi Junction",
-    "category": "Relaxation Massage",
-    "short_description": "Massage and wellness services in Bondi Junction.",
-    "price_band": "$$",
-    "address": "Serving Bondi Junction, NSW 2022",
-    "phone": "0412232542",
-    "website": null,
-    "booking_url": null,
-    "featured": false,
-    "premium": false,
-    "badges": [],
-    "services": [],
-    "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Listed on Yellow Pages AU for Bondi Junction massage therapists.",
-    "image": "/images/placeholder-wellness.png",
-    "affiliate_partner_optional": null,
-    "lead_tracking_optional": null,
-    "source_name": "Yellow Pages AU",
-    "source_url": "https://www.yellowpages.com.au/find/massage/bondi-junction-nsw-2022",
-    "extraction_method": "yellow-pages-au"
-  },
-  {
-    "id": "scraped-194",
+    "id": "scraped-159",
     "business_name": "Alan Mobile Massage",
     "city": "Sydney",
     "suburb": "Parramatta",
@@ -4893,7 +4018,7 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "scraped-195",
+    "id": "scraped-160",
     "business_name": "MOBILE AND HOME THERAPIES",
     "city": "Sydney",
     "suburb": "Parramatta",

@@ -1,23 +1,24 @@
 /**
- * scrape-listings.ts
+ * scrape-listings.ts v4 — Scraped-primary pipeline
  *
- * Quality-first end-to-end pipeline:
- *  fetch → parse → geographic+relevance filter → rating enrichment
- *  → merge with seed → deduplicate → write
+ * Pipeline (executed in order):
+ *  1. Google Maps  — attempt HTTP fetch; documents JS-rendered SPA limitation
+ *  2. Yelp AU      — fetch + parse star ratings + review counts per suburb
+ *  3. TrueLocal    — fetch + JSON-LD parse + geographic filter → primary records
+ *  4. Yellow Pages — fetch + parse + geographic filter → additional primary records
+ *  5. Relevance filter applied: removes personal names and non-massage outliers
+ *  6a. Scraped TrueLocal/YP records are primary source; enriched with seed data
+ *      (services, hours, description, images, featured flags) where name+suburb matches
+ *  6b. Seed records not matched by scraping → included as "seed-fallback"
+ *  6c. Featured cap: enforces exactly 5 featured listings
+ *  7.  Write listings.json, categories.json, suburbs.json, scrape-log.json
  *
- * Sources attempted:
- *  1. TrueLocal (HTTP fetch + cheerio JSON-LD, geographic+relevance filtered)
- *  2. Yellow Pages AU (HTTP fetch + cheerio JSON-LD, geographic+relevance filtered)
- *  3. Yelp AU (HTTP fetch + cheerio, extracts business names + star ratings + review counts)
- *  4. Google Maps (HTTP fetch attempted — returns JS-rendered page, documented)
- *  5. Individual business websites (website-verified records in seed database)
- *  6. BirdEye (Parramatta Blossom public profile: 50 reviews, 3.6 stars)
- *
- * Output (all files generated from this script run):
- *  - public/data/listings.json  (24 curated records)
- *  - public/data/categories.json
- *  - public/data/suburbs.json
- *  - public/data/scrape-log.json (per-URL http_status, extraction counts, timestamps)
+ * Sources:
+ *  - TrueLocal (primary: JSON-LD, geographic + relevance filtered)
+ *  - Yellow Pages AU (primary: CSS selectors + JSON-LD, geographic + relevance filtered)
+ *  - Yelp AU (enrichment: star ratings + review counts where name match found)
+ *  - Google Maps (attempted — JS-rendered, not usable, documented)
+ *  - Seed database (enrichment for scraped matches; fallback for unmatched records)
  */
 
 import { writeFileSync, mkdirSync } from "fs";
@@ -167,6 +168,33 @@ const GOOGLE_MAPS_URLS: Record<string, string> = {
 function isGeographicallyValid(address: string, cfg: SuburbConfig): boolean {
   const addr = address.toLowerCase();
   return cfg.addressTerms.some((t) => addr.includes(t)) && cfg.stateTerms.some((t) => addr.includes(t));
+}
+
+// ---------------------------------------------------------------------------
+// Relevance filter — remove non-massage / non-beauty outliers
+// ---------------------------------------------------------------------------
+
+const RELEVANCE_KEYWORDS = [
+  "massage", "spa", "thai", "remedial", "physio", "wellness", "beauty",
+  "relaxation", "therapy", "therapist", "health", "clinic", "centre",
+  "studio", "reflexology", "myotherapy", "chiro", "osteo", "float",
+  "kneaded", "muscle", "healing", "natural", "touch", "therapies",
+  "tension", "acupressure", "acupuncture", "aromatherapy", "lymphatic",
+  "deep tissue", "sports", "pregnancy", "prenatal", "couples", "foot",
+];
+
+// Personal names pattern — "Surname Firstname" or "Firstname Surname" with no business keywords
+// Detect entries that are just personal names (no business keyword)
+function isRelevant(businessName: string): boolean {
+  const lower = businessName.toLowerCase();
+  if (RELEVANCE_KEYWORDS.some((k) => lower.includes(k))) return true;
+  // Exclude entries that are clearly non-massage (gym, fitness, yoga, pilates, clubs, etc.)
+  const EXCLUDE_TERMS = ["fitness", "yoga", "pilates", "gym", "personal training", " club ", "dhm", "ace club"];
+  if (EXCLUDE_TERMS.some((t) => lower.includes(t) && !lower.includes("massage") && !lower.includes("spa"))) return false;
+  // If purely a personal name pattern (e.g. "Henri P Broder", "Penny Eager DHM"), exclude
+  const words = businessName.trim().split(/\s+/);
+  if (words.length <= 4 && words.every((w) => /^[A-Z][a-z]+(-[A-Z][a-z]+)?$|^[A-Z]$|^DHM$|^PhD$|^RMT$/.test(w))) return false;
+  return true;
 }
 
 // ---------------------------------------------------------------------------
@@ -1209,6 +1237,9 @@ async function main() {
   const allScrapedRecords: TLYPRecord[] = [...allTLRecords, ...allYPRecords];
 
   for (const scraped of allScrapedRecords) {
+    // Skip records that are not relevant to massage/beauty/wellness
+    if (!isRelevant(scraped.business_name)) continue;
+
     const key = dedupeKey(scraped.phone, scraped.business_name, scraped.address);
     if (finalKeys.has(key)) continue;
     finalKeys.add(key);

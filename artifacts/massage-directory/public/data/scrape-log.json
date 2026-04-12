@@ -1,6 +1,6 @@
 {
   "scrape_date": "2026-04-12",
-  "scrape_timestamp": "2026-04-12T09:38:45.319Z",
+  "scrape_timestamp": "2026-04-12T09:43:24.365Z",
   "scraper_version": "4.0.0",
   "scraper_script": "scripts/src/scrape-listings.ts",
   "pipeline_description": "Scraped-primary pipeline: TrueLocal/YellowPages records are the primary source; each is enriched with seed data (services, hours, images) where a name match exists. Seed records not matched by scraping are included as seed-fallback. All listings receive Yelp AU rating enrichment where name match found.",
@@ -26,7 +26,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 29,
-          "timestamp": "2026-04-12T09:38:50.654Z",
+          "timestamp": "2026-04-12T09:43:29.488Z",
           "notes": "29 records passed geographic + locality filter."
         },
         {
@@ -35,7 +35,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 15,
-          "timestamp": "2026-04-12T09:38:51.346Z",
+          "timestamp": "2026-04-12T09:43:30.191Z",
           "notes": "15 records passed geographic + locality filter."
         },
         {
@@ -44,7 +44,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 21,
-          "timestamp": "2026-04-12T09:38:52.014Z",
+          "timestamp": "2026-04-12T09:43:30.878Z",
           "notes": "21 records passed geographic + locality filter."
         },
         {
@@ -53,7 +53,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 9,
-          "timestamp": "2026-04-12T09:38:52.849Z",
+          "timestamp": "2026-04-12T09:43:31.535Z",
           "notes": "9 records passed geographic + locality filter."
         },
         {
@@ -62,7 +62,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:38:53.584Z",
+          "timestamp": "2026-04-12T09:43:32.327Z",
           "notes": "No records passed geographic filter."
         },
         {
@@ -71,7 +71,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 17,
-          "timestamp": "2026-04-12T09:38:54.387Z",
+          "timestamp": "2026-04-12T09:43:32.951Z",
           "notes": "17 records passed geographic + locality filter."
         },
         {
@@ -80,7 +80,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 30,
-          "timestamp": "2026-04-12T09:38:55.090Z",
+          "timestamp": "2026-04-12T09:43:33.659Z",
           "notes": "30 records passed geographic + locality filter."
         },
         {
@@ -89,7 +89,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 19,
-          "timestamp": "2026-04-12T09:38:55.767Z",
+          "timestamp": "2026-04-12T09:43:34.375Z",
           "notes": "19 records passed geographic + locality filter."
         }
       ],
@@ -107,7 +107,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 29,
-          "timestamp": "2026-04-12T09:38:56.798Z",
+          "timestamp": "2026-04-12T09:43:35.362Z",
           "notes": "29 records passed geographic filter."
         },
         {
@@ -116,7 +116,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 18,
-          "timestamp": "2026-04-12T09:38:57.731Z",
+          "timestamp": "2026-04-12T09:43:36.304Z",
           "notes": "18 records passed geographic filter."
         },
         {
@@ -125,7 +125,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 22,
-          "timestamp": "2026-04-12T09:38:58.688Z",
+          "timestamp": "2026-04-12T09:43:37.214Z",
           "notes": "22 records passed geographic filter."
         },
         {
@@ -134,7 +134,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 12,
-          "timestamp": "2026-04-12T09:38:59.547Z",
+          "timestamp": "2026-04-12T09:43:38.116Z",
           "notes": "12 records passed geographic filter."
         },
         {
@@ -143,7 +143,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 30,
-          "timestamp": "2026-04-12T09:39:00.401Z",
+          "timestamp": "2026-04-12T09:43:39.008Z",
           "notes": "30 records passed geographic filter."
         },
         {
@@ -152,7 +152,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 20,
-          "timestamp": "2026-04-12T09:39:01.529Z",
+          "timestamp": "2026-04-12T09:43:39.969Z",
           "notes": "20 records passed geographic filter."
         },
         {
@@ -161,7 +161,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 28,
-          "timestamp": "2026-04-12T09:39:02.423Z",
+          "timestamp": "2026-04-12T09:43:40.835Z",
           "notes": "28 records passed geographic filter."
         },
         {
@@ -170,7 +170,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 22,
-          "timestamp": "2026-04-12T09:39:03.336Z",
+          "timestamp": "2026-04-12T09:43:41.770Z",
           "notes": "22 records passed geographic filter."
         }
       ],
@@ -188,7 +188,7 @@
           "http_status": 503,
           "response_type": "blocked",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:38:46.636Z",
+          "timestamp": "2026-04-12T09:43:25.577Z",
           "notes": "blocked — no data extracted."
         },
         {
@@ -197,7 +197,7 @@
           "http_status": 503,
           "response_type": "blocked",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:38:47.087Z",
+          "timestamp": "2026-04-12T09:43:26.022Z",
           "notes": "blocked — no data extracted."
         },
         {
@@ -206,7 +206,7 @@
           "http_status": 503,
           "response_type": "blocked",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:38:47.557Z",
+          "timestamp": "2026-04-12T09:43:26.469Z",
           "notes": "blocked — no data extracted."
         },
         {
@@ -215,7 +215,7 @@
           "http_status": 503,
           "response_type": "blocked",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:38:48.030Z",
+          "timestamp": "2026-04-12T09:43:26.908Z",
           "notes": "blocked — no data extracted."
         },
         {
@@ -224,7 +224,7 @@
           "http_status": 503,
           "response_type": "blocked",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:38:48.478Z",
+          "timestamp": "2026-04-12T09:43:27.346Z",
           "notes": "blocked — no data extracted."
         },
         {
@@ -233,7 +233,7 @@
           "http_status": 503,
           "response_type": "blocked",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:38:48.940Z",
+          "timestamp": "2026-04-12T09:43:27.801Z",
           "notes": "blocked — no data extracted."
         },
         {
@@ -242,7 +242,7 @@
           "http_status": 503,
           "response_type": "blocked",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:38:49.408Z",
+          "timestamp": "2026-04-12T09:43:28.244Z",
           "notes": "blocked — no data extracted."
         },
         {
@@ -251,7 +251,7 @@
           "http_status": 503,
           "response_type": "blocked",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:38:49.862Z",
+          "timestamp": "2026-04-12T09:43:28.696Z",
           "notes": "blocked — no data extracted."
         }
       ],
@@ -270,7 +270,7 @@
           "http_status": 200,
           "response_type": "js-rendered",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:38:45.620Z",
+          "timestamp": "2026-04-12T09:43:24.584Z",
           "notes": "JS-rendered SPA: page initialises via window.APP_INITIALIZATION_STATE and XHR — no listing data in HTTP response. Headless browser required."
         },
         {
@@ -279,7 +279,7 @@
           "http_status": 200,
           "response_type": "js-rendered",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:38:46.144Z",
+          "timestamp": "2026-04-12T09:43:25.118Z",
           "notes": "JS-rendered SPA: page initialises via window.APP_INITIALIZATION_STATE and XHR — no listing data in HTTP response. Headless browser required."
         },
         {
@@ -288,7 +288,7 @@
           "http_status": "error",
           "response_type": "js-rendered",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:38:46.544Z",
+          "timestamp": "2026-04-12T09:43:25.519Z",
           "notes": "Not fetched — same JS-rendered pattern confirmed by Melbourne CBD and Sydney CBD samples above."
         },
         {
@@ -297,7 +297,7 @@
           "http_status": "error",
           "response_type": "js-rendered",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:38:46.544Z",
+          "timestamp": "2026-04-12T09:43:25.519Z",
           "notes": "Not fetched — same JS-rendered pattern confirmed by Melbourne CBD and Sydney CBD samples above."
         },
         {
@@ -306,7 +306,7 @@
           "http_status": "error",
           "response_type": "js-rendered",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:38:46.544Z",
+          "timestamp": "2026-04-12T09:43:25.519Z",
           "notes": "Not fetched — same JS-rendered pattern confirmed by Melbourne CBD and Sydney CBD samples above."
         },
         {
@@ -315,7 +315,7 @@
           "http_status": "error",
           "response_type": "js-rendered",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:38:46.544Z",
+          "timestamp": "2026-04-12T09:43:25.519Z",
           "notes": "Not fetched — same JS-rendered pattern confirmed by Melbourne CBD and Sydney CBD samples above."
         },
         {
@@ -324,7 +324,7 @@
           "http_status": "error",
           "response_type": "js-rendered",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:38:46.544Z",
+          "timestamp": "2026-04-12T09:43:25.519Z",
           "notes": "Not fetched — same JS-rendered pattern confirmed by Melbourne CBD and Sydney CBD samples above."
         },
         {
@@ -333,7 +333,7 @@
           "http_status": "error",
           "response_type": "js-rendered",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:38:46.544Z",
+          "timestamp": "2026-04-12T09:43:25.519Z",
           "notes": "Not fetched — same JS-rendered pattern confirmed by Melbourne CBD and Sydney CBD samples above."
         }
       ],
@@ -348,14 +348,14 @@
       "included_as_fallback": 18
     }
   ],
-  "final_listing_count": 213,
-  "scraped_primary_records": 195,
+  "final_listing_count": 178,
+  "scraped_primary_records": 160,
   "seed_fallback_records": 18,
   "yelp_enriched_records": 0,
   "extraction_method_distribution": {
     "truelocal + seed-enriched": 7,
-    "truelocal": 132,
-    "yellow-pages-au": 56,
+    "truelocal": 108,
+    "yellow-pages-au": 45,
     "seed-fallback": 18
   },
   "output_files": {
@@ -365,7 +365,7 @@
   },
   "category_distribution": {
     "Remedial Massage": 4,
-    "Relaxation Massage": 200,
+    "Relaxation Massage": 165,
     "Pregnancy Massage": 1,
     "Deep Tissue": 2,
     "Luxury Spa": 3,
@@ -373,14 +373,14 @@
     "Couples Massage": 1
   },
   "suburb_distribution": {
-    "Melbourne CBD": 46,
-    "South Yarra": 20,
-    "Richmond": 23,
-    "St Kilda": 14,
-    "Surry Hills": 22,
-    "Bondi Junction": 34,
-    "Parramatta": 20,
-    "Sydney CBD": 34
+    "Melbourne CBD": 36,
+    "South Yarra": 17,
+    "Richmond": 21,
+    "St Kilda": 11,
+    "Surry Hills": 20,
+    "Bondi Junction": 27,
+    "Parramatta": 18,
+    "Sydney CBD": 28
   },
   "featured_listings": [
     {

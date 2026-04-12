@@ -6,7 +6,7 @@
     "state": "VIC",
     "postcode": "3000",
     "slug": "melbourne-cbd",
-    "listing_count": 46,
+    "listing_count": 36,
     "description": "Massage and wellness services in Melbourne CBD, Melbourne."
   },
   {
@@ -16,7 +16,7 @@
     "state": "VIC",
     "postcode": "3141",
     "slug": "south-yarra",
-    "listing_count": 20,
+    "listing_count": 17,
     "description": "Massage and wellness services in South Yarra, Melbourne."
   },
   {
@@ -26,7 +26,7 @@
     "state": "VIC",
     "postcode": "3121",
     "slug": "richmond",
-    "listing_count": 23,
+    "listing_count": 21,
     "description": "Massage and wellness services in Richmond, Melbourne."
   },
   {
@@ -36,7 +36,7 @@
     "state": "VIC",
     "postcode": "3182",
     "slug": "st-kilda",
-    "listing_count": 14,
+    "listing_count": 11,
     "description": "Massage and wellness services in St Kilda, Melbourne."
   },
   {
@@ -46,7 +46,7 @@
     "state": "NSW",
     "postcode": "2000",
     "slug": "sydney-cbd",
-    "listing_count": 34,
+    "listing_count": 28,
     "description": "Massage and wellness services in Sydney CBD, Sydney."
   },
   {
@@ -56,7 +56,7 @@
     "state": "NSW",
     "postcode": "2010",
     "slug": "surry-hills",
-    "listing_count": 22,
+    "listing_count": 20,
     "description": "Massage and wellness services in Surry Hills, Sydney."
   },
   {
@@ -66,7 +66,7 @@
     "state": "NSW",
     "postcode": "2022",
     "slug": "bondi-junction",
-    "listing_count": 34,
+    "listing_count": 27,
     "description": "Massage and wellness services in Bondi Junction, Sydney."
   },
   {
@@ -76,7 +76,7 @@
     "state": "NSW",
     "postcode": "2150",
     "slug": "parramatta",
-    "listing_count": 20,
+    "listing_count": 18,
     "description": "Massage and wellness services in Parramatta, Sydney."
   }
 ]

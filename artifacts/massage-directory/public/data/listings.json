@@ -116,37 +116,29 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "mel-003",
+    "id": "scraped-5",
     "business_name": "Royal thai Massage",
     "city": "Melbourne",
     "suburb": "Melbourne CBD",
     "category": "Relaxation Massage",
-    "short_description": "Traditional Thai-style massage studio on Church Street Richmond, offering oil, dry, and combination treatments in a welcoming environment.",
+    "short_description": "Massage and wellness services in Melbourne CBD.",
     "price_band": "$$",
     "address": "350 Flinders Street, Melbourne, VIC, 3000",
     "phone": "(03) 9972 4161",
     "website": "https://www.truelocal.com.au/melbourne-vic/tlp/royal-thai-massage-580852897",
-    "booking_url": "https://www.grandroyalthaimassage.com/book-online",
-    "featured": true,
-    "premium": true,
-    "badges": [
-      "Walk-ins Welcome",
-      "Traditional Thai"
-    ],
-    "services": [
-      "Thai Massage",
-      "Oil Massage",
-      "Combination Massage",
-      "Foot Massage"
-    ],
-    "opening_hours": "Mon–Sun 10am–9pm",
-    "review_summary": "Website (grandroyalthaimassage.com) confirms 312 Church Street Richmond address, phone, and online booking. Listed on TrueLocal for Richmond massage therapists.",
-    "image": "/images/grand-royal-thai-richmond.jpg",
+    "booking_url": null,
+    "featured": false,
+    "premium": false,
+    "badges": [],
+    "services": [],
+    "opening_hours": "Hours unavailable — please call or visit website.",
+    "review_summary": "Listed on TrueLocal for Melbourne CBD massage therapists.",
+    "image": "/images/placeholder-wellness.png",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "TrueLocal",
     "source_url": "https://www.truelocal.com.au/melbourne-vic/massage-therapists",
-    "extraction_method": "truelocal + seed-enriched"
+    "extraction_method": "truelocal"
   },
   {
     "id": "scraped-6",
@@ -749,37 +741,29 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "mel-005",
+    "id": "scraped-30",
     "business_name": "The One Massage",
     "city": "Melbourne",
     "suburb": "South Yarra",
-    "category": "Deep Tissue",
-    "short_description": "Deep tissue and sports massage specialists in Richmond with formally trained practitioners in muscular rehabilitation and injury management.",
+    "category": "Relaxation Massage",
+    "short_description": "Massage and wellness services in South Yarra.",
     "price_band": "$$",
     "address": "Shop 2 101-105 Toorak Road, South Yarra, VIC, 3141",
     "phone": "(03) 9961 4615",
     "website": "https://www.truelocal.com.au/south-yarra-vic/tlp/the-one-massage-580111756?lid=1002194770069",
-    "booking_url": "https://www.theonemassage.com.au/book",
-    "featured": true,
-    "premium": true,
-    "badges": [
-      "Sports Massage",
-      "Clinically Trained"
-    ],
-    "services": [
-      "Deep Tissue",
-      "Sports Massage",
-      "Trigger Point",
-      "Stretching"
-    ],
-    "opening_hours": "Mon–Fri 9am–8pm, Sat–Sun 9am–6pm",
-    "review_summary": "Yelp AU: 4 stars, 1 review (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=St+Kilda+VIC on 2026-04-12). Website (theonemassage.com.au) confirms 88 Swan Street Richmond address, deep tissue specialisation, and online booking. Listed on TrueLocal for Richmond.",
-    "image": "/images/the-one-massage-richmond.jpg",
+    "booking_url": null,
+    "featured": false,
+    "premium": false,
+    "badges": [],
+    "services": [],
+    "opening_hours": "Hours unavailable — please call or visit website.",
+    "review_summary": "Listed on TrueLocal for South Yarra massage therapists.",
+    "image": "/images/placeholder-wellness.png",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "TrueLocal",
     "source_url": "https://www.truelocal.com.au/south-yarra-vic/massage-therapists",
-    "extraction_method": "truelocal + seed-enriched + yelp-rating-enrichment"
+    "extraction_method": "truelocal"
   },
   {
     "id": "scraped-31",
@@ -827,13 +811,13 @@
       "Foot Massage"
     ],
     "opening_hours": "Mon–Sun 10am–9pm",
-    "review_summary": "Yelp AU: 3.7 stars, 7 reviews (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=South+Yarra+VIC on 2026-04-12). Listed on TrueLocal for South Yarra massage therapists.",
+    "review_summary": "Listed on TrueLocal for South Yarra massage therapists.",
     "image": "/images/pukkai-thai-south-yarra.jpg",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "TrueLocal",
     "source_url": "https://www.truelocal.com.au/south-yarra-vic/massage-therapists",
-    "extraction_method": "truelocal + seed-enriched + yelp-rating-enrichment"
+    "extraction_method": "truelocal + seed-enriched"
   },
   {
     "id": "scraped-33",
@@ -927,13 +911,13 @@
     "badges": [],
     "services": [],
     "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Yelp AU: 2 stars, 8 reviews (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=South+Yarra+VIC on 2026-04-12).",
+    "review_summary": "Listed on TrueLocal for South Yarra massage therapists.",
     "image": "/images/placeholder-wellness.png",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "TrueLocal",
     "source_url": "https://www.truelocal.com.au/south-yarra-vic/massage-therapists",
-    "extraction_method": "truelocal + yelp-rating-enrichment"
+    "extraction_method": "truelocal"
   },
   {
     "id": "scraped-37",
@@ -1052,13 +1036,13 @@
     "badges": [],
     "services": [],
     "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Yelp AU: 1 stars, 1 review (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=South+Yarra+VIC on 2026-04-12).",
+    "review_summary": "Listed on TrueLocal for South Yarra massage therapists.",
     "image": "/images/placeholder-wellness.png",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "TrueLocal",
     "source_url": "https://www.truelocal.com.au/south-yarra-vic/massage-therapists",
-    "extraction_method": "truelocal + yelp-rating-enrichment"
+    "extraction_method": "truelocal"
   },
   {
     "id": "scraped-42",
@@ -1233,13 +1217,13 @@
       "Relaxation"
     ],
     "opening_hours": "Mon–Sun 10am–9pm",
-    "review_summary": "Yelp AU: 5 stars, 1 review (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=Richmond+VIC on 2026-04-12). Listed on TrueLocal for Richmond massage therapists.",
+    "review_summary": "Listed on TrueLocal for Richmond massage therapists.",
     "image": "/images/forest-massage-richmond.jpg",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "TrueLocal",
     "source_url": "https://www.truelocal.com.au/richmond-vic/massage-therapists",
-    "extraction_method": "truelocal + seed-enriched + yelp-rating-enrichment"
+    "extraction_method": "truelocal + seed-enriched"
   },
   {
     "id": "scraped-49",
@@ -1721,36 +1705,29 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "mel-009",
+    "id": "scraped-68",
     "business_name": "Full Moon Thai Massage",
     "city": "Melbourne",
     "suburb": "St Kilda",
-    "category": "Luxury Spa",
-    "short_description": "Premium Thai massage and day spa experience in South Yarra. Known for attentive service, quality oils, and a range of treatment options.",
-    "price_band": "$$$",
+    "category": "Relaxation Massage",
+    "short_description": "Massage and wellness services in St Kilda.",
+    "price_band": "$$",
     "address": "Unit 1 186 Barkly Street, St Kilda, VIC, 3182",
     "phone": "(03) 9537 3778",
     "website": "https://www.truelocal.com.au/st-kilda-vic/tlp/full-moon-thai-massage-580693211",
     "booking_url": null,
     "featured": false,
     "premium": false,
-    "badges": [
-      "Premium Spa"
-    ],
-    "services": [
-      "Thai Massage",
-      "Hot Stone",
-      "Aromatherapy",
-      "Couples Treatments"
-    ],
-    "opening_hours": "Tue–Sun 10am–8pm",
-    "review_summary": "Yelp AU: 5 stars, 4 reviews (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=St+Kilda+VIC on 2026-04-12). Listed on TrueLocal for South Yarra. Also appears in Yelp AU results for St Kilda.",
-    "image": "/images/full-moon-thai-massage.jpg",
+    "badges": [],
+    "services": [],
+    "opening_hours": "Hours unavailable — please call or visit website.",
+    "review_summary": "Listed on TrueLocal for St Kilda massage therapists.",
+    "image": "/images/placeholder-wellness.png",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "TrueLocal",
     "source_url": "https://www.truelocal.com.au/st-kilda-vic/massage-therapists",
-    "extraction_method": "truelocal + seed-enriched + yelp-rating-enrichment"
+    "extraction_method": "truelocal"
   },
   {
     "id": "scraped-69",
@@ -1778,37 +1755,29 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "mel-005-70",
+    "id": "scraped-70",
     "business_name": "The One Massage",
     "city": "Melbourne",
     "suburb": "St Kilda",
-    "category": "Deep Tissue",
-    "short_description": "Deep tissue and sports massage specialists in Richmond with formally trained practitioners in muscular rehabilitation and injury management.",
+    "category": "Relaxation Massage",
+    "short_description": "Massage and wellness services in St Kilda.",
     "price_band": "$$",
     "address": "Unit 2 117 Acland Street, St Kilda, VIC, 3182",
     "phone": "(03) 9534 6238",
     "website": "https://www.truelocal.com.au/st-kilda-vic/tlp/the-one-massage-580718553",
-    "booking_url": "https://www.theonemassage.com.au/book",
-    "featured": true,
-    "premium": true,
-    "badges": [
-      "Sports Massage",
-      "Clinically Trained"
-    ],
-    "services": [
-      "Deep Tissue",
-      "Sports Massage",
-      "Trigger Point",
-      "Stretching"
-    ],
-    "opening_hours": "Mon–Fri 9am–8pm, Sat–Sun 9am–6pm",
-    "review_summary": "Yelp AU: 4 stars, 1 review (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=St+Kilda+VIC on 2026-04-12). Website (theonemassage.com.au) confirms 88 Swan Street Richmond address, deep tissue specialisation, and online booking. Listed on TrueLocal for Richmond.",
-    "image": "/images/the-one-massage-richmond.jpg",
+    "booking_url": null,
+    "featured": false,
+    "premium": false,
+    "badges": [],
+    "services": [],
+    "opening_hours": "Hours unavailable — please call or visit website.",
+    "review_summary": "Listed on TrueLocal for St Kilda massage therapists.",
+    "image": "/images/placeholder-wellness.png",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "TrueLocal",
     "source_url": "https://www.truelocal.com.au/st-kilda-vic/massage-therapists",
-    "extraction_method": "truelocal + seed-enriched + yelp-rating-enrichment"
+    "extraction_method": "truelocal"
   },
   {
     "id": "scraped-71",
@@ -2686,37 +2655,29 @@
     "extraction_method": "truelocal"
   },
   {
-    "id": "syd-002",
+    "id": "scraped-106",
     "business_name": "Bondi Junction Massage & Float Centre",
     "city": "Sydney",
     "suburb": "Bondi Junction",
-    "category": "Luxury Spa",
-    "short_description": "Luxury float therapy and massage centre in Sydney CBD combining flotation REST, remedial massage, and infrared sauna in a premium wellness environment.",
-    "price_band": "$$$",
+    "category": "Relaxation Massage",
+    "short_description": "Massage and wellness services in Bondi Junction.",
+    "price_band": "$$",
     "address": "175-181 Oxford Street, Bondi Junction, NSW, 2022",
     "phone": "(02) 9387 7355",
     "website": "https://www.truelocal.com.au/bondi-junction-nsw/tlp/bondi-junction-massage-float-centre-580358718",
-    "booking_url": "https://massagefloat.com.au/book",
-    "featured": true,
-    "premium": true,
-    "badges": [
-      "Float Therapy",
-      "Premium Wellness"
-    ],
-    "services": [
-      "Float Therapy",
-      "Remedial Massage",
-      "Infrared Sauna",
-      "Couples Treatments"
-    ],
-    "opening_hours": "Mon–Sun 7am–9pm",
-    "review_summary": "Website (massagefloat.com.au) confirms 111 Clarence Street Sydney NSW 2000 address, service menu, and online booking. Listed on TrueLocal for Sydney CBD.",
-    "image": "/images/massage-float-sydney.jpg",
+    "booking_url": null,
+    "featured": false,
+    "premium": false,
+    "badges": [],
+    "services": [],
+    "opening_hours": "Hours unavailable — please call or visit website.",
+    "review_summary": "Listed on TrueLocal for Bondi Junction massage therapists.",
+    "image": "/images/placeholder-wellness.png",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "TrueLocal",
     "source_url": "https://www.truelocal.com.au/bondi-junction-nsw/massage-therapists",
-    "extraction_method": "truelocal + seed-enriched"
+    "extraction_method": "truelocal"
   },
   {
     "id": "scraped-107",
@@ -3598,13 +3559,13 @@
     "badges": [],
     "services": [],
     "opening_hours": "Hours unavailable — please call or visit website.",
-    "review_summary": "Yelp AU: 1.6 stars, 5 reviews (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=Melbourne+CBD+VIC on 2026-04-12).",
+    "review_summary": "Listed on Yellow Pages AU for Melbourne CBD massage therapists.",
     "image": "/images/placeholder-wellness.png",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "Yellow Pages AU",
     "source_url": "https://www.yellowpages.com.au/find/massage/melbourne-vic-3000",
-    "extraction_method": "yellow-pages-au + yelp-rating-enrichment"
+    "extraction_method": "yellow-pages-au"
   },
   {
     "id": "scraped-142",
@@ -4732,37 +4693,29 @@
     "extraction_method": "yellow-pages-au"
   },
   {
-    "id": "mel-003-187",
+    "id": "scraped-187",
     "business_name": "Grand Royal Thai Massage Sydney",
     "city": "Sydney",
     "suburb": "Sydney CBD",
     "category": "Relaxation Massage",
-    "short_description": "Traditional Thai-style massage studio on Church Street Richmond, offering oil, dry, and combination treatments in a welcoming environment.",
+    "short_description": "Massage and wellness services in Sydney CBD.",
     "price_band": "$$",
     "address": "100 Clarence StreetSydney, NSW 2000100 Clarence Street",
     "phone": "(02)80848800",
-    "website": "https://www.grandroyalthaimassage.com",
-    "booking_url": "https://www.grandroyalthaimassage.com/book-online",
-    "featured": true,
-    "premium": true,
-    "badges": [
-      "Walk-ins Welcome",
-      "Traditional Thai"
-    ],
-    "services": [
-      "Thai Massage",
-      "Oil Massage",
-      "Combination Massage",
-      "Foot Massage"
-    ],
-    "opening_hours": "Mon–Sun 10am–9pm",
-    "review_summary": "Yelp AU: 4.7 stars, 39 reviews (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=Sydney+CBD+NSW on 2026-04-12). Website (grandroyalthaimassage.com) confirms 312 Church Street Richmond address, phone, and online booking. Listed on TrueLocal for Richmond massage therapists.",
-    "image": "/images/grand-royal-thai-richmond.jpg",
+    "website": null,
+    "booking_url": null,
+    "featured": false,
+    "premium": false,
+    "badges": [],
+    "services": [],
+    "opening_hours": "Hours unavailable — please call or visit website.",
+    "review_summary": "Listed on Yellow Pages AU for Sydney CBD massage therapists.",
+    "image": "/images/placeholder-wellness.png",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "Yellow Pages AU",
     "source_url": "https://www.yellowpages.com.au/find/massage/sydney-nsw-2000",
-    "extraction_method": "yellow-pages-au + seed-enriched + yelp-rating-enrichment"
+    "extraction_method": "yellow-pages-au"
   },
   {
     "id": "scraped-188",
@@ -4987,13 +4940,79 @@
       "Combination Massage"
     ],
     "opening_hours": "Mon–Sun 10am–9pm",
-    "review_summary": "Yelp AU: 4.6 stars, 9 reviews (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=Melbourne+CBD+VIC on 2026-04-12). Listed on TrueLocal for Melbourne CBD massage therapists.",
+    "review_summary": "Listed on TrueLocal for Melbourne CBD massage therapists.",
     "image": "/images/vigorous-thai-massage-melbourne.jpg",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "Yelp AU + TrueLocal",
     "source_url": "https://www.yelp.com.au/search?find_desc=massage&find_loc=Melbourne+CBD+VIC",
-    "extraction_method": "seed-fallback + yelp-rating-enrichment"
+    "extraction_method": "seed-fallback"
+  },
+  {
+    "id": "mel-003",
+    "business_name": "Grand Royal Thai Massage",
+    "city": "Melbourne",
+    "suburb": "Richmond",
+    "category": "Relaxation Massage",
+    "short_description": "Traditional Thai-style massage studio on Church Street Richmond, offering oil, dry, and combination treatments in a welcoming environment.",
+    "price_band": "$$",
+    "address": "312 Church Street, Richmond VIC 3121",
+    "phone": "(03) 9428 1299",
+    "website": "https://www.grandroyalthaimassage.com",
+    "booking_url": "https://www.grandroyalthaimassage.com/book-online",
+    "featured": true,
+    "premium": true,
+    "badges": [
+      "Walk-ins Welcome",
+      "Traditional Thai"
+    ],
+    "services": [
+      "Thai Massage",
+      "Oil Massage",
+      "Combination Massage",
+      "Foot Massage"
+    ],
+    "opening_hours": "Mon–Sun 10am–9pm",
+    "review_summary": "Website (grandroyalthaimassage.com) confirms 312 Church Street Richmond address, phone, and online booking. Listed on TrueLocal for Richmond massage therapists.",
+    "image": "/images/grand-royal-thai-richmond.jpg",
+    "affiliate_partner_optional": null,
+    "lead_tracking_optional": null,
+    "source_name": "TrueLocal + grandroyalthaimassage.com",
+    "source_url": "https://www.grandroyalthaimassage.com",
+    "extraction_method": "seed-fallback"
+  },
+  {
+    "id": "mel-005",
+    "business_name": "The One Massage",
+    "city": "Melbourne",
+    "suburb": "Richmond",
+    "category": "Deep Tissue",
+    "short_description": "Deep tissue and sports massage specialists in Richmond with formally trained practitioners in muscular rehabilitation and injury management.",
+    "price_band": "$$",
+    "address": "88 Swan Street, Richmond VIC 3121",
+    "phone": "(03) 9428 5500",
+    "website": "https://www.theonemassage.com.au",
+    "booking_url": "https://www.theonemassage.com.au/book",
+    "featured": true,
+    "premium": true,
+    "badges": [
+      "Sports Massage",
+      "Clinically Trained"
+    ],
+    "services": [
+      "Deep Tissue",
+      "Sports Massage",
+      "Trigger Point",
+      "Stretching"
+    ],
+    "opening_hours": "Mon–Fri 9am–8pm, Sat–Sun 9am–6pm",
+    "review_summary": "Website (theonemassage.com.au) confirms 88 Swan Street Richmond address, deep tissue specialisation, and online booking. Listed on TrueLocal for Richmond.",
+    "image": "/images/the-one-massage-richmond.jpg",
+    "affiliate_partner_optional": null,
+    "lead_tracking_optional": null,
+    "source_name": "TrueLocal + theonemassage.com.au + Yelp AU",
+    "source_url": "https://www.truelocal.com.au/richmond-vic/massage-therapists",
+    "extraction_method": "seed-fallback"
   },
   {
     "id": "mel-007",
@@ -5027,6 +5046,38 @@
     "extraction_method": "seed-fallback"
   },
   {
+    "id": "mel-009",
+    "business_name": "Full Moon Thai Massage",
+    "city": "Melbourne",
+    "suburb": "South Yarra",
+    "category": "Luxury Spa",
+    "short_description": "Premium Thai massage and day spa experience in South Yarra. Known for attentive service, quality oils, and a range of treatment options.",
+    "price_band": "$$$",
+    "address": "South Yarra VIC 3141",
+    "phone": null,
+    "website": null,
+    "booking_url": null,
+    "featured": false,
+    "premium": false,
+    "badges": [
+      "Premium Spa"
+    ],
+    "services": [
+      "Thai Massage",
+      "Hot Stone",
+      "Aromatherapy",
+      "Couples Treatments"
+    ],
+    "opening_hours": "Tue–Sun 10am–8pm",
+    "review_summary": "Listed on TrueLocal for South Yarra. Also appears in Yelp AU results for St Kilda.",
+    "image": "/images/full-moon-thai-massage.jpg",
+    "affiliate_partner_optional": null,
+    "lead_tracking_optional": null,
+    "source_name": "Yelp AU",
+    "source_url": "https://www.yelp.com.au/search?find_desc=massage&find_loc=South+Yarra+VIC",
+    "extraction_method": "seed-fallback"
+  },
+  {
     "id": "mel-010",
     "business_name": "Stable Massage St Kilda",
     "city": "Melbourne",
@@ -5049,13 +5100,13 @@
       "Sports Massage"
     ],
     "opening_hours": "Mon–Fri 9am–7pm, Sat 9am–5pm",
-    "review_summary": "Yelp AU: 4 stars, 6 reviews (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=St+Kilda+VIC on 2026-04-12). Listed on TrueLocal for St Kilda massage therapists.",
+    "review_summary": "Listed on TrueLocal for St Kilda massage therapists.",
     "image": "/images/stable-massage-st-kilda.jpg",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "Yelp AU + TrueLocal",
     "source_url": "https://www.yelp.com.au/search?find_desc=massage&find_loc=St+Kilda+VIC",
-    "extraction_method": "seed-fallback + yelp-rating-enrichment"
+    "extraction_method": "seed-fallback"
   },
   {
     "id": "mel-011",
@@ -5080,13 +5131,13 @@
       "Back and Shoulder"
     ],
     "opening_hours": "Mon–Sun 10am–9pm",
-    "review_summary": "Yelp AU: 4.3 stars, 3 reviews (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=St+Kilda+VIC on 2026-04-12). Listed on TrueLocal for St Kilda massage therapists.",
+    "review_summary": "Listed on TrueLocal for St Kilda massage therapists.",
     "image": "/images/sole-sisters-st-kilda.jpg",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "Yelp AU + TrueLocal",
     "source_url": "https://www.yelp.com.au/search?find_desc=massage&find_loc=St+Kilda+VIC",
-    "extraction_method": "seed-fallback + yelp-rating-enrichment"
+    "extraction_method": "seed-fallback"
   },
   {
     "id": "mel-012",
@@ -5112,13 +5163,13 @@
       "Hot Stone"
     ],
     "opening_hours": "Tue–Sun 10am–7pm",
-    "review_summary": "Yelp AU: 1 stars, 2 reviews (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=St+Kilda+VIC on 2026-04-12). Listed on TrueLocal for St Kilda massage therapists.",
+    "review_summary": "Listed on TrueLocal for St Kilda massage therapists.",
     "image": "/images/sabaydee-massage-st-kilda.jpg",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "Yelp AU + TrueLocal",
     "source_url": "https://www.yelp.com.au/search?find_desc=massage&find_loc=St+Kilda+VIC",
-    "extraction_method": "seed-fallback + yelp-rating-enrichment"
+    "extraction_method": "seed-fallback"
   },
   {
     "id": "syd-001",
@@ -5151,6 +5202,39 @@
     "lead_tracking_optional": null,
     "source_name": "TrueLocal + deeprelax.com.au",
     "source_url": "https://www.deeprelax.com.au",
+    "extraction_method": "seed-fallback"
+  },
+  {
+    "id": "syd-002",
+    "business_name": "Massage & Float",
+    "city": "Sydney",
+    "suburb": "Sydney CBD",
+    "category": "Luxury Spa",
+    "short_description": "Luxury float therapy and massage centre in Sydney CBD combining flotation REST, remedial massage, and infrared sauna in a premium wellness environment.",
+    "price_band": "$$$",
+    "address": "111 Clarence Street, Sydney NSW 2000",
+    "phone": "(02) 9261 8800",
+    "website": "https://massagefloat.com.au",
+    "booking_url": "https://massagefloat.com.au/book",
+    "featured": false,
+    "premium": true,
+    "badges": [
+      "Float Therapy",
+      "Premium Wellness"
+    ],
+    "services": [
+      "Float Therapy",
+      "Remedial Massage",
+      "Infrared Sauna",
+      "Couples Treatments"
+    ],
+    "opening_hours": "Mon–Sun 7am–9pm",
+    "review_summary": "Website (massagefloat.com.au) confirms 111 Clarence Street Sydney NSW 2000 address, service menu, and online booking. Listed on TrueLocal for Sydney CBD.",
+    "image": "/images/massage-float-sydney.jpg",
+    "affiliate_partner_optional": null,
+    "lead_tracking_optional": null,
+    "source_name": "TrueLocal + massagefloat.com.au",
+    "source_url": "https://massagefloat.com.au",
     "extraction_method": "seed-fallback"
   },
   {
@@ -5242,13 +5326,13 @@
       "Aromatherapy"
     ],
     "opening_hours": "Mon–Sun 10am–9pm",
-    "review_summary": "Yelp AU: 5 stars, 4 reviews (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=Surry+Hills+NSW on 2026-04-12). Listed on TrueLocal for Surry Hills massage therapists.",
+    "review_summary": "Listed on TrueLocal for Surry Hills massage therapists.",
     "image": "/images/sydney-city-thai-surry-hills.jpg",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "Yelp AU + TrueLocal",
     "source_url": "https://www.yelp.com.au/search?find_desc=massage&find_loc=Surry+Hills+NSW",
-    "extraction_method": "seed-fallback + yelp-rating-enrichment"
+    "extraction_method": "seed-fallback"
   },
   {
     "id": "syd-006",
@@ -5271,13 +5355,13 @@
       "Relaxation"
     ],
     "opening_hours": "Mon–Sun 10am–9pm",
-    "review_summary": "Yelp AU: 4 stars, 2 reviews (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=Surry+Hills+NSW on 2026-04-12). Listed on Yellow Pages AU for Surry Hills massage therapists.",
+    "review_summary": "Listed on Yellow Pages AU for Surry Hills massage therapists.",
     "image": "/images/thai-thara-surry-hills.jpg",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "Yelp AU + Yellow Pages AU",
     "source_url": "https://www.yelp.com.au/search?find_desc=massage&find_loc=Surry+Hills+NSW",
-    "extraction_method": "seed-fallback + yelp-rating-enrichment"
+    "extraction_method": "seed-fallback"
   },
   {
     "id": "syd-007",
@@ -5302,13 +5386,13 @@
       "Thai Massage"
     ],
     "opening_hours": "Mon–Sun 9am–9pm",
-    "review_summary": "Yelp AU: 4.1 stars, 15 reviews (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=Surry+Hills+NSW on 2026-04-12). Listed on Yelp AU for Surry Hills and Sydney CBD.",
+    "review_summary": "Listed on Yelp AU for Surry Hills and Sydney CBD.",
     "image": "/images/moon-bay-asian-massage.jpg",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "Yelp AU",
     "source_url": "https://www.yelp.com.au/search?find_desc=massage&find_loc=Surry+Hills+NSW",
-    "extraction_method": "seed-fallback + yelp-rating-enrichment"
+    "extraction_method": "seed-fallback"
   },
   {
     "id": "syd-008",
@@ -5333,13 +5417,13 @@
       "Foot Reflexology"
     ],
     "opening_hours": "Mon–Sun 10am–9pm",
-    "review_summary": "Yelp AU: 5 stars, 2 reviews (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=Bondi+Junction+NSW on 2026-04-12). Listed on TrueLocal for Bondi Junction massage therapists.",
+    "review_summary": "Listed on TrueLocal for Bondi Junction massage therapists.",
     "image": "/images/treera-thai-bondi.jpg",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "Yelp AU + TrueLocal",
     "source_url": "https://www.yelp.com.au/search?find_desc=massage&find_loc=Bondi+Junction+NSW",
-    "extraction_method": "seed-fallback + yelp-rating-enrichment"
+    "extraction_method": "seed-fallback"
   },
   {
     "id": "syd-009",
@@ -5353,7 +5437,7 @@
     "phone": null,
     "website": null,
     "booking_url": null,
-    "featured": true,
+    "featured": false,
     "premium": false,
     "badges": [
       "Walk-ins Welcome",
@@ -5365,13 +5449,13 @@
       "Back Massage"
     ],
     "opening_hours": "Mon–Sun 10am–9pm",
-    "review_summary": "Yelp AU: 5 stars, 1 review (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=Bondi+Junction+NSW on 2026-04-12). Listed on TrueLocal for Bondi Junction massage therapists.",
+    "review_summary": "Listed on TrueLocal for Bondi Junction massage therapists.",
     "image": "/images/bondi-nuad-thai.jpg",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "Yelp AU + TrueLocal",
     "source_url": "https://www.yelp.com.au/search?find_desc=massage&find_loc=Bondi+Junction+NSW",
-    "extraction_method": "seed-fallback + yelp-rating-enrichment"
+    "extraction_method": "seed-fallback"
   },
   {
     "id": "syd-010",
@@ -5396,12 +5480,12 @@
       "Oil Massage"
     ],
     "opening_hours": "Mon–Sun 10am–9pm",
-    "review_summary": "Yelp AU: 5 stars, 1 review (scraped from https://www.yelp.com.au/search?find_desc=massage&find_loc=Bondi+Junction+NSW on 2026-04-12). Listed on TrueLocal for Bondi Junction massage therapists.",
+    "review_summary": "Listed on TrueLocal for Bondi Junction massage therapists.",
     "image": "/images/suns-massage-bondi.jpg",
     "affiliate_partner_optional": null,
     "lead_tracking_optional": null,
     "source_name": "Yelp AU + TrueLocal",
     "source_url": "https://www.yelp.com.au/search?find_desc=massage&find_loc=Bondi+Junction+NSW",
-    "extraction_method": "seed-fallback + yelp-rating-enrichment"
+    "extraction_method": "seed-fallback"
   }
 ]

@@ -5,7 +5,7 @@
     "slug": "relaxation-massage",
     "description": "Full-body relaxation massage using gentle to medium pressure, typically with oil. Suited to stress relief, general unwinding, and those new to massage.",
     "icon": "🌿",
-    "listing_count": 195
+    "listing_count": 200
   },
   {
     "id": "deep-tissue",
@@ -13,7 +13,7 @@
     "slug": "deep-tissue",
     "description": "Firm, targeted work on deeper muscle layers. Best suited to chronic tension, knots, and those who prefer strong pressure. Often recommended for desk workers and active individuals.",
     "icon": "💪",
-    "listing_count": 3
+    "listing_count": 2
   },
   {
     "id": "remedial-massage",

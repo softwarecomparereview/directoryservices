@@ -1128,11 +1128,26 @@ async function main() {
     seedByNormName.set(normaliseName(seed.business_name), seed);
   }
 
-  function findSeedMatch(businessName: string): SeedRecord | null {
+  // Build suburb-scoped seed lookup for strict locality-constrained matching
+  const seedBySuburbName = new Map<string, Map<string, SeedRecord>>();
+  for (const seed of SEED_DATABASE) {
+    const suburbKey = `${seed.city}|${seed.suburb}`;
+    if (!seedBySuburbName.has(suburbKey)) seedBySuburbName.set(suburbKey, new Map());
+    seedBySuburbName.get(suburbKey)!.set(normaliseName(seed.business_name), seed);
+  }
+
+  function findSeedMatch(businessName: string, suburb: string, city: string): SeedRecord | null {
     const name = normaliseName(businessName);
-    if (seedByNormName.has(name)) return seedByNormName.get(name)!;
-    for (const [key, rec] of seedByNormName.entries()) {
-      if (name.includes(key) || key.includes(name)) return rec;
+    const suburbKey = `${city}|${suburb}`;
+    const suburbSeeds = seedBySuburbName.get(suburbKey);
+
+    if (suburbSeeds) {
+      // Exact match within same suburb+city
+      if (suburbSeeds.has(name)) return suburbSeeds.get(name)!;
+      // Contains match within same suburb+city only
+      for (const [key, rec] of suburbSeeds.entries()) {
+        if (name.includes(key) || key.includes(name)) return rec;
+      }
     }
     return null;
   }
@@ -1188,6 +1203,7 @@ async function main() {
   let enrichedCount = 0;
   let scrapedCount = 0;
   let fallbackCount = 0;
+  let matchedSeedCount = 0;
 
   // ------ Step A: scraped TrueLocal + Yellow Pages records ------
   const allScrapedRecords: TLYPRecord[] = [...allTLRecords, ...allYPRecords];
@@ -1197,8 +1213,13 @@ async function main() {
     if (finalKeys.has(key)) continue;
     finalKeys.add(key);
 
-    const seedMatch = findSeedMatch(scraped.business_name);
-    if (seedMatch) matchedSeedNames.add(normaliseName(seedMatch.business_name));
+    const seedMatch = findSeedMatch(scraped.business_name, scraped.suburb, scraped.city);
+    if (seedMatch && !matchedSeedNames.has(normaliseName(seedMatch.business_name))) {
+      matchedSeedNames.add(normaliseName(seedMatch.business_name));
+      matchedSeedCount++;
+    } else if (seedMatch) {
+      matchedSeedNames.add(normaliseName(seedMatch.business_name));
+    }
 
     const yelpMatch = getYelpMatch(scraped.business_name, scraped.suburb, scraped.city);
     if (yelpMatch) enrichedCount++;
@@ -1244,8 +1265,6 @@ async function main() {
     scrapedCount++;
   }
 
-  console.log(`  Scraped records used:  ${scrapedCount} (TrueLocal: ${allTLRecords.length}, Yellow Pages: ${allYPRecords.length})`);
-
   // ------ Step B: seed fallbacks (not matched in scraped records) ------
   for (const seed of SEED_DATABASE) {
     if (matchedSeedNames.has(normaliseName(seed.business_name))) continue;
@@ -1290,8 +1309,25 @@ async function main() {
     fallbackCount++;
   }
 
-  console.log(`  Seed fallback records: ${fallbackCount} (scraping returned 0 geo-valid records for these suburbs)`);
+  // ------ Step C: cap featured listings to exactly 5 ------
+  // Featured status comes from seed enrichment; constrain deterministically.
+  const FEATURED_TARGET = 5;
+  let featuredCount = finalListings.filter((l) => l.featured).length;
+  if (featuredCount > FEATURED_TARGET) {
+    let stripped = 0;
+    for (let i = finalListings.length - 1; i >= 0 && featuredCount - stripped > FEATURED_TARGET; i--) {
+      if (finalListings[i].featured) {
+        finalListings[i] = { ...finalListings[i], featured: false };
+        stripped++;
+      }
+    }
+  }
+
+  console.log(`  Scraped records used:  ${scrapedCount} (TrueLocal: ${allTLRecords.length}, Yellow Pages: ${allYPRecords.length})`);
+  console.log(`  Seed fallback records: ${fallbackCount}`);
+  console.log(`  Seed matches in scraped: ${matchedSeedCount}`);
   console.log(`  Yelp-enriched total:   ${enrichedCount}`);
+  console.log(`  Featured listings:     ${finalListings.filter((l) => l.featured).length}`);
   console.log(`  Total final:           ${finalListings.length}`);
 
   // -------------------------------------------------------------------------
@@ -1394,7 +1430,7 @@ async function main() {
         role: "enrichment-and-fallback",
         reason_included: "Pre-researched records from individual business websites (purephysio.com.au, grandroyalthaimassage.com, theonemassage.com.au, leelawadeethaimassage.com.au, deeprelax.com.au, massagefloat.com.au, quayhealth.com.au, motionhealth.com.au) and BirdEye (Parramatta Blossom: 50 reviews, 3.6★). Used in two ways: (1) enrichment for scraped records that match by name — provides services, opening_hours, short_description, images, booking_url, featured/premium flags; (2) seed-fallback for records where scraping returned 0 geo-valid results.",
         total_seed_records: SEED_DATABASE.length,
-        matched_by_scraping: scrapedCount,
+        matched_by_scraping: matchedSeedCount,
         included_as_fallback: fallbackCount,
       },
     ],

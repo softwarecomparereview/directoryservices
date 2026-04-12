@@ -1,6 +1,6 @@
 {
   "scrape_date": "2026-04-12",
-  "scrape_timestamp": "2026-04-12T09:35:43.419Z",
+  "scrape_timestamp": "2026-04-12T09:38:45.319Z",
   "scraper_version": "4.0.0",
   "scraper_script": "scripts/src/scrape-listings.ts",
   "pipeline_description": "Scraped-primary pipeline: TrueLocal/YellowPages records are the primary source; each is enriched with seed data (services, hours, images) where a name match exists. Seed records not matched by scraping are included as seed-fallback. All listings receive Yelp AU rating enrichment where name match found.",
@@ -26,7 +26,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 29,
-          "timestamp": "2026-04-12T09:35:59.191Z",
+          "timestamp": "2026-04-12T09:38:50.654Z",
           "notes": "29 records passed geographic + locality filter."
         },
         {
@@ -35,7 +35,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 15,
-          "timestamp": "2026-04-12T09:35:59.851Z",
+          "timestamp": "2026-04-12T09:38:51.346Z",
           "notes": "15 records passed geographic + locality filter."
         },
         {
@@ -44,7 +44,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 21,
-          "timestamp": "2026-04-12T09:36:00.548Z",
+          "timestamp": "2026-04-12T09:38:52.014Z",
           "notes": "21 records passed geographic + locality filter."
         },
         {
@@ -53,7 +53,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 9,
-          "timestamp": "2026-04-12T09:36:01.230Z",
+          "timestamp": "2026-04-12T09:38:52.849Z",
           "notes": "9 records passed geographic + locality filter."
         },
         {
@@ -62,7 +62,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:36:01.993Z",
+          "timestamp": "2026-04-12T09:38:53.584Z",
           "notes": "No records passed geographic filter."
         },
         {
@@ -71,7 +71,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 17,
-          "timestamp": "2026-04-12T09:36:02.638Z",
+          "timestamp": "2026-04-12T09:38:54.387Z",
           "notes": "17 records passed geographic + locality filter."
         },
         {
@@ -80,7 +80,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 30,
-          "timestamp": "2026-04-12T09:36:03.294Z",
+          "timestamp": "2026-04-12T09:38:55.090Z",
           "notes": "30 records passed geographic + locality filter."
         },
         {
@@ -89,7 +89,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 19,
-          "timestamp": "2026-04-12T09:36:03.981Z",
+          "timestamp": "2026-04-12T09:38:55.767Z",
           "notes": "19 records passed geographic + locality filter."
         }
       ],
@@ -107,7 +107,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 29,
-          "timestamp": "2026-04-12T09:36:04.888Z",
+          "timestamp": "2026-04-12T09:38:56.798Z",
           "notes": "29 records passed geographic filter."
         },
         {
@@ -116,7 +116,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 18,
-          "timestamp": "2026-04-12T09:36:05.741Z",
+          "timestamp": "2026-04-12T09:38:57.731Z",
           "notes": "18 records passed geographic filter."
         },
         {
@@ -125,7 +125,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 22,
-          "timestamp": "2026-04-12T09:36:06.600Z",
+          "timestamp": "2026-04-12T09:38:58.688Z",
           "notes": "22 records passed geographic filter."
         },
         {
@@ -134,7 +134,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 12,
-          "timestamp": "2026-04-12T09:36:07.455Z",
+          "timestamp": "2026-04-12T09:38:59.547Z",
           "notes": "12 records passed geographic filter."
         },
         {
@@ -143,7 +143,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 30,
-          "timestamp": "2026-04-12T09:36:08.431Z",
+          "timestamp": "2026-04-12T09:39:00.401Z",
           "notes": "30 records passed geographic filter."
         },
         {
@@ -152,7 +152,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 20,
-          "timestamp": "2026-04-12T09:36:09.386Z",
+          "timestamp": "2026-04-12T09:39:01.529Z",
           "notes": "20 records passed geographic filter."
         },
         {
@@ -161,7 +161,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 28,
-          "timestamp": "2026-04-12T09:36:10.291Z",
+          "timestamp": "2026-04-12T09:39:02.423Z",
           "notes": "28 records passed geographic filter."
         },
         {
@@ -170,7 +170,7 @@
           "http_status": 200,
           "response_type": "html",
           "extracted_count": 22,
-          "timestamp": "2026-04-12T09:36:11.196Z",
+          "timestamp": "2026-04-12T09:39:03.336Z",
           "notes": "22 records passed geographic filter."
         }
       ],
@@ -185,65 +185,65 @@
         {
           "source": "Yelp AU",
           "url": "https://www.yelp.com.au/search?find_desc=massage&find_loc=Melbourne+CBD+VIC",
-          "http_status": 200,
-          "response_type": "html",
-          "extracted_count": 10,
-          "timestamp": "2026-04-12T09:35:46.531Z",
-          "notes": "10 businesses with star ratings extracted."
+          "http_status": 503,
+          "response_type": "blocked",
+          "extracted_count": 0,
+          "timestamp": "2026-04-12T09:38:46.636Z",
+          "notes": "blocked — no data extracted."
         },
         {
           "source": "Yelp AU",
           "url": "https://www.yelp.com.au/search?find_desc=massage&find_loc=South+Yarra+VIC",
-          "http_status": 200,
-          "response_type": "html",
-          "extracted_count": 10,
-          "timestamp": "2026-04-12T09:35:48.648Z",
-          "notes": "10 businesses with star ratings extracted."
+          "http_status": 503,
+          "response_type": "blocked",
+          "extracted_count": 0,
+          "timestamp": "2026-04-12T09:38:47.087Z",
+          "notes": "blocked — no data extracted."
         },
         {
           "source": "Yelp AU",
           "url": "https://www.yelp.com.au/search?find_desc=massage&find_loc=Richmond+VIC",
-          "http_status": 200,
-          "response_type": "html",
-          "extracted_count": 8,
-          "timestamp": "2026-04-12T09:35:50.672Z",
-          "notes": "8 businesses with star ratings extracted."
+          "http_status": 503,
+          "response_type": "blocked",
+          "extracted_count": 0,
+          "timestamp": "2026-04-12T09:38:47.557Z",
+          "notes": "blocked — no data extracted."
         },
         {
           "source": "Yelp AU",
           "url": "https://www.yelp.com.au/search?find_desc=massage&find_loc=St+Kilda+VIC",
-          "http_status": 200,
-          "response_type": "html",
-          "extracted_count": 9,
-          "timestamp": "2026-04-12T09:35:52.311Z",
-          "notes": "9 businesses with star ratings extracted."
+          "http_status": 503,
+          "response_type": "blocked",
+          "extracted_count": 0,
+          "timestamp": "2026-04-12T09:38:48.030Z",
+          "notes": "blocked — no data extracted."
         },
         {
           "source": "Yelp AU",
           "url": "https://www.yelp.com.au/search?find_desc=massage&find_loc=Sydney+CBD+NSW",
-          "http_status": 200,
-          "response_type": "html",
-          "extracted_count": 6,
-          "timestamp": "2026-04-12T09:35:54.387Z",
-          "notes": "6 businesses with star ratings extracted."
+          "http_status": 503,
+          "response_type": "blocked",
+          "extracted_count": 0,
+          "timestamp": "2026-04-12T09:38:48.478Z",
+          "notes": "blocked — no data extracted."
         },
         {
           "source": "Yelp AU",
           "url": "https://www.yelp.com.au/search?find_desc=massage&find_loc=Surry+Hills+NSW",
-          "http_status": 200,
-          "response_type": "html",
-          "extracted_count": 5,
-          "timestamp": "2026-04-12T09:35:56.175Z",
-          "notes": "5 businesses with star ratings extracted."
+          "http_status": 503,
+          "response_type": "blocked",
+          "extracted_count": 0,
+          "timestamp": "2026-04-12T09:38:48.940Z",
+          "notes": "blocked — no data extracted."
         },
         {
           "source": "Yelp AU",
           "url": "https://www.yelp.com.au/search?find_desc=massage&find_loc=Bondi+Junction+NSW",
-          "http_status": 200,
-          "response_type": "html",
-          "extracted_count": 3,
-          "timestamp": "2026-04-12T09:35:58.020Z",
-          "notes": "3 businesses with star ratings extracted."
+          "http_status": 503,
+          "response_type": "blocked",
+          "extracted_count": 0,
+          "timestamp": "2026-04-12T09:38:49.408Z",
+          "notes": "blocked — no data extracted."
         },
         {
           "source": "Yelp AU",
@@ -251,11 +251,11 @@
           "http_status": 503,
           "response_type": "blocked",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:35:58.463Z",
+          "timestamp": "2026-04-12T09:38:49.862Z",
           "notes": "blocked — no data extracted."
         }
       ],
-      "total_rated_businesses_extracted": 51,
+      "total_rated_businesses_extracted": 0,
       "used_for": "review_summary enrichment on all records where name match found. Prepended to review_summary field."
     },
     {
@@ -270,7 +270,7 @@
           "http_status": 200,
           "response_type": "js-rendered",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:35:43.705Z",
+          "timestamp": "2026-04-12T09:38:45.620Z",
           "notes": "JS-rendered SPA: page initialises via window.APP_INITIALIZATION_STATE and XHR — no listing data in HTTP response. Headless browser required."
         },
         {
@@ -279,7 +279,7 @@
           "http_status": 200,
           "response_type": "js-rendered",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:35:44.232Z",
+          "timestamp": "2026-04-12T09:38:46.144Z",
           "notes": "JS-rendered SPA: page initialises via window.APP_INITIALIZATION_STATE and XHR — no listing data in HTTP response. Headless browser required."
         },
         {
@@ -288,7 +288,7 @@
           "http_status": "error",
           "response_type": "js-rendered",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:35:44.633Z",
+          "timestamp": "2026-04-12T09:38:46.544Z",
           "notes": "Not fetched — same JS-rendered pattern confirmed by Melbourne CBD and Sydney CBD samples above."
         },
         {
@@ -297,7 +297,7 @@
           "http_status": "error",
           "response_type": "js-rendered",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:35:44.633Z",
+          "timestamp": "2026-04-12T09:38:46.544Z",
           "notes": "Not fetched — same JS-rendered pattern confirmed by Melbourne CBD and Sydney CBD samples above."
         },
         {
@@ -306,7 +306,7 @@
           "http_status": "error",
           "response_type": "js-rendered",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:35:44.633Z",
+          "timestamp": "2026-04-12T09:38:46.544Z",
           "notes": "Not fetched — same JS-rendered pattern confirmed by Melbourne CBD and Sydney CBD samples above."
         },
         {
@@ -315,7 +315,7 @@
           "http_status": "error",
           "response_type": "js-rendered",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:35:44.633Z",
+          "timestamp": "2026-04-12T09:38:46.544Z",
           "notes": "Not fetched — same JS-rendered pattern confirmed by Melbourne CBD and Sydney CBD samples above."
         },
         {
@@ -324,7 +324,7 @@
           "http_status": "error",
           "response_type": "js-rendered",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:35:44.633Z",
+          "timestamp": "2026-04-12T09:38:46.544Z",
           "notes": "Not fetched — same JS-rendered pattern confirmed by Melbourne CBD and Sydney CBD samples above."
         },
         {
@@ -333,7 +333,7 @@
           "http_status": "error",
           "response_type": "js-rendered",
           "extracted_count": 0,
-          "timestamp": "2026-04-12T09:35:44.633Z",
+          "timestamp": "2026-04-12T09:38:46.544Z",
           "notes": "Not fetched — same JS-rendered pattern confirmed by Melbourne CBD and Sydney CBD samples above."
         }
       ],
@@ -344,24 +344,19 @@
       "role": "enrichment-and-fallback",
       "reason_included": "Pre-researched records from individual business websites (purephysio.com.au, grandroyalthaimassage.com, theonemassage.com.au, leelawadeethaimassage.com.au, deeprelax.com.au, massagefloat.com.au, quayhealth.com.au, motionhealth.com.au) and BirdEye (Parramatta Blossom: 50 reviews, 3.6★). Used in two ways: (1) enrichment for scraped records that match by name — provides services, opening_hours, short_description, images, booking_url, featured/premium flags; (2) seed-fallback for records where scraping returned 0 geo-valid results.",
       "total_seed_records": 24,
-      "matched_by_scraping": 195,
-      "included_as_fallback": 14
+      "matched_by_scraping": 6,
+      "included_as_fallback": 18
     }
   ],
-  "final_listing_count": 209,
+  "final_listing_count": 213,
   "scraped_primary_records": 195,
-  "seed_fallback_records": 14,
-  "yelp_enriched_records": 19,
+  "seed_fallback_records": 18,
+  "yelp_enriched_records": 0,
   "extraction_method_distribution": {
     "truelocal + seed-enriched": 7,
-    "truelocal": 125,
-    "truelocal + seed-enriched + yelp-rating-enrichment": 5,
-    "truelocal + yelp-rating-enrichment": 2,
-    "yellow-pages-au": 54,
-    "yellow-pages-au + yelp-rating-enrichment": 1,
-    "yellow-pages-au + seed-enriched + yelp-rating-enrichment": 1,
-    "seed-fallback + yelp-rating-enrichment": 10,
-    "seed-fallback": 4
+    "truelocal": 132,
+    "yellow-pages-au": 56,
+    "seed-fallback": 18
   },
   "output_files": {
     "listings": "/home/runner/workspace/artifacts/massage-directory/public/data/listings.json",
@@ -370,22 +365,22 @@
   },
   "category_distribution": {
     "Remedial Massage": 4,
-    "Relaxation Massage": 195,
-    "Deep Tissue": 3,
-    "Luxury Spa": 3,
+    "Relaxation Massage": 200,
     "Pregnancy Massage": 1,
+    "Deep Tissue": 2,
+    "Luxury Spa": 3,
     "Foot Massage": 2,
     "Couples Massage": 1
   },
   "suburb_distribution": {
     "Melbourne CBD": 46,
-    "South Yarra": 19,
-    "Richmond": 21,
+    "South Yarra": 20,
+    "Richmond": 23,
     "St Kilda": 14,
     "Surry Hills": 22,
     "Bondi Junction": 34,
     "Parramatta": 20,
-    "Sydney CBD": 33
+    "Sydney CBD": 34
   },
   "featured_listings": [
     {
@@ -402,45 +397,21 @@
     },
     {
       "id": "mel-003",
-      "name": "Royal thai Massage",
-      "suburb": "Melbourne CBD",
-      "extraction_method": "truelocal + seed-enriched"
+      "name": "Grand Royal Thai Massage",
+      "suburb": "Richmond",
+      "extraction_method": "seed-fallback"
     },
     {
       "id": "mel-005",
       "name": "The One Massage",
-      "suburb": "South Yarra",
-      "extraction_method": "truelocal + seed-enriched + yelp-rating-enrichment"
-    },
-    {
-      "id": "mel-005-70",
-      "name": "The One Massage",
-      "suburb": "St Kilda",
-      "extraction_method": "truelocal + seed-enriched + yelp-rating-enrichment"
-    },
-    {
-      "id": "syd-002",
-      "name": "Bondi Junction Massage & Float Centre",
-      "suburb": "Bondi Junction",
-      "extraction_method": "truelocal + seed-enriched"
-    },
-    {
-      "id": "mel-003-187",
-      "name": "Grand Royal Thai Massage Sydney",
-      "suburb": "Sydney CBD",
-      "extraction_method": "yellow-pages-au + seed-enriched + yelp-rating-enrichment"
+      "suburb": "Richmond",
+      "extraction_method": "seed-fallback"
     },
     {
       "id": "syd-001",
       "name": "Deep Relax Massage",
       "suburb": "Sydney CBD",
       "extraction_method": "seed-fallback"
-    },
-    {
-      "id": "syd-009",
-      "name": "Bondi Nuad Thai",
-      "suburb": "Bondi Junction",
-      "extraction_method": "seed-fallback + yelp-rating-enrichment"
     }
   ],
   "data_quality_notes": [

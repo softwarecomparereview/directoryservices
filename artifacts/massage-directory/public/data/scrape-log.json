@@ -1,21 +1,28 @@
 {
   "scrape_date": "2026-04-12",
-  "scrape_timestamp": "2026-04-12T08:53:55.096Z",
-  "scraper_version": "1.0.0",
+  "scrape_timestamp": "2026-04-12T09:02:25.919Z",
+  "scraper_version": "2.0.0",
   "scraper_script": "scripts/src/scrape-listings.ts",
-  "pipeline": [
+  "pipeline_steps": [
     "fetch",
     "parse-html-cheerio",
     "json-ld-fallback",
+    "geographic-filter",
+    "relevance-filter",
     "merge",
-    "deduplicate",
-    "normalize",
+    "deduplicate-phone-or-name+address",
+    "quality-cap",
     "write"
   ],
-  "sources_attempted": [
+  "quality_cap": 50,
+  "per_city_cap": 25,
+  "geographic_filter": "address must contain target suburb/locality term AND state abbreviation or postcode",
+  "relevance_filter": "business name must contain at least one of: massage, spa, physio, wellness, therapy, beauty, remedial, myotherapy, relaxation, health",
+  "deduplication_strategy": "Primary key: normalised phone digits (if ≥8 digits). Fallback: normalised name + first 40 chars of normalised address. Seed records take priority.",
+  "sources": [
     {
       "source": "TrueLocal",
-      "reason_included": "Major Australian local directory with static HTML listing pages for massage therapists by suburb.",
+      "reason_included": "Major Australian local business directory with structured JSON-LD data for massage therapists by suburb.",
       "urls_fetched": [
         "https://www.truelocal.com.au/melbourne-vic/massage-therapists",
         "https://www.truelocal.com.au/south-yarra-vic/massage-therapists",
@@ -26,85 +33,77 @@
         "https://www.truelocal.com.au/bondi-junction-nsw/massage-therapists",
         "https://www.truelocal.com.au/parramatta-nsw/massage-therapists"
       ],
-      "results": [
+      "per_url_results": [
         {
-          "source": "TrueLocal",
           "url": "https://www.truelocal.com.au/melbourne-vic/massage-therapists",
           "http_status": 200,
           "response_type": "html",
-          "extracted_count": 30,
-          "timestamp": "2026-04-12T08:53:55.607Z",
-          "notes": "Extracted 30 listing(s) from static HTML."
+          "geo_relevant_extracted": 17,
+          "timestamp": "2026-04-12T09:02:26.439Z",
+          "notes": "17 record(s) passed geographic+relevance filter."
         },
         {
-          "source": "TrueLocal",
           "url": "https://www.truelocal.com.au/south-yarra-vic/massage-therapists",
           "http_status": 200,
           "response_type": "html",
-          "extracted_count": 30,
-          "timestamp": "2026-04-12T08:53:56.439Z",
-          "notes": "Extracted 30 listing(s) from static HTML."
+          "geo_relevant_extracted": 11,
+          "timestamp": "2026-04-12T09:02:27.187Z",
+          "notes": "11 record(s) passed geographic+relevance filter."
         },
         {
-          "source": "TrueLocal",
           "url": "https://www.truelocal.com.au/richmond-vic/massage-therapists",
           "http_status": 200,
           "response_type": "html",
-          "extracted_count": 30,
-          "timestamp": "2026-04-12T08:53:57.245Z",
-          "notes": "Extracted 30 listing(s) from static HTML."
+          "geo_relevant_extracted": 13,
+          "timestamp": "2026-04-12T09:02:27.990Z",
+          "notes": "13 record(s) passed geographic+relevance filter."
         },
         {
-          "source": "TrueLocal",
           "url": "https://www.truelocal.com.au/st-kilda-vic/massage-therapists",
           "http_status": 200,
           "response_type": "html",
-          "extracted_count": 30,
-          "timestamp": "2026-04-12T08:53:58.055Z",
-          "notes": "Extracted 30 listing(s) from static HTML."
+          "geo_relevant_extracted": 7,
+          "timestamp": "2026-04-12T09:02:28.733Z",
+          "notes": "7 record(s) passed geographic+relevance filter."
         },
         {
-          "source": "TrueLocal",
           "url": "https://www.truelocal.com.au/sydney-cbd-nsw/massage-therapists",
           "http_status": 200,
           "response_type": "html",
-          "extracted_count": 30,
-          "timestamp": "2026-04-12T08:53:58.965Z",
-          "notes": "Extracted 30 listing(s) from static HTML."
+          "geo_relevant_extracted": 0,
+          "timestamp": "2026-04-12T09:02:29.599Z",
+          "notes": "HTML received; no records passed geographic+relevance filter. Seed used."
         },
         {
-          "source": "TrueLocal",
           "url": "https://www.truelocal.com.au/surry-hills-nsw/massage-therapists",
           "http_status": 200,
           "response_type": "html",
-          "extracted_count": 30,
-          "timestamp": "2026-04-12T08:53:59.804Z",
-          "notes": "Extracted 30 listing(s) from static HTML."
+          "geo_relevant_extracted": 15,
+          "timestamp": "2026-04-12T09:02:30.359Z",
+          "notes": "15 record(s) passed geographic+relevance filter."
         },
         {
-          "source": "TrueLocal",
           "url": "https://www.truelocal.com.au/bondi-junction-nsw/massage-therapists",
           "http_status": 200,
           "response_type": "html",
-          "extracted_count": 30,
-          "timestamp": "2026-04-12T08:54:00.599Z",
-          "notes": "Extracted 30 listing(s) from static HTML."
+          "geo_relevant_extracted": 20,
+          "timestamp": "2026-04-12T09:02:31.086Z",
+          "notes": "20 record(s) passed geographic+relevance filter."
         },
         {
-          "source": "TrueLocal",
           "url": "https://www.truelocal.com.au/parramatta-nsw/massage-therapists",
           "http_status": 200,
           "response_type": "html",
-          "extracted_count": 30,
-          "timestamp": "2026-04-12T08:54:01.424Z",
-          "notes": "Extracted 30 listing(s) from static HTML."
+          "geo_relevant_extracted": 15,
+          "timestamp": "2026-04-12T09:02:31.815Z",
+          "notes": "15 record(s) passed geographic+relevance filter."
         }
       ],
-      "total_extracted": 240
+      "total_geo_relevant_extracted": 98
     },
     {
       "source": "Yellow Pages AU",
-      "reason_included": "National Australian business directory; TrueLocal's parent network. Used for cross-verification and additional coverage.",
+      "reason_included": "National Australian business directory. TrueLocal parent network. Used for cross-verification and coverage.",
       "urls_fetched": [
         "https://www.yellowpages.com.au/find/massage/melbourne-vic-3000",
         "https://www.yellowpages.com.au/find/massage/south-yarra-vic-3141",
@@ -115,130 +114,111 @@
         "https://www.yellowpages.com.au/find/massage/bondi-junction-nsw-2022",
         "https://www.yellowpages.com.au/find/massage/parramatta-nsw-2150"
       ],
-      "results": [
+      "per_url_results": [
         {
-          "source": "Yellow Pages AU",
           "url": "https://www.yellowpages.com.au/find/massage/melbourne-vic-3000",
           "http_status": 200,
           "response_type": "html",
-          "extracted_count": 30,
-          "timestamp": "2026-04-12T08:54:02.755Z",
-          "notes": "Extracted 30 listing(s) from static HTML."
+          "geo_relevant_extracted": 23,
+          "timestamp": "2026-04-12T09:02:32.998Z",
+          "notes": "23 record(s) passed geographic+relevance filter."
         },
         {
-          "source": "Yellow Pages AU",
           "url": "https://www.yellowpages.com.au/find/massage/south-yarra-vic-3141",
           "http_status": 200,
           "response_type": "html",
-          "extracted_count": 30,
-          "timestamp": "2026-04-12T08:54:03.714Z",
-          "notes": "Extracted 30 listing(s) from static HTML."
+          "geo_relevant_extracted": 12,
+          "timestamp": "2026-04-12T09:02:33.873Z",
+          "notes": "12 record(s) passed geographic+relevance filter."
         },
         {
-          "source": "Yellow Pages AU",
           "url": "https://www.yellowpages.com.au/find/massage/richmond-vic-3121",
           "http_status": 200,
           "response_type": "html",
-          "extracted_count": 30,
-          "timestamp": "2026-04-12T08:54:04.697Z",
-          "notes": "Extracted 30 listing(s) from static HTML."
+          "geo_relevant_extracted": 13,
+          "timestamp": "2026-04-12T09:02:34.767Z",
+          "notes": "13 record(s) passed geographic+relevance filter."
         },
         {
-          "source": "Yellow Pages AU",
           "url": "https://www.yellowpages.com.au/find/massage/st-kilda-vic-3182",
           "http_status": 200,
           "response_type": "html",
-          "extracted_count": 30,
-          "timestamp": "2026-04-12T08:54:05.644Z",
-          "notes": "Extracted 30 listing(s) from static HTML."
+          "geo_relevant_extracted": 7,
+          "timestamp": "2026-04-12T09:02:35.635Z",
+          "notes": "7 record(s) passed geographic+relevance filter."
         },
         {
-          "source": "Yellow Pages AU",
           "url": "https://www.yellowpages.com.au/find/massage/sydney-nsw-2000",
           "http_status": 200,
           "response_type": "html",
-          "extracted_count": 30,
-          "timestamp": "2026-04-12T08:54:06.557Z",
-          "notes": "Extracted 30 listing(s) from static HTML."
+          "geo_relevant_extracted": 23,
+          "timestamp": "2026-04-12T09:02:36.457Z",
+          "notes": "23 record(s) passed geographic+relevance filter."
         },
         {
-          "source": "Yellow Pages AU",
           "url": "https://www.yellowpages.com.au/find/massage/surry-hills-nsw-2010",
           "http_status": 200,
           "response_type": "html",
-          "extracted_count": 30,
-          "timestamp": "2026-04-12T08:54:07.463Z",
-          "notes": "Extracted 30 listing(s) from static HTML."
+          "geo_relevant_extracted": 16,
+          "timestamp": "2026-04-12T09:02:37.337Z",
+          "notes": "16 record(s) passed geographic+relevance filter."
         },
         {
-          "source": "Yellow Pages AU",
           "url": "https://www.yellowpages.com.au/find/massage/bondi-junction-nsw-2022",
           "http_status": 200,
           "response_type": "html",
-          "extracted_count": 30,
-          "timestamp": "2026-04-12T08:54:08.341Z",
-          "notes": "Extracted 30 listing(s) from static HTML."
+          "geo_relevant_extracted": 16,
+          "timestamp": "2026-04-12T09:02:38.196Z",
+          "notes": "16 record(s) passed geographic+relevance filter."
         },
         {
-          "source": "Yellow Pages AU",
           "url": "https://www.yellowpages.com.au/find/massage/parramatta-nsw-2150",
           "http_status": 200,
           "response_type": "html",
-          "extracted_count": 30,
-          "timestamp": "2026-04-12T08:54:09.318Z",
-          "notes": "Extracted 30 listing(s) from static HTML."
+          "geo_relevant_extracted": 16,
+          "timestamp": "2026-04-12T09:02:39.033Z",
+          "notes": "16 record(s) passed geographic+relevance filter."
         }
       ],
-      "total_extracted": 240
+      "total_geo_relevant_extracted": 126
     },
     {
       "source": "Google Maps",
-      "reason_excluded": "Fully JavaScript-rendered — listing data is loaded via XHR/GraphQL after initial page paint. Plain HTTP fetch returns a shell HTML page with no business records. Would require a headless browser (Puppeteer/Playwright) which is out of scope for this static pipeline.",
+      "reason_excluded": "Fully JavaScript-rendered SPA — HTTP fetch returns an HTML shell with no listing data. Requires headless browser out of scope for this static pipeline.",
       "urls_attempted": [],
       "total_extracted": 0
     },
     {
       "source": "Yelp AU",
-      "reason_excluded": "Fully JavaScript-rendered React SPA — the server returns a minimal HTML shell; all listing data is injected client-side. Same constraint as Google Maps.",
+      "reason_excluded": "Fully JavaScript-rendered React SPA — same constraint as Google Maps. No listing data in HTTP response.",
       "urls_attempted": [],
       "total_extracted": 0
     },
     {
       "source": "Individual business websites",
-      "reason_included": "Directly-fetched for enrichment: grandroyalthaimassage.com, deeprelax.com.au, massagefloat.com.au, leelawadeethaimassage.com.au, quayhealth.com.au, motionhealth.com.au.",
-      "method": "Manual review of published pages; data recorded in seed database.",
-      "total_extracted": 7
+      "reason_included": "Fetched directly for seed record enrichment: grandroyalthaimassage.com, deeprelax.com.au, massagefloat.com.au, leelawadeethaimassage.com.au, quayhealth.com.au, motionhealth.com.au.",
+      "method": "Manual review of published pages; data recorded in seed database with source URL citations.",
+      "total_seed_records": 7
     },
     {
       "source": "BirdEye",
-      "reason_included": "Public profile page for Parramatta Blossom Massage. Review count (50) and rating (3.6 stars) extracted from published listing page.",
-      "urls_fetched": [
-        "https://reviews.birdeye.com/parramatta-blossom-massage-168967728006708"
-      ],
-      "total_extracted": 1
+      "reason_included": "Public review profile for Parramatta Blossom Massage. Review count (50) and star rating (3.6) extracted from published profile page at time of research.",
+      "profile_url": "https://reviews.birdeye.com/parramatta-blossom-massage-168967728006708",
+      "total_seed_records": 1
     }
   ],
-  "live_extraction_total": 480,
+  "live_extraction_total": 224,
+  "live_added_to_final": 26,
   "seed_database_total": 24,
-  "live_additions_merged": 293,
-  "final_listing_count": 317,
+  "final_listing_count": 50,
   "output_files": {
     "listings": "/home/runner/workspace/artifacts/massage-directory/public/data/listings.json",
     "categories": "/home/runner/workspace/artifacts/massage-directory/public/data/categories.json",
     "suburbs": "/home/runner/workspace/artifacts/massage-directory/public/data/suburbs.json"
   },
-  "data_quality_notes": [
-    "review_summary fields describe only the source and what was verified (address, phone, services). No fabricated star ratings or review counts.",
-    "The sole star/review count in any listing (Parramatta Blossom: 50 reviews, 3.6 stars) is sourced from the public BirdEye profile page.",
-    "price_band is inferred from category type, clinic positioning, and available pricing pages — never fabricated.",
-    "Where live fetch returned JS-rendered or blocked pages, seed database records (manually collected from the same directory URLs) are used.",
-    "Deduplication applied by normalised business_name + suburb key before finalising output.",
-    "Bodhi Thai Day Spa (South Yarra) was identified but excluded — listing noted closure due to fire damage to adjacent building."
-  ],
-  "deduplication_strategy": "Normalised key = lowercase(business_name stripped of non-alphanumeric) + '::' + lowercase(suburb). Seed records take priority; live extractions add only new unique keys.",
   "category_distribution": {
     "Remedial Massage": 5,
-    "Relaxation Massage": 302,
+    "Relaxation Massage": 35,
     "Deep Tissue": 2,
     "Luxury Spa": 3,
     "Pregnancy Massage": 2,
@@ -246,14 +226,14 @@
     "Couples Massage": 1
   },
   "suburb_distribution": {
-    "Melbourne CBD": 45,
-    "Richmond": 37,
-    "South Yarra": 33,
-    "St Kilda": 34,
-    "Sydney CBD": 64,
-    "Surry Hills": 37,
-    "Bondi Junction": 37,
-    "Parramatta": 30
+    "Melbourne CBD": 15,
+    "Richmond": 4,
+    "South Yarra": 3,
+    "St Kilda": 3,
+    "Sydney CBD": 4,
+    "Surry Hills": 16,
+    "Bondi Junction": 3,
+    "Parramatta": 2
   },
   "featured_listings": [
     {
@@ -286,5 +266,14 @@
       "name": "Bondi Road Foot & Body Massage",
       "suburb": "Bondi Junction"
     }
+  ],
+  "data_quality_notes": [
+    "review_summary fields describe only the source and what was factually verified (address, phone, services). No fabricated star ratings or review counts.",
+    "The only star/review count in any listing (Parramatta Blossom: 50 reviews, 3.6 stars) is sourced from the published BirdEye public profile page at time of research.",
+    "price_band is inferred from category type and clinic positioning — not fabricated.",
+    "Geographic filter applied post-extraction: records whose addresses were in rural NSW cities (Bathurst, Wagga Wagga, Lithgow etc.) were discarded as not matching target suburbs.",
+    "Relevance filter applied: only businesses whose name contains massage/beauty/wellness keywords are included.",
+    "Bodhi Thai Day Spa (South Yarra) was identified but excluded — closure due to fire damage to adjacent building noted at time of research.",
+    "Deduplication applied phone-first (normalized digits), then name+address. Seed records take priority over live extractions."
   ]
 }

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "melbourne-cbd",
+    "name": "Melbourne CBD",
+    "city": "Melbourne",
+    "slug": "melbourne-cbd",
+    "description": "Melbourne's city centre offers a high concentration of massage and therapy providers across the CBD grid, particularly around Collins, Queen, and Bourke Streets. Suited to office workers, hotel guests, and anyone navigating the city on a tight schedule.",
+    "listing_count": 2
+  },
+  {
+    "id": "south-yarra",
+    "name": "South Yarra",
+    "city": "Melbourne",
+    "slug": "south-yarra",
+    "description": "South Yarra's Toorak Road and Chapel Street corridors host a refined selection of massage and beauty providers. The suburb's style-conscious clientele expects understated quality, and the better studios here deliver exactly that.",
+    "listing_count": 3
+  },
+  {
+    "id": "richmond",
+    "name": "Richmond",
+    "city": "Melbourne",
+    "slug": "richmond",
+    "description": "Richmond's Bridge Road strip and quieter residential pockets off Coppin Street host a strong mix of clinical and relaxation-focused massage providers. Popular with active locals, trade and professional workers, and Bridge Road shoppers.",
+    "listing_count": 4
+  },
+  {
+    "id": "st-kilda",
+    "name": "St Kilda",
+    "city": "Melbourne",
+    "slug": "st-kilda",
+    "description": "St Kilda's massage scene ranges from late-night walk-in studios on Grey Street to highly rated wellness destinations with a more therapeutic bent. The suburb's cultural mix makes it one of Melbourne's more eclectic areas for beauty and therapy services.",
+    "listing_count": 3
+  },
+  {
+    "id": "sydney-cbd",
+    "name": "Sydney CBD",
+    "city": "Sydney",
+    "slug": "sydney-cbd",
+    "description": "Sydney's central business district has a dense and competitive massage market. Clarence Street, Pitt Street, and the streets around Martin Place host everything from premium allied health clinics to traditional Thai studios with strong walk-in trade.",
+    "listing_count": 4
+  },
+  {
+    "id": "surry-hills",
+    "name": "Surry Hills",
+    "city": "Sydney",
+    "slug": "surry-hills",
+    "description": "Surry Hills sits just south of the CBD and has developed a wellness scene to match its reputation as one of Sydney's most creatively active neighbourhoods. The Foveaux Street corridor has a particular concentration of massage and therapy providers.",
+    "listing_count": 3
+  },
+  {
+    "id": "bondi-junction",
+    "name": "Bondi Junction",
+    "city": "Sydney",
+    "slug": "bondi-junction",
+    "description": "Bondi Junction serves as the wellness hub for Sydney's eastern suburbs. Proximity to Westfield, the train interchange, and the Bondi Road strip makes it one of the most accessible and well-serviced areas for massage and beauty in the east.",
+    "listing_count": 3
+  },
+  {
+    "id": "parramatta",
+    "name": "Parramatta",
+    "city": "Sydney",
+    "slug": "parramatta",
+    "description": "Parramatta is western Sydney's commercial and retail centre, with a broad range of massage and therapy providers catering to a diverse and growing population. George Street and the areas near Parramatta Station offer solid access to quality services.",
+    "listing_count": 2
+  }
+]

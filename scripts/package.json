@@ -11,5 +11,8 @@
   "devDependencies": {
     "@types/node": "catalog:",
     "tsx": "catalog:"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0"
   }
 }

@@ -3,64 +3,80 @@
     "id": "melbourne-cbd",
     "name": "Melbourne CBD",
     "city": "Melbourne",
+    "state": "VIC",
+    "postcode": "3000",
     "slug": "melbourne-cbd",
-    "description": "Melbourne's city centre offers a high concentration of massage and therapy providers across the CBD grid, particularly around Collins, Queen, and Bourke Streets. Suited to office workers, hotel guests, and anyone navigating the city on a tight schedule.",
-    "listing_count": 2
+    "listing_count": 45,
+    "description": "Massage and wellness services in Melbourne CBD, Melbourne."
   },
   {
     "id": "south-yarra",
     "name": "South Yarra",
     "city": "Melbourne",
+    "state": "VIC",
+    "postcode": "3141",
     "slug": "south-yarra",
-    "description": "South Yarra's Toorak Road and Chapel Street corridors host a refined selection of massage and beauty providers. The suburb's style-conscious clientele expects understated quality, and the better studios here deliver exactly that.",
-    "listing_count": 3
+    "listing_count": 33,
+    "description": "Massage and wellness services in South Yarra, Melbourne."
   },
   {
     "id": "richmond",
     "name": "Richmond",
     "city": "Melbourne",
+    "state": "VIC",
+    "postcode": "3121",
     "slug": "richmond",
-    "description": "Richmond's Bridge Road strip and quieter residential pockets off Coppin Street host a strong mix of clinical and relaxation-focused massage providers. Popular with active locals, trade and professional workers, and Bridge Road shoppers.",
-    "listing_count": 4
+    "listing_count": 37,
+    "description": "Massage and wellness services in Richmond, Melbourne."
   },
   {
     "id": "st-kilda",
     "name": "St Kilda",
     "city": "Melbourne",
+    "state": "VIC",
+    "postcode": "3182",
     "slug": "st-kilda",
-    "description": "St Kilda's massage scene ranges from late-night walk-in studios on Grey Street to highly rated wellness destinations with a more therapeutic bent. The suburb's cultural mix makes it one of Melbourne's more eclectic areas for beauty and therapy services.",
-    "listing_count": 3
+    "listing_count": 34,
+    "description": "Massage and wellness services in St Kilda, Melbourne."
   },
   {
     "id": "sydney-cbd",
     "name": "Sydney CBD",
     "city": "Sydney",
+    "state": "NSW",
+    "postcode": "2000",
     "slug": "sydney-cbd",
-    "description": "Sydney's central business district has a dense and competitive massage market. Clarence Street, Pitt Street, and the streets around Martin Place host everything from premium allied health clinics to traditional Thai studios with strong walk-in trade.",
-    "listing_count": 4
+    "listing_count": 64,
+    "description": "Massage and wellness services in Sydney CBD, Sydney."
   },
   {
     "id": "surry-hills",
     "name": "Surry Hills",
     "city": "Sydney",
+    "state": "NSW",
+    "postcode": "2010",
     "slug": "surry-hills",
-    "description": "Surry Hills sits just south of the CBD and has developed a wellness scene to match its reputation as one of Sydney's most creatively active neighbourhoods. The Foveaux Street corridor has a particular concentration of massage and therapy providers.",
-    "listing_count": 3
+    "listing_count": 37,
+    "description": "Massage and wellness services in Surry Hills, Sydney."
   },
   {
     "id": "bondi-junction",
     "name": "Bondi Junction",
     "city": "Sydney",
+    "state": "NSW",
+    "postcode": "2022",
     "slug": "bondi-junction",
-    "description": "Bondi Junction serves as the wellness hub for Sydney's eastern suburbs. Proximity to Westfield, the train interchange, and the Bondi Road strip makes it one of the most accessible and well-serviced areas for massage and beauty in the east.",
-    "listing_count": 3
+    "listing_count": 37,
+    "description": "Massage and wellness services in Bondi Junction, Sydney."
   },
   {
     "id": "parramatta",
     "name": "Parramatta",
     "city": "Sydney",
+    "state": "NSW",
+    "postcode": "2150",
     "slug": "parramatta",
-    "description": "Parramatta is western Sydney's commercial and retail centre, with a broad range of massage and therapy providers catering to a diverse and growing population. George Street and the areas near Parramatta Station offer solid access to quality services.",
-    "listing_count": 2
+    "listing_count": 30,
+    "description": "Massage and wellness services in Parramatta, Sydney."
   }
 ]

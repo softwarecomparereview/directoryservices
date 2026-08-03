@@ -7,6 +7,20 @@ const ROOT = path.join(__dirname, '..');
 const DOCS = path.join(ROOT, 'docs');
 const PUBLIC = path.join(ROOT, 'public');
 
+// ── ANALYTICS ──
+// GA4 measurement ID for thaimassageforu.com. Emitted into every generated page so a full
+// rebuild never strips analytics out of the published docs/ output.
+const GA4_ID = 'G-3CBC79PGH6';
+const ga4Tag = `<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', '${GA4_ID}');
+</script>`;
+
 // ── SHARED TEMPLATE ──
 function html({ title, description, canonical, bodyClass = '', ogImage = 'images/hero-homepage.png', schema = null, children }) {
   const schemaTag = schema ? `<script type="application/ld+json">${JSON.stringify(schema)}</script>` : '';
@@ -31,6 +45,7 @@ function html({ title, description, canonical, bodyClass = '', ogImage = 'images
 <meta name="twitter:image" content="https://thaimassageforu.com/${ogImage}">
 ${schemaTag}
 <link rel="stylesheet" href="css/style.css">
+${ga4Tag}
 </head>
 <body class="${bodyClass}">
 ${nav()}
@@ -127,6 +142,30 @@ function footer() {
 </footer>`;
 }
 
+// Premium top listings sort above ordinary featured listings everywhere they appear.
+// Order within the premium group is controlled by `premium_rank` (lower ranks first).
+//
+// The tier is opt-in via `premium_tier: "top-listing"`. The older boolean `premium` field
+// exists on a number of legacy records but was never rendered, so it is deliberately NOT
+// treated as a paid top-listing signal — otherwise those records would be silently promoted.
+function isTopListing(l) {
+  return l.premium === true && l.premium_tier === 'top-listing';
+}
+
+function placementWeight(l) {
+  if (isTopListing(l)) return 0;
+  if (l.featured) return 1;
+  return 2;
+}
+
+function byPlacement(a, b) {
+  const w = placementWeight(a) - placementWeight(b);
+  if (w !== 0) return w;
+  const ra = Number.isFinite(a.premium_rank) ? a.premium_rank : 999;
+  const rb = Number.isFinite(b.premium_rank) ? b.premium_rank : 999;
+  return ra - rb;
+}
+
 function listingCard(l) {
   const catMap = {
     'Relaxation Massage': 'images/category-relaxation.png',
@@ -138,16 +177,22 @@ function listingCard(l) {
     'Luxury Spa & Beauty': 'images/category-luxury-spa.png',
   };
   const imgSrc = (l.image && !l.image.includes('placeholder')) ? l.image : (catMap[l.category] || 'images/category-relaxation.png');
-  const featured = l.featured ? `<span class="badge badge-featured">Featured</span>` : '';
+  const isPremium = isTopListing(l);
+  const premium = isPremium ? `<span class="badge badge-premium">★ Premium</span>` : '';
+  const featuredBadge = (l.featured && !isPremium) ? `<span class="badge badge-featured">Featured</span>` : '';
   const price = l.price_band ? `<span class="badge badge-price">${l.price_band}</span>` : '';
-  const tags = (l.badges || []).slice(0, 2).map(b => `<span class="card-tag">${b}</span>`).join('');
+  const tagLimit = isPremium ? 3 : 2;
+  const tags = (l.badges || []).slice(0, tagLimit).map(b => `<span class="card-tag">${b}</span>`).join('');
   const booking = l.booking_url ? `<a href="${l.booking_url}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Book Now</a>` : '';
   const website = l.website ? `<a href="${l.website}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Website ↗</a>` : '';
   const hours = l.opening_hours ? `<p class="card-hours">⏰ ${l.opening_hours}</p>` : '';
-  return `<div class="card${l.featured ? ' featured' : ''}">
+  const phone = isPremium && l.phone ? `<p class="card-phone">☎ <a href="tel:${l.phone.replace(/\s+/g, '')}">${l.phone}</a></p>` : '';
+  const cardClass = ['card', isPremium ? 'premium' : (l.featured ? 'featured' : '')].filter(Boolean).join(' ');
+  return `<div class="${cardClass}">${isPremium ? `
+  <p class="card-premium-strip">Premium partner · paid placement</p>` : ''}
   <div class="card-img">
     <img src="${imgSrc}" alt="${l.business_name}" loading="lazy">
-    <div class="card-badges">${featured}${price}</div>
+    <div class="card-badges">${premium}${featuredBadge}${price}</div>
   </div>
   <div class="card-body">
     <p class="card-category">${l.category}</p>
@@ -155,24 +200,31 @@ function listingCard(l) {
     <p class="card-suburb">📍 ${l.suburb}, ${l.city}</p>
     <p class="card-desc">${l.short_description}</p>
     ${tags ? `<div class="card-tags">${tags}</div>` : ''}
-    ${hours}
+    ${hours}${phone ? `
+    ${phone}` : ''}
     <div class="card-footer">${booking}${website}</div>
   </div>
 </div>`;
 }
 
 // Load listings
-const listings = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data/listings.json'), 'utf8'));
-const featured = listings.filter(l => l.featured);
+const listings = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data/listings.json'), 'utf8')).sort(byPlacement);
+const listingCount = listings.length;
+const premiumListings = listings.filter(isTopListing);
+// Premium top listings are always included in featured placements, ranked first.
+const featured = listings.filter(l => l.featured || isTopListing(l)).sort(byPlacement);
 const melListings = listings.filter(l => l.city === 'Melbourne');
 const sydListings = listings.filter(l => l.city === 'Sydney');
 
 function suburbListings(suburb) {
-  return listings.filter(l => l.suburb.toLowerCase().replace(/\s+/g, '-') === suburb || l.suburb === suburb);
+  return listings
+    .filter(l => l.suburb.toLowerCase().replace(/\s+/g, '-') === suburb || l.suburb === suburb)
+    .sort(byPlacement);
 }
 
 // ── HOME PAGE ──
 function genHome() {
+  const standardFeaturedHome = featured.filter(l => !isTopListing(l));
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -183,7 +235,7 @@ function genHome() {
   };
   return html({
     title: "Massage Services For You | Melbourne & Sydney Wellness Directory",
-    description: "Find the best massage, beauty, and therapy services in Melbourne and Sydney. Curated suburb guides, 178 verified listings, and free editorial content.",
+    description: `Find the best massage, beauty, and therapy services in Melbourne and Sydney. Curated suburb guides, ${listingCount} verified listings, and free editorial content.`,
     canonical: "",
     ogImage: "images/hero-homepage.png",
     schema,
@@ -194,7 +246,7 @@ function genHome() {
   <div class="hero-content">
     <div class="container">
       <h1>Find quality wellness in Melbourne and Sydney.</h1>
-      <p>Suburb guides, honest comparisons, and 178 verified local practitioners — all in one place.</p>
+      <p>Suburb guides, honest comparisons, and ${listingCount} verified local practitioners — all in one place.</p>
       <div class="btn-group">
         <a href="directory.html" class="btn btn-primary">Browse Directory</a>
         <a href="services.html" class="btn btn-ghost-white">How to choose a service</a>
@@ -206,7 +258,7 @@ function genHome() {
 <div class="trust-bar">
   <div class="container">
     <div class="trust-bar-inner">
-      <span class="trust-item"><span class="trust-icon">🔍</span> 178 verified listings</span>
+      <span class="trust-item"><span class="trust-icon">🔍</span> ${listingCount} verified listings</span>
       <span class="trust-item"><span class="trust-icon">📍</span> 8 suburbs covered</span>
       <span class="trust-item"><span class="trust-icon">✅</span> Quality-vetted only</span>
       <span class="trust-item"><span class="trust-icon">📖</span> Free editorial guides</span>
@@ -214,7 +266,24 @@ function genHome() {
   </div>
 </div>
 
-<section class="section">
+${premiumListings.length > 0 ? `
+<section class="section premium-section">
+  <div class="container">
+    <div class="section-header-row">
+      <div>
+        <p class="eyebrow eyebrow-premium">★ Premium top listing${premiumListings.length > 1 ? 's' : ''}</p>
+        <h2 class="section-title">Top of the directory</h2>
+        <p class="section-lead">Our highest placement tier. Paid partner placement, clearly labelled, and verified against the practice's own published information.</p>
+      </div>
+      <a href="featured-listings.html" class="view-all">How placement works →</a>
+    </div>
+    <div class="${premiumListings.length === 1 ? 'premium-grid-single' : 'grid-3'}">
+      ${premiumListings.slice(0, 3).map(listingCard).join('\n')}
+    </div>
+  </div>
+</section>` : ''}
+
+<section class="section${premiumListings.length > 0 ? '-alt' : ''}">
   <div class="container">
     <div class="section-header-row">
       <div>
@@ -225,7 +294,7 @@ function genHome() {
       <a href="featured-listings.html" class="view-all">View all featured →</a>
     </div>
     <div class="grid-3">
-      ${featured.slice(0, 6).map(listingCard).join('\n')}
+      ${standardFeaturedHome.slice(0, 6).map(listingCard).join('\n')}
     </div>
   </div>
 </section>
@@ -343,14 +412,14 @@ function genHome() {
 function genDirectory() {
   return html({
     title: "Provider Directory | Massage Services For You",
-    description: "Browse 178 verified massage, beauty, and therapy providers across Melbourne and Sydney. Filter by city, suburb, category, and price.",
+    description: `Browse ${listingCount} verified massage, beauty, and therapy providers across Melbourne and Sydney. Filter by city, suburb, category, and price.`,
     canonical: "directory.html",
     children: `
 <div class="page-hero">
   <div class="container">
     <p class="page-hero-eyebrow">Full directory</p>
     <h1>Provider Directory</h1>
-    <p>178 verified massage, beauty, and therapy providers across Melbourne and Sydney.</p>
+    <p>${listingCount} verified massage, beauty, and therapy providers across Melbourne and Sydney.</p>
   </div>
 </div>
 <section class="section">
@@ -410,6 +479,7 @@ function genDirectory() {
 
 // ── FEATURED PAGE ──
 function genFeatured() {
+  const standardFeatured = featured.filter(l => !isTopListing(l));
   return html({
     title: "Featured Practices | Massage Services For You",
     description: "Hand-picked featured massage and wellness practices in Melbourne and Sydney — selected for quality, reliability, and editorial fit.",
@@ -422,15 +492,30 @@ function genFeatured() {
     <p>Practices selected for consistent quality, professional presentation, and genuine client outcomes.</p>
   </div>
 </div>
+${premiumListings.length > 0 ? `
 <section class="section">
   <div class="container">
-    <div class="info-box" style="margin-bottom:2.5rem">
-      <h3>How we select featured practices</h3>
-      <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.35rem">Featured placement is based on three editorial criteria: demonstrated quality threshold (consistent reviews and visible credentials), editorial fit (genuine specialisation rather than generic positioning), and audience relevance (practices that consistently match the needs of our readers). Commercial arrangements may exist for some featured listings — see our <a href="affiliate.html">disclosure policy</a>.</p>
+    <div class="section-header-row">
+      <div>
+        <p class="eyebrow">Premium top listing${premiumListings.length > 1 ? 's' : ''}</p>
+        <h2 class="section-title">Top of the directory</h2>
+        <p class="section-lead">Premium partners hold the highest placement tier on this site. These are paid placements, clearly labelled, and still held to the same verification standard as every other entry.</p>
+      </div>
     </div>
-    <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:1.25rem">${featured.length} featured practices</p>
+    <div class="${premiumListings.length === 1 ? 'premium-grid-single' : 'grid-3'}">
+      ${premiumListings.map(listingCard).join('\n')}
+    </div>
+  </div>
+</section>` : ''}
+<section class="${premiumListings.length > 0 ? 'section-alt' : 'section'}">
+  <div class="container">
+    <div class="info-box" style="margin-bottom:2.5rem">
+      <h3>How we select featured and premium practices</h3>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.35rem">Featured placement is based on three editorial criteria: demonstrated quality threshold (consistent reviews and visible credentials), editorial fit (genuine specialisation rather than generic positioning), and audience relevance (practices that consistently match the needs of our readers). Premium top listings sit above featured entries and involve a paid commercial arrangement — they carry a Premium badge on every card so the distinction is always visible. See our <a href="affiliate.html">disclosure policy</a> for full detail.</p>
+    </div>
+    <p style="font-size:0.875rem;color:var(--text-muted);margin-bottom:1.25rem">${featured.length} highlighted practices${premiumListings.length > 0 ? ` — including ${premiumListings.length} premium top listing${premiumListings.length > 1 ? 's' : ''}` : ''}</p>
     <div class="grid-3">
-      ${featured.map(listingCard).join('\n')}
+      ${standardFeatured.map(listingCard).join('\n')}
     </div>
   </div>
 </section>
@@ -525,7 +610,7 @@ function genMelbourne() {
   <div class="container">
     <div class="section-header-row">
       <div>
-        <p class="eyebrow">Hand-picked</p>
+        <p class="eyebrow">${premiumListings.some(l => l.city === 'Melbourne') ? 'Premium and hand-picked' : 'Hand-picked'}</p>
         <h2 class="section-title">Featured Melbourne Practices</h2>
       </div>
       <a href="featured-listings.html" class="view-all">View all featured →</a>
@@ -537,7 +622,7 @@ function genMelbourne() {
 </div>
 <div class="cta-section">
   <h2>Browse all Melbourne providers</h2>
-  <p>178 verified listings across Melbourne and Sydney, filterable by suburb, category, and price range.</p>
+  <p>${listingCount} verified listings across Melbourne and Sydney, filterable by suburb, category, and price range.</p>
   <a href="directory.html" class="btn btn-white">Open full directory</a>
 </div>
 `});
@@ -847,7 +932,7 @@ ${suburbData.length > 0 ? `
 
 <div class="cta-section">
   <h2>Find your ideal provider in ${s.title.replace(' Massage & Wellness', '')}</h2>
-  <p>Browse and filter 178 verified listings across Melbourne and Sydney, or submit your practice for consideration.</p>
+  <p>Browse and filter ${listingCount} verified listings across Melbourne and Sydney, or submit your practice for consideration.</p>
   <div class="btn-group" style="justify-content:center">
     <a href="directory.html" class="btn btn-white">Browse Directory</a>
     <a href="advertise.html" class="btn btn-ghost-white">List Your Practice</a>
@@ -1188,7 +1273,7 @@ function genArticle(slug, art) {
   <aside>
     <div class="article-sidebar-card">
       <h3>Browse the Directory</h3>
-      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem">178 verified providers across Melbourne and Sydney.</p>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem">${listingCount} verified providers across Melbourne and Sydney.</p>
       <a href="directory.html" class="btn btn-primary btn-sm" style="width:100%;justify-content:center">Open Directory</a>
     </div>
     <div class="article-sidebar-card">
@@ -1272,12 +1357,12 @@ function genAbout() {
   <div class="container" style="max-width:780px">
     <h2 style="margin-bottom:1rem">What This Is</h2>
     <p style="font-size:1.0625rem;color:var(--text-muted);line-height:1.8;margin-bottom:1.5rem">Massage Services For You is an independent editorial directory covering massage, beauty, and therapy services in Melbourne and Sydney. We research and document the local wellness market to help people make better-informed decisions about where to book — and what to expect when they get there.</p>
-    <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.5rem">The site combines a searchable directory of 178 verified local providers with original editorial content — suburb guides, service comparisons, and practical guides written for people who take their wellness decisions seriously. We don't use templated wording or generic descriptions. Every suburb guide, article, and listing reflects research into the actual market.</p>
+    <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.5rem">The site combines a searchable directory of ${listingCount} verified local providers with original editorial content — suburb guides, service comparisons, and practical guides written for people who take their wellness decisions seriously. We don't use templated wording or generic descriptions. Every suburb guide, article, and listing reflects research into the actual market.</p>
     <h2 style="margin-top:2rem;margin-bottom:1rem">How We Operate</h2>
     <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1rem">This site is independently operated. Provider listings are compiled through research — we do not require payment for inclusion in our directory. Featured placement involves a commercial arrangement, which is disclosed on our <a href="affiliate.html">affiliate and advertising disclosure page</a>.</p>
     <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1rem">Our editorial content — the suburb guides, service type explanations, comparison articles — is produced independently of commercial relationships. We aim to give readers accurate, useful information regardless of whether a provider advertises with us.</p>
     <h2 style="margin-top:2rem;margin-bottom:1rem">Coverage Area</h2>
-    <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.5rem">We currently cover 8 suburbs across Melbourne (Melbourne CBD, South Yarra, Richmond, St Kilda) and Sydney (Sydney CBD, Surry Hills, Bondi Junction, Parramatta), with 178 listed providers. We plan to expand coverage to additional suburbs over time.</p>
+    <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.5rem">We currently cover 8 suburbs across Melbourne (Melbourne CBD, South Yarra, Richmond, St Kilda) and Sydney (Sydney CBD, Surry Hills, Bondi Junction, Parramatta), with ${listingCount} listed providers. We plan to expand coverage to additional suburbs over time.</p>
     <div class="info-box">
       <h3>Contact and Corrections</h3>
       <p style="color:var(--text-muted);font-size:0.9375rem;margin-top:0.4rem">If you've found an error in a listing, have a question about our coverage, or want to discuss advertising, use our <a href="contact.html">contact page</a>. We review all submissions and respond to genuine inquiries.</p>
@@ -1402,7 +1487,7 @@ function genAdvertise() {
       <p class="eyebrow">Pricing</p>
       <h2 class="section-title">Listing packages</h2>
     </div>
-    <div class="grid-2" style="max-width:780px;margin:0 auto">
+    <div class="grid-3" style="max-width:1080px;margin:0 auto">
       <div class="pricing-card">
         <p style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted)">Suburb Featured</p>
         <p class="pricing-price">$99</p>
@@ -1428,6 +1513,20 @@ function genAdvertise() {
           <li>Editorial highlight in relevant guide</li>
         </ul>
         <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center">Request placement</a>
+      </div>
+      <div class="pricing-card premium-pricing">
+        <p style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--premium-ink)">★ Premium Top Listing</p>
+        <p class="pricing-price">$599</p>
+        <p class="pricing-period">per month</p>
+        <ul class="pricing-features">
+          <li>Everything in City-Wide Featured</li>
+          <li>Top position above all featured listings</li>
+          <li>Dedicated premium block on the homepage</li>
+          <li>First position in your suburb guide and the directory</li>
+          <li>Expanded card with phone, hours, and three highlight tags</li>
+          <li>Limited availability — a small number of slots per city</li>
+        </ul>
+        <a href="contact.html" class="btn btn-premium" style="width:100%;justify-content:center">Enquire about premium</a>
       </div>
     </div>
     <p class="text-center text-muted text-sm mt-3">All placements are editorially assessed. We do not guarantee placement for all applicants. <a href="affiliate.html">Disclosure policy</a>.</p>
@@ -1523,14 +1622,15 @@ function genAffiliate() {
     <p class="text-muted" style="margin-bottom:2rem;font-size:0.875rem">Last updated: January 2025</p>
     
     <h2 style="margin-bottom:0.75rem">How This Site Is Funded</h2>
-    <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.25rem">Massage Services For You is an independently operated directory site. It generates revenue through three mechanisms: display advertising (Google AdSense), featured listing arrangements with providers, and affiliate commissions from booking platforms. This disclosure page explains each of these clearly.</p>
+    <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1.25rem">Massage Services For You is an independently operated directory site. It generates revenue through three mechanisms: display advertising (Google AdSense), paid placement arrangements with providers (featured and premium listings), and affiliate commissions from booking platforms. This disclosure page explains each of these clearly.</p>
     
     <h2 style="margin-top:2rem;margin-bottom:0.75rem">Display Advertising</h2>
     <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1rem">This site participates in the Google AdSense program. AdSense may display advertisements from third-party advertisers based on the content of this site and your browsing history. We do not control which specific ads appear.</p>
     <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1rem">If you wish to opt out of interest-based advertising from Google, you can do so at <a href="https://adssettings.google.com" target="_blank" rel="noopener">adssettings.google.com</a>. For general information about Google advertising, visit <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>.</p>
     
-    <h2 style="margin-top:2rem;margin-bottom:0.75rem">Featured Listings</h2>
+    <h2 style="margin-top:2rem;margin-bottom:0.75rem">Featured and Premium Listings</h2>
     <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1rem">Some listings in our directory are marked as "Featured." Featured placement involves a commercial arrangement — providers pay a monthly fee to be highlighted in relevant sections of the site. All featured listings are clearly identified with a "Featured" badge.</p>
+    <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1rem">A smaller number of listings are marked "Premium." Premium is our highest placement tier and also a paid arrangement: premium partners appear above featured listings on the homepage, on the relevant city and suburb guides, at the top of the featured practices page, and first in the directory. Every premium card carries a "★ Premium" badge and a visible "Premium partner · paid placement" label so the commercial nature of the placement is never ambiguous. Premium partners are still verified against their own published business information before being listed, and premium status does not exempt a provider from removal if standards are not met.</p>
     <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1rem">Commercial relationships do not influence the editorial content of suburb guides, service type descriptions, or comparison articles. Editorial copy is produced independently of advertising relationships.</p>
     
     <h2 style="margin-top:2rem;margin-bottom:0.75rem">Affiliate Commissions</h2>

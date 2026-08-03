@@ -1,5 +1,46 @@
 [
   {
+    "id": "mel-premium-001",
+    "business_name": "NOIR33",
+    "city": "Melbourne",
+    "suburb": "South Yarra",
+    "category": "Luxury Spa & Beauty",
+    "short_description": "Private South Yarra massage and lounge space on Toorak Road, offering relaxation and deep tissue treatments, hot stone therapy, infrared sauna, and multi-stage reset packages.",
+    "price_band": "$$$",
+    "address": "Unit 10 / 209 Toorak Road, South Yarra, VIC, 3141",
+    "phone": "+61 481 333 209",
+    "website": "https://noir33.com.au",
+    "booking_url": "https://www.fresha.com/book-now/noir33-kmg57io3/all-offer?share=true&pId=2878308",
+    "featured": true,
+    "premium": true,
+    "premium_tier": "top-listing",
+    "premium_rank": 1,
+    "badges": [
+      "Premium Partner",
+      "Private Lounge",
+      "Infrared Sauna",
+      "Online Booking"
+    ],
+    "services": [
+      "Relaxation Massage",
+      "Deep Tissue Massage",
+      "Foot Massage",
+      "Hot Stone Therapy",
+      "Head & Shoulder Release",
+      "Infrared Sauna",
+      "Body Scrub",
+      "Cupping"
+    ],
+    "opening_hours": "By appointment — see online booking",
+    "review_summary": "Details verified directly from noir33.com.au (August 2026): Unit 10 / 209 Toorak Road South Yarra, published treatment menu and pricing from $69, and Fresha online booking. Premium placement is a commercial arrangement disclosed on our advertising disclosure page.",
+    "image": "images/listing-noir33.png",
+    "affiliate_partner_optional": null,
+    "lead_tracking_optional": null,
+    "source_name": "noir33.com.au (official website)",
+    "source_url": "https://noir33.com.au/services/",
+    "extraction_method": "official website — direct verification"
+  },
+  {
     "id": "mel-001",
     "business_name": "Pure Physio Collins St",
     "city": "Melbourne",

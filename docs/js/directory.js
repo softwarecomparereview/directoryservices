@@ -32,10 +32,35 @@
     return catMap[listing.category] || 'images/category-relaxation.png';
   }
 
+  // Premium top listings rank above featured, which rank above standard entries.
+  // Ties inside the premium group are broken by premium_rank (lower first).
+  //
+  // The tier is opt-in via `premium_tier: "top-listing"`. The older boolean `premium` field
+  // exists on some legacy records but was never rendered, so it alone does not grant the tier.
+  function isTopListing(l) {
+    return l.premium === true && l.premium_tier === 'top-listing';
+  }
+
+  function placementWeight(l) {
+    if (isTopListing(l)) return 0;
+    if (l.featured) return 1;
+    return 2;
+  }
+
+  function byPlacement(a, b) {
+    const w = placementWeight(a) - placementWeight(b);
+    if (w !== 0) return w;
+    const ra = Number.isFinite(a.premium_rank) ? a.premium_rank : 999;
+    const rb = Number.isFinite(b.premium_rank) ? b.premium_rank : 999;
+    return ra - rb;
+  }
+
   function renderCard(l) {
-    const featured = l.featured ? `<span class="badge badge-featured">Featured</span>` : '';
+    const isPremium = isTopListing(l);
+    const premium = isPremium ? `<span class="badge badge-premium">★ Premium</span>` : '';
+    const featured = (l.featured && !isPremium) ? `<span class="badge badge-featured">Featured</span>` : '';
     const price = l.price_band ? `<span class="badge badge-price">${l.price_band}</span>` : '';
-    const tags = (l.badges || []).slice(0, 2).map(b => `<span class="card-tag">${b}</span>`).join('');
+    const tags = (l.badges || []).slice(0, isPremium ? 3 : 2).map(b => `<span class="card-tag">${b}</span>`).join('');
     const booking = l.booking_url
       ? `<a href="${l.booking_url}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Book Now</a>`
       : '';
@@ -43,11 +68,16 @@
       ? `<a href="${l.website}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Website ↗</a>`
       : '';
     const hours = l.opening_hours ? `<p class="card-hours">⏰ ${l.opening_hours}</p>` : '';
+    const phone = (isPremium && l.phone)
+      ? `<p class="card-phone">☎ <a href="tel:${l.phone.replace(/\s+/g, '')}">${l.phone}</a></p>`
+      : '';
+    const cardClass = ['card', isPremium ? 'premium' : (l.featured ? 'featured' : '')].filter(Boolean).join(' ');
     return `
-      <div class="card${l.featured ? ' featured' : ''}">
+      <div class="${cardClass}">${isPremium ? `
+        <p class="card-premium-strip">Premium partner · paid placement</p>` : ''}
         <div class="card-img">
           <img src="${imgSrc(l)}" alt="${l.business_name}" loading="lazy">
-          <div class="card-badges">${featured}${price}</div>
+          <div class="card-badges">${premium}${featured}${price}</div>
         </div>
         <div class="card-body">
           <p class="card-category">${l.category}</p>
@@ -55,7 +85,8 @@
           <p class="card-suburb">📍 ${l.suburb}, ${l.city}</p>
           <p class="card-desc">${l.short_description}</p>
           ${tags ? `<div class="card-tags">${tags}</div>` : ''}
-          ${hours}
+          ${hours}${phone ? `
+          ${phone}` : ''}
           <div class="card-footer">${booking}${website}</div>
         </div>
       </div>`;
@@ -109,8 +140,8 @@
   try {
     const r = await fetch('data/listings.json');
     allListings = await r.json();
-    // Featured first
-    allListings.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+    // Premium top listings first, then featured, then the rest
+    allListings.sort(byPlacement);
     applyFilters();
   } catch (err) {
     if (grid) grid.innerHTML = `<p class="loading">Unable to load listings. Please try refreshing.</p>`;

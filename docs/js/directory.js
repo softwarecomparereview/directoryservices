@@ -61,20 +61,22 @@
     const featured = (l.featured && !isPremium) ? `<span class="badge badge-featured">Featured</span>` : '';
     const price = l.price_band ? `<span class="badge badge-price">${l.price_band}</span>` : '';
     const tags = (l.badges || []).slice(0, isPremium ? 3 : 2).map(b => `<span class="card-tag">${b}</span>`).join('');
+    // Outbound click attribution, consumed by the delegated tracker in js/main.js.
+    const tier = isPremium ? 'premium' : (l.featured ? 'featured' : 'standard');
+    const track = (action) => ` data-listing-id="${l.id}" data-listing-name="${l.business_name}" data-listing-tier="${tier}" data-listing-action="${action}"`;
     const booking = l.booking_url
-      ? `<a href="${l.booking_url}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Book Now</a>`
+      ? `<a href="${l.booking_url}" target="_blank" rel="noopener" class="btn btn-primary btn-sm"${track('booking')}>Book Now</a>`
       : '';
     const website = l.website
-      ? `<a href="${l.website}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Website ↗</a>`
+      ? `<a href="${l.website}" target="_blank" rel="noopener" class="btn btn-outline btn-sm"${track('website')}>Website ↗</a>`
       : '';
     const hours = l.opening_hours ? `<p class="card-hours">⏰ ${l.opening_hours}</p>` : '';
     const phone = (isPremium && l.phone)
-      ? `<p class="card-phone">☎ <a href="tel:${l.phone.replace(/\s+/g, '')}">${l.phone}</a></p>`
+      ? `<p class="card-phone">☎ <a href="tel:${l.phone.replace(/\s+/g, '')}"${track('phone')}>${l.phone}</a></p>`
       : '';
     const cardClass = ['card', isPremium ? 'premium' : (l.featured ? 'featured' : '')].filter(Boolean).join(' ');
     return `
-      <div class="${cardClass}">${isPremium ? `
-        <p class="card-premium-strip">Premium partner · paid placement</p>` : ''}
+      <div class="${cardClass}"${isPremium ? ` data-premium-listing="${l.id}"` : ''}>
         <div class="card-img">
           <img src="${imgSrc(l)}" alt="${l.business_name}" loading="lazy">
           <div class="card-badges">${premium}${featured}${price}</div>

@@ -117,7 +117,6 @@ button, input, select, textarea { font-family: var(--font-sans); font-size: 1rem
 .card.featured { border-color: var(--green); box-shadow: 0 0 0 1px var(--green), var(--shadow-sm); }
 .card.premium { border-color: var(--premium-border); box-shadow: 0 0 0 2px var(--premium), var(--shadow); }
 .card.premium:hover { box-shadow: 0 0 0 2px var(--premium), var(--shadow-lg); }
-.card-premium-strip { background: linear-gradient(90deg, var(--premium-ink), var(--premium)); color: var(--white); font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; padding: 0.34rem 0.9rem; text-align: center; }
 .card-img { aspect-ratio: 16/9; overflow: hidden; background: var(--bg); position: relative; }
 .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
 .card:hover .card-img img { transform: scale(1.04); }
@@ -145,15 +144,14 @@ button, input, select, textarea { font-family: var(--font-sans); font-size: 1rem
 
 /* Single premium listing: render as a wide two-column card instead of a lonely 1/3 tile. */
 .premium-grid-single { display: grid; grid-template-columns: 1fr; }
-.premium-grid-single .card.premium { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 58%); grid-template-areas: "strip strip" "media body"; align-items: stretch; }
-.premium-grid-single .card.premium .card-premium-strip { grid-area: strip; }
+.premium-grid-single .card.premium { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 58%); grid-template-areas: "media body"; align-items: stretch; }
 .premium-grid-single .card.premium .card-img { grid-area: media; aspect-ratio: auto; min-height: 300px; }
 .premium-grid-single .card.premium .card-body { grid-area: body; padding: 1.75rem 2rem; justify-content: center; }
 .premium-grid-single .card.premium .card-title { font-size: 1.6rem; }
 .premium-grid-single .card.premium .card-desc { font-size: 0.95rem; -webkit-line-clamp: 4; flex: 0 0 auto; }
 .premium-grid-single .card.premium .card-footer { max-width: 420px; }
 @media (max-width: 768px) {
-  .premium-grid-single .card.premium { grid-template-columns: 1fr; grid-template-areas: "strip" "media" "body"; }
+  .premium-grid-single .card.premium { grid-template-columns: 1fr; grid-template-areas: "media" "body"; }
   .premium-grid-single .card.premium .card-img { aspect-ratio: 16/9; min-height: 0; }
   .premium-grid-single .card.premium .card-body { padding: 1.1rem 1.25rem 1.25rem; }
   .premium-grid-single .card.premium .card-title { font-size: 1.25rem; }

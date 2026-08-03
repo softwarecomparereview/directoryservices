@@ -183,13 +183,15 @@ function listingCard(l) {
   const price = l.price_band ? `<span class="badge badge-price">${l.price_band}</span>` : '';
   const tagLimit = isPremium ? 3 : 2;
   const tags = (l.badges || []).slice(0, tagLimit).map(b => `<span class="card-tag">${b}</span>`).join('');
-  const booking = l.booking_url ? `<a href="${l.booking_url}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Book Now</a>` : '';
-  const website = l.website ? `<a href="${l.website}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Website ↗</a>` : '';
+  // Outbound click attribution. `data-listing-*` attributes are picked up by the delegated
+  // tracker in js/main.js, which forwards them to GA4 as `listing_click` events.
+  const track = (action) => ` data-listing-id="${l.id}" data-listing-name="${l.business_name}" data-listing-tier="${isPremium ? 'premium' : (l.featured ? 'featured' : 'standard')}" data-listing-action="${action}"`;
+  const booking = l.booking_url ? `<a href="${l.booking_url}" target="_blank" rel="noopener" class="btn btn-primary btn-sm"${track('booking')}>Book Now</a>` : '';
+  const website = l.website ? `<a href="${l.website}" target="_blank" rel="noopener" class="btn btn-outline btn-sm"${track('website')}>Website ↗</a>` : '';
   const hours = l.opening_hours ? `<p class="card-hours">⏰ ${l.opening_hours}</p>` : '';
-  const phone = isPremium && l.phone ? `<p class="card-phone">☎ <a href="tel:${l.phone.replace(/\s+/g, '')}">${l.phone}</a></p>` : '';
+  const phone = isPremium && l.phone ? `<p class="card-phone">☎ <a href="tel:${l.phone.replace(/\s+/g, '')}"${track('phone')}>${l.phone}</a></p>` : '';
   const cardClass = ['card', isPremium ? 'premium' : (l.featured ? 'featured' : '')].filter(Boolean).join(' ');
-  return `<div class="${cardClass}">${isPremium ? `
-  <p class="card-premium-strip">Premium partner · paid placement</p>` : ''}
+  return `<div class="${cardClass}"${isPremium ? ` data-premium-listing="${l.id}"` : ''}>
   <div class="card-img">
     <img src="${imgSrc}" alt="${l.business_name}" loading="lazy">
     <div class="card-badges">${premium}${featuredBadge}${price}</div>
@@ -273,7 +275,7 @@ ${premiumListings.length > 0 ? `
       <div>
         <p class="eyebrow eyebrow-premium">★ Premium top listing${premiumListings.length > 1 ? 's' : ''}</p>
         <h2 class="section-title">Top of the directory</h2>
-        <p class="section-lead">Our highest placement tier. Paid partner placement, clearly labelled, and verified against the practice's own published information.</p>
+        <p class="section-lead">Our highest placement tier, verified against the practice's own published information.</p>
       </div>
       <a href="featured-listings.html" class="view-all">How placement works →</a>
     </div>
@@ -499,7 +501,7 @@ ${premiumListings.length > 0 ? `
       <div>
         <p class="eyebrow">Premium top listing${premiumListings.length > 1 ? 's' : ''}</p>
         <h2 class="section-title">Top of the directory</h2>
-        <p class="section-lead">Premium partners hold the highest placement tier on this site. These are paid placements, clearly labelled, and still held to the same verification standard as every other entry.</p>
+        <p class="section-lead">Premium partners hold the highest placement tier on this site, and are held to the same verification standard as every other entry.</p>
       </div>
     </div>
     <div class="${premiumListings.length === 1 ? 'premium-grid-single' : 'grid-3'}">
@@ -1630,7 +1632,7 @@ function genAffiliate() {
     
     <h2 style="margin-top:2rem;margin-bottom:0.75rem">Featured and Premium Listings</h2>
     <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1rem">Some listings in our directory are marked as "Featured." Featured placement involves a commercial arrangement — providers pay a monthly fee to be highlighted in relevant sections of the site. All featured listings are clearly identified with a "Featured" badge.</p>
-    <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1rem">A smaller number of listings are marked "Premium." Premium is our highest placement tier and also a paid arrangement: premium partners appear above featured listings on the homepage, on the relevant city and suburb guides, at the top of the featured practices page, and first in the directory. Every premium card carries a "★ Premium" badge and a visible "Premium partner · paid placement" label so the commercial nature of the placement is never ambiguous. Premium partners are still verified against their own published business information before being listed, and premium status does not exempt a provider from removal if standards are not met.</p>
+    <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1rem">A smaller number of listings are marked "Premium." Premium is our highest placement tier and also a paid arrangement: premium partners appear above featured listings on the homepage, on the relevant city and suburb guides, at the top of the featured practices page, and first in the directory. Every premium card carries a "★ Premium" badge identifying it as a placement in this tier. Premium partners are still verified against their own published business information before being listed, and premium status does not exempt a provider from removal if standards are not met.</p>
     <p style="color:var(--text-muted);line-height:1.8;margin-bottom:1rem">Commercial relationships do not influence the editorial content of suburb guides, service type descriptions, or comparison articles. Editorial copy is produced independently of advertising relationships.</p>
     
     <h2 style="margin-top:2rem;margin-bottom:0.75rem">Affiliate Commissions</h2>
